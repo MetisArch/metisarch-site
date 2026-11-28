@@ -13,6 +13,7 @@ export const GlobalStyles = createGlobalStyle`
 
   :root {
     color-scheme: dark;
+
     /* Exact MetisArch Desktop Dark Theme Tokens */
     --background: #0c0e14;
     --sidebar: #0c0e14;
@@ -32,10 +33,16 @@ export const GlobalStyles = createGlobalStyle`
     --selection: rgb(127 86 217 / 20%);
 
     --brand: #7f56d9;
+    --brand-light: #b692f6;
     --brand-foreground: #ffffff;
     --brand-hover: #7048c6;
     --brand-soft: rgb(127 86 217 / 15%);
     --brand-border: rgb(127 86 217 / 35%);
+
+    /* Metis Signature Brand Gradient Palette */
+    --metis-grad-1: #7f56d9;
+    --metis-grad-2: #6172f3;
+    --metis-grad-3: #3b1f7a;
 
     --danger: #f04438;
     --danger-soft: rgb(240 68 56 / 12%);
@@ -53,27 +60,26 @@ export const GlobalStyles = createGlobalStyle`
     --info-soft: rgb(97 114 243 / 12%);
     --info-border: rgb(97 114 243 / 25%);
 
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 25%);
-    --shadow-md: 0 8px 16px -2px rgb(0 0 0 / 35%), 0 4px 6px -2px rgb(0 0 0 / 20%);
+    /* Bonsai-inspired Bento Layout Geometry */
+    --navbar-height: 72px;
+    --section-padding: 96px;
+    --section-padding-sm: 48px;
+    --container-max: 1428px;
+    --content-xl: 1138px;
+    --content-l: 896px;
+    --content-m: 654px;
+    --bento-gap: 6px;
+    --radius-default: 6px;
 
-    /* Dark-calibrated card accent tints */
-    --bubble-color-0-hex: rgba(247, 144, 9, 0.1);
-    --bubble-color-0-hex-full: #f79009;
+    --shadow-sm: 0 2px 6px rgb(0 0 0 / 28%);
+    --shadow-md: 0 12px 28px -4px rgb(0 0 0 / 45%), 0 4px 10px -2px rgb(0 0 0 / 25%);
+  }
 
-    --bubble-color-1-hex: rgba(130, 140, 158, 0.1);
-    --bubble-color-1-hex-full: #828c9e;
-
-    --bubble-color-2-hex: rgba(240, 68, 56, 0.1);
-    --bubble-color-2-hex-full: #f04438;
-
-    --bubble-color-3-hex: rgba(127, 86, 217, 0.14);
-    --bubble-color-3-hex-full: #7f56d9;
-
-    --bubble-color-4-hex: rgba(18, 183, 106, 0.11);
-    --bubble-color-4-hex-full: #12b76a;
-
-    --bubble-color-5-hex: rgba(97, 114, 243, 0.12);
-    --bubble-color-5-hex-full: #6172f3;
+  @media (max-width: 991px) {
+    :root {
+      --section-padding: 72px;
+      --navbar-height: 64px;
+    }
   }
 
   *,
@@ -95,7 +101,8 @@ export const GlobalStyles = createGlobalStyle`
     background-color: var(--background);
     color: var(--foreground);
     font-family: ${({ theme }) => theme.fontFamily.sans};
-    font-size: 0.875rem;
+    font-size: 16px;
+    line-height: 1.5;
     letter-spacing: -0.011em;
     overflow-x: hidden;
   }
@@ -108,6 +115,7 @@ export const GlobalStyles = createGlobalStyle`
   h1,
   h2,
   h3,
+  h4,
   .font-cal {
     font-family: ${({ theme }) => theme.fontFamily.cal};
     font-weight: 600;
@@ -126,7 +134,8 @@ export const GlobalStyles = createGlobalStyle`
     color: inherit;
   }
 
-  ul, ol {
+  ul,
+  ol {
     list-style: none;
   }
 
@@ -156,118 +165,14 @@ export const GlobalStyles = createGlobalStyle`
     background: transparent;
   }
 
-  /* Ambient Dark Card Surface Tints */
-  .bubble-bg-0 {
-    background: linear-gradient(135deg, rgba(247, 144, 9, 0.09) 0%, rgba(16, 19, 27, 0.95) 100%);
-  }
-  .bubble-bg-1 {
-    background: linear-gradient(135deg, rgba(130, 140, 158, 0.09) 0%, rgba(16, 19, 27, 0.95) 100%);
-  }
-  .bubble-bg-2 {
-    background: linear-gradient(135deg, rgba(240, 68, 56, 0.09) 0%, rgba(16, 19, 27, 0.95) 100%);
-  }
-  .bubble-bg-3 {
-    background: linear-gradient(135deg, rgba(127, 86, 217, 0.14) 0%, rgba(16, 19, 27, 0.95) 100%);
-  }
-  .bubble-bg-4 {
-    background: linear-gradient(135deg, rgba(18, 183, 106, 0.1) 0%, rgba(16, 19, 27, 0.95) 100%);
-  }
-  .bubble-bg-5 {
-    background: linear-gradient(135deg, rgba(97, 114, 243, 0.12) 0%, rgba(16, 19, 27, 0.95) 100%);
-  }
-
-  .bubble-color-gradient {
-    background: linear-gradient(
-      180deg,
-      #0c0e14 0%,
-      #090a0f 100%
-    );
-    border-top: 1px solid var(--border);
-  }
-
-  @keyframes float-slow {
-    0%, 100% { transform: translateY(0) translate(0); }
-    25% { transform: translateY(-14px) translate(8px); }
-    50% { transform: translateY(-22px) translate(-5px); }
-    75% { transform: translateY(-9px) translate(-12px); }
-  }
-
-  @keyframes float-medium {
-    0%, 100% { transform: translateY(0) translate(0); }
-    33% { transform: translateY(-18px) translate(-8px); }
-    66% { transform: translateY(-9px) translate(12px); }
-  }
-
-  @keyframes float-fast {
-    0%, 100% { transform: translateY(0) translate(0); }
-    50% { transform: translateY(-24px) translate(16px); }
-  }
-
-  .animate-float-slow {
-    animation: 22s ease-in-out infinite float-slow;
-  }
-
-  .animate-float-medium {
-    animation: 17s ease-in-out infinite float-medium;
-  }
-
-  .animate-float-fast {
-    animation: 14s ease-in-out infinite float-fast;
-  }
-
-  @keyframes fg-draw-in {
-    0% { stroke-dashoffset: 1px; }
-    100% { stroke-dashoffset: 0; }
-  }
-
-  .fg-draw {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    animation: 0.7s forwards fg-draw-in;
-  }
-
-  @keyframes fg-pop-in {
-    0% { opacity: 0; transform: scale(0.85); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-
-  .fg-pill {
-    transform-origin: 50%;
-    animation: 0.45s 0.2s both fg-pop-in;
-  }
-
-  @keyframes fg-arrive {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
-  }
-
-  .fg-arrive {
-    animation: 0.6s 0.35s fg-arrive;
-  }
-
-  @keyframes fg-node-in {
-    0% { opacity: 0; transform: scale(0.55); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-
-  .fg-node-enter {
-    animation: 0.4s both fg-node-in;
-  }
-
-  .fg-node-arrive {
-    animation: 0.45s 0.4s both fg-node-in;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .animate-float-slow,
-    .animate-float-medium,
-    .animate-float-fast,
-    .fg-draw,
-    .fg-pill,
-    .fg-arrive,
-    .fg-node-enter,
-    .fg-node-arrive {
-      animation: none;
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 `

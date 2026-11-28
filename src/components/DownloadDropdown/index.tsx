@@ -27,6 +27,8 @@ import {
   TabGroup,
   TabsBar,
   TriggerBtn,
+  TriggerRollText,
+  TriggerRollWrap,
   Wrapper,
 } from './styles'
 
@@ -63,9 +65,18 @@ const DOCKER_CLI_SNIPPET = `docker run -d \\
 interface DownloadDropdownProps {
   label: string
   fullWidth?: boolean
+  size?: 'default' | 'compact'
+  variant?: 'primary' | 'white'
+  align?: 'left' | 'center' | 'right'
 }
 
-export const DownloadDropdown: React.FC<DownloadDropdownProps> = ({ label, fullWidth }) => {
+export const DownloadDropdown: React.FC<DownloadDropdownProps> = ({
+  label,
+  fullWidth,
+  size = 'default',
+  variant = 'primary',
+  align = 'center',
+}) => {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [dockerModalOpen, setDockerModalOpen] = useState(false)
@@ -106,26 +117,18 @@ export const DownloadDropdown: React.FC<DownloadDropdownProps> = ({ label, fullW
           type="button"
           $open={open}
           $fullWidth={fullWidth}
+          $size={size}
+          $variant={variant}
           aria-haspopup="menu"
           aria-expanded={open}
           onClick={() => setOpen((prev) => !prev)}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" x2="12" y1="15" y2="3" />
-          </svg>
-          <span>{label}</span>
+          <TriggerRollWrap>
+            <TriggerRollText className="dd-roll-text">{label}</TriggerRollText>
+            <TriggerRollText className="dd-roll-text" aria-hidden="true">
+              {label}
+            </TriggerRollText>
+          </TriggerRollWrap>
           <ChevronSvg
             $open={open}
             xmlns="http://www.w3.org/2000/svg"
@@ -143,7 +146,7 @@ export const DownloadDropdown: React.FC<DownloadDropdownProps> = ({ label, fullW
         </TriggerBtn>
 
         {open && (
-          <MenuPanel role="menu">
+          <MenuPanel role="menu" $align={align}>
             <MenuItemLink href={APP_RELEASE_CONFIG.files.windows.url} role="menuitem" onClick={() => setOpen(false)}>
               <IconBadge>
                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">

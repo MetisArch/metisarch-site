@@ -1,485 +1,1023 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 export const PageWrapper = styled.div`
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  overflow: hidden;
   background-color: var(--background);
+  color: var(--foreground);
 `
 
 export const Main = styled.main`
-  flex-grow: 1;
+  flex: 1;
 `
 
-/* HERO SECTION */
-export const HeroOuter = styled.div`
-  position: relative;
-  min-height: 100vh;
+/* SHARED BONSAI SECTION & CONTAINER SYSTEM */
+export const Section = styled.section<{ $bg?: 'base' | 'neutral' | 'gradient' | 'footer' }>`
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+  ${({ $bg }) =>
+    $bg === 'gradient'
+      ? css`
+          background-image: linear-gradient(180deg, var(--background), var(--surface));
+        `
+      : $bg === 'neutral'
+        ? css`
+            background-color: var(--surface);
+          `
+        : $bg === 'footer'
+          ? css`
+              background-color: var(--rail);
+              border-top: 1px solid var(--border);
+            `
+          : css`
+              background-color: var(--background);
+            `}
 `
 
-export const HeroInner = styled.div`
-  padding-top: 5.25rem;
-  padding-bottom: 2.5rem;
-
-  @media (min-width: 768px) {
-    padding-top: 6.75rem;
-    padding-bottom: 3.5rem;
-  }
-`
-
-export const HeroContainer = styled.div`
-  position: relative;
-  max-width: 44rem;
-  margin: 0 auto 1.65rem;
-  padding: 0 1rem;
-  text-align: center;
-
-  @media (min-width: 640px) {
-    padding: 0 1.5rem;
-  }
-  @media (min-width: 768px) {
-    margin-bottom: 2rem;
-  }
-`
-
-export const BadgeWrap = styled.div`
-  margin-bottom: 0.9rem;
-  display: inline-block;
-  max-width: 100%;
-`
-
-export const HeroBadge = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  border-radius: 9999px;
-  padding: 0.3rem 0.75rem;
-  font-size: 0.65rem;
-  line-height: 1.35;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  background-color: var(--brand-soft);
-  border: 1px solid var(--brand-border);
-  color: #b692f6;
-  text-transform: uppercase;
-  text-align: center;
-  max-width: 100%;
-
-  @media (min-width: 640px) {
-    font-size: 0.68rem;
-    padding: 0.25rem 0.85rem;
-  }
-`
-
-export const BadgeDot = styled.span`
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background-color: var(--success);
-  flex-shrink: 0;
-`
-
-export const HeroH1 = styled.h1`
-  margin-bottom: 0.65rem;
-  font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.14;
-  color: var(--foreground);
-
-  @media (min-width: 768px) {
-    font-size: 2.2rem;
-  }
-  @media (min-width: 1024px) {
-    font-size: 2.5rem;
-  }
-`
-
-export const HeroH2 = styled.h2`
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.35;
-  margin-bottom: 0.6rem;
-  color: #b692f6;
-
-  @media (min-width: 768px) {
-    font-size: 1.15rem;
-  }
-  @media (min-width: 1024px) {
-    font-size: 1.25rem;
-    margin-bottom: 0.7rem;
-  }
-`
-
-export const HeroLead = styled.p`
-  margin: 0 auto 1.25rem;
-  max-width: 36rem;
-  font-size: 0.84rem;
-  line-height: 1.55;
-  color: var(--foreground-muted);
-
-  @media (min-width: 768px) {
-    font-size: 0.88rem;
-  }
-`
-
-export const HeroActions = styled.div`
+export const Container = styled.div`
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  margin: 1.15rem auto 0;
-  max-width: 18rem;
 
-  @media (min-width: 640px) {
-    flex-direction: row;
-    max-width: none;
+  @media (max-width: 767px) {
+    padding: 0 16px;
   }
 `
 
-export const PrimaryBtn = styled.a`
+export const ContentM = styled.div<{ $center?: boolean }>`
+  width: 100%;
+  max-width: var(--content-m);
+  ${({ $center }) =>
+    $center &&
+    css`
+      margin: 0 auto;
+    `}
+`
+
+export const ContentL = styled.div<{ $center?: boolean }>`
+  width: 100%;
+  max-width: var(--content-l);
+  ${({ $center }) =>
+    $center &&
+    css`
+      margin: 0 auto;
+    `}
+`
+
+export const ContentXL = styled.div<{ $center?: boolean }>`
+  width: 100%;
+  max-width: var(--content-xl);
+  ${({ $center }) =>
+    $center &&
+    css`
+      margin: 0 auto;
+    `}
+`
+
+export const VerticalSection = styled.div<{ $gap?: 'sm' | 'md' | 'lg'; $alignCenter?: boolean }>`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ $gap }) => ($gap === 'sm' ? '44px' : $gap === 'lg' ? '88px' : '64px')};
+  align-items: ${({ $alignCenter }) => ($alignCenter ? 'center' : 'stretch')};
+
+  @media (max-width: 991px) {
+    gap: ${({ $gap }) => ($gap === 'sm' ? '32px' : $gap === 'lg' ? '56px' : '44px')};
+  }
+`
+
+export const VerticalContent = styled.div<{ $align?: 'left' | 'center'; $gap?: number }>`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ $gap }) => ($gap ?? 24)}px;
+  align-items: ${({ $align }) => ($align === 'center' ? 'center' : 'flex-start')};
+  text-align: ${({ $align }) => ($align === 'center' ? 'center' : 'left')};
+`
+
+/* TYPOGRAPHY (Metis Cal Sans + Inter at exact Bonsai scale) */
+export const HeadingH1 = styled.h1`
+  font-family: ${({ theme }) => theme.fontFamily.cal};
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+
+  @media (max-width: 991px) {
+    font-size: 40px;
+    line-height: 1.12;
+  }
+`
+
+export const HeadingH2 = styled.h2`
+  font-family: ${({ theme }) => theme.fontFamily.cal};
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  color: var(--foreground);
+
+  @media (max-width: 991px) {
+    font-size: 33px;
+    line-height: 1.15;
+  }
+`
+
+export const MutedSpan = styled.span`
+  color: var(--foreground-muted);
+`
+
+export const HeadingH5 = styled.h3`
+  font-family: ${({ theme }) => theme.fontFamily.cal};
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+`
+
+export const BodyText = styled.p`
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--foreground-muted);
+`
+
+export const SmallText = styled.span`
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--foreground-muted);
+`
+
+/* 1. HERO CENTERED WITH GRID MESH BACKGROUND */
+export const HeroSection = styled(Section)`
+  position: relative;
+  padding-top: 120px;
+  padding-bottom: 112px;
+
+  @media (max-width: 991px) {
+    padding-top: 84px;
+    padding-bottom: 80px;
+  }
+`
+
+export const HeroAmbientLayer = styled.div`
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+`
+
+export const HeroGridMesh = styled.div`
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(28, 34, 49, 0.48) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 34, 49, 0.48) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 30%, transparent 82%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 30%, transparent 82%);
+`
+
+export const HeroRadialGlow = styled.div`
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 780px;
+  height: 440px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(127, 86, 217, 0.16) 0%, rgba(97, 114, 243, 0.06) 45%, transparent 72%);
+  filter: blur(28px);
+`
+
+export const HeroCenterWrap = styled.div`
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+`
+
+export const PartnerRow = styled.div`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  white-space: nowrap;
-  border-radius: 5px;
-  font-size: 0.8125rem;
+  gap: 10px;
+`
+
+export const PartnerBadge = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 200px;
+  background-color: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  font-family: ${({ theme }) => theme.fontFamily.mono};
+  font-size: 12px;
   font-weight: 600;
+  color: var(--brand-light);
+`
+
+export const PartnerDot = styled.span`
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background-color: var(--brand);
-  border: 1px solid var(--brand);
-  color: var(--brand-foreground);
-  height: 2.25rem;
-  padding: 0 1rem;
+`
+
+export const HeroCtaRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+`
+
+export const ReviewSummary = styled.div<{ $bright?: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: ${({ $bright }) => ($bright ? 0.95 : 0.72)};
+`
+
+export const StarsRow = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--brand-light);
+`
+
+/* 2. BENTO THIRDS ICON CARDS */
+export const BentoThirds = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--bento-gap);
+  width: 100%;
+
+  @media (max-width: 991px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+`
+
+export const IconCard = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px;
+  border-radius: var(--radius-default);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
-  transition: background-color 0.15s ease;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
 
   &:hover {
-    background-color: var(--brand-hover);
+    border-color: var(--brand-border);
+    background-color: var(--surface-hover);
+    transform: translateY(-2px);
   }
 `
 
-export const SecondaryBtn = styled.a`
+export const IconCardBadge = styled.div`
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background-color: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  color: var(--brand-light);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  white-space: nowrap;
-  border-radius: 5px;
-  font-size: 0.8125rem;
-  font-weight: 500;
+`
+
+export const IconCardBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+`
+
+export const IconCardTitle = styled.div`
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--foreground);
+`
+
+export const IconCardDesc = styled.p`
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--foreground-muted);
+`
+
+/* 3. QUOTE SLIDER SECTION (1fr 2fr split) */
+export const QuoteSliderSection = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 72px;
+  align-items: center;
+
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+`
+
+export const QuoteCard = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: var(--radius-default);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  min-height: 360px;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+  }
+`
+
+export const QuoteVisualPanel = styled.div`
+  position: relative;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(182, 146, 246, 0.35), transparent 52%),
+    linear-gradient(145deg, #2d1b63 0%, #15192a 60%, #090a0f 100%);
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 767px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+`
+
+export const QuoteVisualBadge = styled.span`
+  width: fit-content;
+  padding: 4px 11px;
+  border-radius: 200px;
+  background: rgba(12, 14, 20, 0.72);
+  border: 1px solid var(--brand-border);
+  font-family: ${({ theme }) => theme.fontFamily.mono};
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand-light);
+`
+
+export const QuoteMetricBlock = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+`
+
+export const QuoteMetricValue = styled.div`
+  font-family: ${({ theme }) => theme.fontFamily.cal};
+  font-size: 36px;
+  line-height: 1.1;
+  color: var(--foreground);
+`
+
+export const QuoteMetricSub = styled.div`
+  font-size: 13px;
+  color: rgba(237, 241, 247, 0.75);
+`
+
+export const QuoteSnippetCard = styled.div`
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: rgba(9, 10, 15, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: ${({ theme }) => theme.fontFamily.mono};
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--foreground-muted);
+`
+
+export const QuoteSnippetLabel = styled.div`
+  color: var(--brand-light);
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 10.5px;
+`
+
+export const QuoteCardBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 28px;
+`
+
+export const QuoteText = styled.p`
+  font-family: ${({ theme }) => theme.fontFamily.cal};
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--foreground);
+`
+
+export const QuoteCardFooter = styled.div`
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+`
+
+export const SliderControls = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+`
+
+export const SliderIconBtn = styled.button`
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
   border: 1px solid var(--border);
   background-color: var(--surface-raised);
   color: var(--foreground);
-  height: 2.25rem;
-  padding: 0 1rem;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
-
-  &:hover {
-    background-color: var(--surface-hover);
-    border-color: var(--foreground-subtle);
-  }
-`
-
-export const WindowContainer = styled.div`
-  position: relative;
-  max-width: 66rem;
-  margin: 0 auto;
-  padding: 0 1rem;
-
-  @media (min-width: 640px) {
-    padding: 0 1.5rem;
-  }
-`
-
-/* SHARED SECTION STYLES */
-export const AltSection = styled.section`
-  position: relative;
-  background-color: #090a0f;
-  border-top: 1px solid var(--border-soft);
-  padding: 3.5rem 0;
-
-  @media (min-width: 640px) {
-    padding: 5rem 0;
-  }
-`
-
-export const BaseSection = styled.section`
-  position: relative;
-  background-color: var(--background);
-  border-top: 1px solid var(--border-soft);
-  padding: 3.5rem 0;
-
-  @media (min-width: 640px) {
-    padding: 5rem 0;
-  }
-`
-
-export const SectionContainer = styled.div<{ $maxWidth?: string }>`
-  max-width: ${({ $maxWidth }) => $maxWidth || '72rem'};
-  margin: 0 auto;
-  padding: 0 1.5rem;
-
-  @media (min-width: 1024px) {
-    padding: 0 2rem;
-  }
-`
-
-export const SectionEyebrow = styled.p`
-  text-align: center;
-  font-size: 0.75rem;
-  line-height: 1.4rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: #b692f6;
-  text-transform: uppercase;
-`
-
-export const SectionTitle = styled.h2`
-  max-width: 38rem;
-  margin: 0.4rem auto 0.75rem;
-  text-align: center;
-  font-size: 1.55rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--foreground);
-
-  @media (min-width: 640px) {
-    font-size: 1.95rem;
-  }
-`
-
-export const SectionCopy = styled.div`
-  max-width: 38rem;
-  margin: 0 auto 2.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.95rem;
-  text-align: center;
-  font-size: 0.875rem;
-  line-height: 1.65;
-  color: var(--foreground-muted);
-
-  @media (min-width: 768px) {
-    font-size: 0.925rem;
-  }
-`
-
-export const ItalicQuote = styled.p`
-  text-align: center;
-  font-size: 0.975rem;
-  font-weight: 600;
-  font-style: italic;
-  color: var(--foreground);
-
-  @media (min-width: 768px) {
-    font-size: 1.075rem;
-  }
-`
-
-/* PRODUCT TABS */
-export const TabList = styled.div`
-  margin-bottom: 0.85rem;
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-`
-
-export const TabButton = styled.button<{ $active: boolean }>`
-  cursor: pointer;
-  min-height: 2.15rem;
-  border-radius: 6px;
-  border: 1px solid ${({ $active }) => ($active ? 'var(--brand)' : 'var(--border)')};
-  background-color: ${({ $active }) => ($active ? 'var(--brand)' : 'var(--surface)')};
-  color: ${({ $active }) => ($active ? 'var(--brand-foreground)' : 'var(--foreground-muted)')};
-  padding: 0 0.9rem;
-  font-size: 0.775rem;
-  font-weight: 600;
-  transition: all 0.15s ease;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease;
 
   &:hover {
-    background-color: ${({ $active }) => ($active ? 'var(--brand)' : 'var(--surface-hover)')};
-    color: var(--foreground);
+    border-color: var(--brand-border);
+    background-color: var(--surface-hover);
   }
 `
 
-export const TabCaption = styled.p`
-  max-width: 38rem;
-  min-height: 2.85rem;
-  margin: 0 auto 1.5rem;
-  text-align: center;
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--foreground-muted);
+/* 4. VERTICAL BENTO OF HORIZONTAL APP CARDS */
+export const VerticalBento = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: var(--bento-gap);
+  width: 100%;
 `
 
-/* CALLOUT SECTION */
-export const CalloutSection = styled.section`
-  position: relative;
-  background: linear-gradient(180deg, rgba(127, 86, 217, 0.11) 0%, #090a0f 100%);
-  border-top: 1px solid var(--brand-border);
-  border-bottom: 1px solid var(--border);
-  color: var(--foreground);
-  padding: 3.5rem 0;
-
-  @media (min-width: 640px) {
-    padding: 5rem 0;
-  }
-`
-
-export const CalloutGrid = styled.div`
-  max-width: 68rem;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+export const AppCardHorizontal = styled.div`
   display: grid;
-  align-items: center;
-  gap: 2.5rem;
-
-  @media (min-width: 1024px) {
-    grid-template-columns: 1.05fr 1fr;
-    padding: 0 2rem;
-  }
-`
-
-export const CalloutCard = styled.div`
-  border-radius: 0.65rem;
+  grid-template-columns: 1fr 1fr;
+  border-radius: var(--radius-default);
+  background-color: var(--surface-raised);
   border: 1px solid var(--border);
-  background-color: var(--surface);
   overflow: hidden;
-  box-shadow: var(--shadow-md);
-`
+  box-shadow: var(--shadow-sm);
 
-export const CalloutCardHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.55rem 0.9rem;
-  background-color: var(--rail);
-  border-bottom: 1px solid var(--border);
-  font-family: ${({ theme }) => theme.fontFamily.mono};
-  font-size: 0.68rem;
-  color: var(--foreground-muted);
-`
-
-export const CalloutList = styled.ul`
-  display: flex;
-  flex-direction: column;
-  padding: 0.75rem;
-  gap: 0.5rem;
-  font-size: 0.8125rem;
-`
-
-export const CalloutListItem = styled.li<{ $highlight?: boolean }>`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem 0.75rem;
-  border-radius: 6px;
-  padding: 0.65rem 0.85rem;
-  border: 1px solid ${({ $highlight }) => ($highlight ? 'var(--brand-border)' : 'var(--border)')};
-  background-color: ${({ $highlight }) => ($highlight ? 'var(--brand-soft)' : 'var(--surface-raised)')};
-  color: var(--foreground);
-  font-weight: ${({ $highlight }) => ($highlight ? 600 : 400)};
-`
-
-/* PRICING */
-export const PricingGrid = styled.div`
-  max-width: 48rem;
-  margin: 0 auto;
-  display: grid;
-  gap: 1.5rem;
-
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr;
   }
 `
 
-export const PricingCard = styled.div<{ $featured?: boolean }>`
+export const AppCardBody = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
-  border-radius: 0.75rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 36px;
+  padding: 32px;
+
+  @media (max-width: 767px) {
+    padding: 24px;
+    gap: 24px;
+  }
+`
+
+export const BulletList = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+`
+
+export const BulletItem = styled.li`
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--foreground-muted);
+`
+
+export const BulletCheck = styled.span`
+  color: var(--brand-light);
+  font-weight: 700;
+  flex-shrink: 0;
+`
+
+/* 5. ECOSYSTEM LOGO BOX GRID (4x2 Square Bento) */
+export const LogoBoxGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--bento-gap);
+  width: 100%;
+
+  @media (max-width: 991px) {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: var(--content-m);
+    margin: 0 auto;
+  }
+`
+
+export const LogoBox = styled.div`
+  aspect-ratio: 1;
+  border-radius: var(--radius-default);
   background-color: var(--surface);
-  padding: 1.5rem;
-  border: ${({ $featured }) => ($featured ? '1.5px solid var(--brand)' : '1px solid var(--border)')};
-  box-shadow: ${({ $featured }) =>
-    $featured ? '0 20px 35px -10px rgba(127, 86, 217, 0.22), 0 0 0 1px rgba(127, 86, 217, 0.2)' : 'var(--shadow-sm)'};
+  border: 1px solid var(--border);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    border-color: var(--brand-border);
+    background-color: var(--surface-raised);
+    transform: translateY(-2px);
+  }
+`
+
+export const LogoBoxCaption = styled.span`
+  font-size: 13px;
+  color: var(--foreground-subtle);
+`
+
+export const LogoBoxCenter = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+`
+
+export const LogoBoxIcon = styled.div`
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+`
+
+export const LogoBoxName = styled.div`
+  font-family: ${({ theme }) => theme.fontFamily.cal};
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--foreground);
+`
+
+/* 6. WORKFLOWS TEMPLATE GRID WITH GRADIENT BORDER WRAP + POPOUT CTA */
+export const TemplateGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--bento-gap);
+  width: 100%;
+
+  @media (max-width: 991px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+`
+
+export const GradientCardWrap = styled.div<{ $variant?: number }>`
+  border-radius: var(--radius-default);
+  padding: 6px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: ${({ $variant }) =>
+    $variant === 1
+      ? 'linear-gradient(135deg, #6172f3 0%, #7f56d9 55%, #2b1d5a 100%)'
+      : $variant === 2
+        ? 'linear-gradient(135deg, #7f56d9 0%, #12b76a 95%)'
+        : $variant === 3
+          ? 'linear-gradient(135deg, #f79009 0%, #7f56d9 55%, #3b1f7a 100%)'
+          : 'linear-gradient(135deg, #7f56d9 0%, #6172f3 55%, #3b1f7a 100%)'};
+`
+
+export const TemplateCard = styled.div`
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 224px;
+  border-radius: 4px;
+  background-color: var(--surface-raised);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+`
+
+export const TemplateCategory = styled.div`
+  font-family: ${({ theme }) => theme.fontFamily.cal};
+  font-size: 16px;
+  color: var(--foreground-muted);
+  margin-bottom: 4px;
+`
+
+export const TemplateTitle = styled.div`
+  font-family: ${({ theme }) => theme.fontFamily.cal};
+  font-size: 20px;
+  line-height: 1.28;
+  color: var(--foreground);
+`
+
+export const PopoutCta = styled.div`
+  width: 100%;
+  max-width: var(--content-m);
+  margin: 0 auto;
+  padding: 14px 16px 14px 32px;
+  border-radius: 800px;
+  background-color: var(--rail);
+  border: 1px solid var(--brand-border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  @media (max-width: 767px) {
+    border-radius: var(--radius-default);
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+`
+
+export const PopoutCtaText = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+`
+
+export const PopoutTitle = styled.div`
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--foreground);
+`
+
+export const PopoutSub = styled.div`
+  font-size: 13.5px;
+  color: var(--foreground-muted);
+`
+
+/* 7. PRICING BENTO & FAQ ACCORDION */
+export const BentoHalves = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bento-gap);
+  width: 100%;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+  }
+`
+
+export const PricingCard = styled.div<{ $inner?: boolean }>`
+  flex: 1;
+  height: 100%;
+  border-radius: ${({ $inner }) => ($inner ? '4px' : 'var(--radius-default)')};
+  background-color: var(--surface-raised);
+  border: ${({ $inner }) => ($inner ? 'none' : '1px solid var(--border)')};
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+`
+
+export const PricingHeader = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+`
+
+export const PlanBadge = styled.span<{ $featured?: boolean }>`
+  padding: 4px 10px;
+  border-radius: 200px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  ${({ $featured }) =>
+    $featured
+      ? css`
+          background-color: var(--brand-soft);
+          border: 1px solid var(--brand-border);
+          color: var(--brand-light);
+        `
+      : css`
+          background-color: var(--surface);
+          border: 1px solid var(--border);
+          color: var(--foreground-muted);
+        `}
+`
+
+export const PriceLine = styled.div`
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+`
+
+export const PriceAmount = styled.span`
+  font-family: ${({ theme }) => theme.fontFamily.cal};
+  font-size: 36px;
+  line-height: 1.1;
+  color: var(--foreground);
 `
 
 export const FeatureList = styled.ul`
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  color: var(--foreground-muted);
-  font-size: 0.82rem;
+  gap: 11px;
+  margin-bottom: 8px;
 `
 
-export const FeatureItem = styled.li`
+export const FeatureListItem = styled.li`
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
-`
-
-/* FAQ */
-export const FaqGrid = styled.dl`
-  margin-top: 1.75rem;
-  display: grid;
-  gap: 0.9rem;
-
-  @media (min-width: 640px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  @media (min-width: 1024px) {
-    margin-top: 2.75rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-`
-
-export const FaqCard = styled.div`
-  padding: 1.15rem;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  border-radius: 0.6rem;
-  transition: border-color 0.15s ease;
-
-  &:hover {
-    border-color: var(--brand-border);
-  }
-`
-
-export const FaqDt = styled.dt`
-  font-size: 0.85rem;
-  line-height: 1.45;
-  font-weight: 600;
-  color: var(--foreground);
-`
-
-export const FaqDd = styled.dd`
-  margin-top: 0.4rem;
-  font-size: 0.79rem;
-  line-height: 1.55;
+  gap: 9px;
+  font-size: 14.5px;
+  line-height: 1.5;
   color: var(--foreground-muted);
 `
 
-/* FOOTER */
-export const FooterOuter = styled.footer`
-  padding: 2.25rem 1rem;
+export const FaqList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: var(--bento-gap);
+  width: 100%;
+`
 
-  @media (min-width: 768px) {
-    padding: 2.75rem 1.5rem;
+export const FaqItemCard = styled.div`
+  border-radius: var(--radius-default);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
+  overflow: hidden;
+`
+
+export const FaqTrigger = styled.button`
+  cursor: pointer;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  color: var(--foreground);
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.16s ease;
+
+  &:hover {
+    background-color: var(--surface-hover);
   }
 `
 
-export const FooterInner = styled.div`
-  max-width: 68rem;
+export const FaqChevron = styled.svg<{ $open: boolean }>`
+  flex-shrink: 0;
+  color: var(--foreground-muted);
+  transition: transform 0.2s ease;
+  transform: ${({ $open }) => ($open ? 'rotate(180deg)' : 'rotate(0deg)')};
+`
+
+export const FaqAnswer = styled.div`
+  padding: 0 24px 20px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--foreground-muted);
+`
+
+/* 8. SIGNATURE BONSAI DARK FOOTER */
+export const FooterTop = styled.div`
+  max-width: var(--content-m);
   margin: 0 auto;
+  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  gap: 20px;
+`
+
+export const FooterBentoRow = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bento-gap);
+  width: 100%;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+  }
+`
+
+export const FooterCtaBox = styled.div`
+  position: relative;
+  border-radius: var(--radius-default);
+  min-height: 220px;
+  padding: 56px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(182, 146, 246, 0.55), transparent 48%),
+    linear-gradient(90deg, #7f56d9 0%, #6172f3 52%, #3b1f7a 100%);
+`
+
+export const FooterQuoteBox = styled.div`
+  border-radius: var(--radius-default);
+  background-color: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  text-align: left;
+`
+
+export const FooterQuoteText = styled.p`
+  font-family: ${({ theme }) => theme.fontFamily.cal};
+  font-size: 20px;
+  line-height: 1.38;
+  color: var(--foreground);
+`
+
+export const FooterAuthorRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+`
+
+export const FooterAvatar = styled.img`
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+`
+
+export const FooterMenus = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+  width: 100%;
+
+  @media (max-width: 991px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+`
+
+export const FooterMenuCol = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+`
+
+export const FooterMenuTitle = styled.div`
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 4px;
+`
+
+export const FooterMenuLink = styled.a`
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground-muted);
+  transition: color 0.18s ease;
+  width: fit-content;
+
+  &:hover {
+    color: var(--foreground);
+  }
+`
+
+export const FooterMenuBtn = styled.button`
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground-muted);
+  transition: color 0.18s ease;
+  width: fit-content;
+
+  &:hover {
+    color: var(--foreground);
+  }
+`
+
+export const FooterBottom = styled.div`
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+`
+
+export const FooterBottomLeft = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`
+
+export const FooterDisclaimer = styled.p`
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--foreground-subtle);
+  max-width: 720px;
+`
+
+/* WORKFLOW DETAIL MODAL */
+export const WorkflowModalOverlay = styled.div`
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8, 10, 14, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+`
+
+export const WorkflowModalCard = styled.div`
+  width: 100%;
+  max-width: 560px;
+  border-radius: 8px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+`
+
+export const WorkflowStepItem = styled.li`
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--foreground-muted);
+`
+
+export const StepNum = styled.span`
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  color: var(--brand-light);
+  font-family: ${({ theme }) => theme.fontFamily.mono};
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 `
