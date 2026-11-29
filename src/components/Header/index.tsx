@@ -156,7 +156,7 @@ export const Header: React.FC = () => {
             {t('nav.langSwitch')}
           </LangBtn>
           <DesktopUtilityLink href={APP_RELEASE_CONFIG.releasesPageUrl} target="_blank" rel="noopener noreferrer">
-            {t('nav.github')}
+            {t('nav.releases')}
           </DesktopUtilityLink>
           <DesktopCtaWrap>
             <DownloadDropdown label={t('nav.download')} size="compact" align="right" />
@@ -240,7 +240,9 @@ export const Header: React.FC = () => {
               </MegaCol>
 
               <MegaFeaturedCard href="#ecosystem" onClick={() => setOpenMenu(null)}>
-                <MegaFeaturedBadge>● MCP Protocol • v{APP_RELEASE_CONFIG.version}</MegaFeaturedBadge>
+                <MegaFeaturedBadge>
+                  ● {t('nav.mega.featuredBadge')} • v{APP_RELEASE_CONFIG.version}
+                </MegaFeaturedBadge>
                 <MegaFeaturedTitle>{t('nav.mega.featuredTitle')}</MegaFeaturedTitle>
                 <MegaFeaturedDesc>{t('nav.mega.featuredDesc')}</MegaFeaturedDesc>
               </MegaFeaturedCard>
@@ -274,7 +276,7 @@ export const Header: React.FC = () => {
               </MegaCol>
 
               <MegaFeaturedCard href="#showcase" onClick={() => setOpenMenu(null)}>
-                <MegaFeaturedBadge>100% Local RAG</MegaFeaturedBadge>
+                <MegaFeaturedBadge>{t('nav.mega.useCasesFeaturedBadge')}</MegaFeaturedBadge>
                 <MegaFeaturedTitle>{t('nav.mega.useCasesFeaturedTitle')}</MegaFeaturedTitle>
                 <MegaFeaturedDesc>{t('nav.mega.useCasesFeaturedDesc')}</MegaFeaturedDesc>
               </MegaFeaturedCard>
@@ -309,7 +311,7 @@ export const Header: React.FC = () => {
               variant="secondary"
               fullWidth
             >
-              {t('nav.github')}
+              {t('nav.releases')}
             </PillButton>
           </MobileActions>
         </MobileDrawer>

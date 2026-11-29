@@ -94,6 +94,7 @@ export const GlobalStyles = createGlobalStyle`
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
 
   body {
@@ -104,7 +105,7 @@ export const GlobalStyles = createGlobalStyle`
     font-size: 16px;
     line-height: 1.5;
     letter-spacing: -0.011em;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {

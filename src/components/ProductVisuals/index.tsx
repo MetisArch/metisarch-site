@@ -88,12 +88,7 @@ export const HeroDashboardMockup: React.FC = () => {
             <SideLabel>{t('hero.dashboard.sidebarTitle')}</SideLabel>
             {Array.isArray(sidebarItems) &&
               sidebarItems.map((item, idx) => (
-                <WorkspaceItem
-                  key={item}
-                  type="button"
-                  $active={selectedWs === idx}
-                  onClick={() => setSelectedWs(idx)}
-                >
+                <WorkspaceItem key={item} type="button" $active={selectedWs === idx} onClick={() => setSelectedWs(idx)}>
                   <span style={{ color: selectedWs === idx ? '#b692f6' : '#636a79' }}>◆</span>
                   <span>{item}</span>
                 </WorkspaceItem>
@@ -143,7 +138,7 @@ export const HeroDashboardMockup: React.FC = () => {
               <CurationText>{t('hero.dashboard.curationText')}</CurationText>
             </CurationCopy>
             <CurationActionBtn type="button" $approved={approved} onClick={() => setApproved((prev) => !prev)}>
-              {approved ? '✓ RAG Atualizado' : t('hero.dashboard.curationBtn')}
+              {approved ? t('hero.dashboard.curationDone') : t('hero.dashboard.curationBtn')}
             </CurationActionBtn>
           </CurationBar>
         </DashboardMain>
@@ -170,14 +165,8 @@ export const FeatureAppShot: React.FC<FeatureAppShotProps> = ({ variant }) => {
     <AppShotWrapper>
       <GraphicCanvas $variant={variant}>
         <GraphicTextureSvg viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
-          <path
-            d="M0 90 C150 20, 320 180, 600 70 L600 440 L0 440 Z"
-            fill="rgba(255,255,255,0.14)"
-          />
-          <path
-            d="M0 240 C200 150, 410 310, 600 200 L600 440 L0 440 Z"
-            fill="rgba(12,14,20,0.38)"
-          />
+          <path d="M0 90 C150 20, 320 180, 600 70 L600 440 L0 440 Z" fill="rgba(255,255,255,0.14)" />
+          <path d="M0 240 C200 150, 410 310, 600 200 L600 440 L0 440 Z" fill="rgba(12,14,20,0.38)" />
           <circle cx="480" cy="95" r="110" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
           <circle cx="480" cy="95" r="165" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
         </GraphicTextureSvg>

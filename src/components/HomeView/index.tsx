@@ -62,6 +62,7 @@ import {
   LogoBox,
   LogoBoxCaption,
   LogoBoxCenter,
+  LogoBoxDesc,
   LogoBoxGrid,
   LogoBoxIcon,
   LogoBoxName,
@@ -216,45 +217,68 @@ const PILLAR_ICONS = [
 ]
 
 const ECOSYSTEM_ICONS = [
-  <svg key="cursor" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <path d="m4 4 7.07 17 2.51-7.39L21 11.07z" />
+  /* Regras de negócio */
+  <svg
+    key="business-rules"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.9"
+  >
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    <path d="m9 12 2 2 4-4" />
   </svg>,
-  <svg key="claude" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <polyline points="4 17 10 11 4 5" />
-    <line x1="12" x2="20" y1="19" y2="19" />
+  /* Produto */
+  <svg key="product" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 17 12 22 22 17" />
+    <polyline points="2 12 12 17 22 12" />
   </svg>,
-  <svg key="vscode" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+  /* Desenvolvimento */
+  <svg key="dev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
     <polyline points="16 18 22 12 16 6" />
     <polyline points="8 6 2 12 8 18" />
   </svg>,
-  <svg key="windsurf" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
-    <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
-    <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
+  /* Arquitetura */
+  <svg key="arch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+    <rect width="7" height="7" x="3" y="3" rx="1" />
+    <rect width="7" height="7" x="14" y="3" rx="1" />
+    <rect width="7" height="7" x="14" y="14" rx="1" />
+    <rect width="7" height="7" x="3" y="14" rx="1" />
   </svg>,
-  <svg key="github" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
+  /* Onboarding */
+  <svg key="onboarding" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+    <circle cx="12" cy="12" r="10" />
+    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
   </svg>,
-  <svg key="azure" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+  /* Suporte técnico */
+  <svg key="support" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
   </svg>,
-  <svg key="docker" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <path d="M22 12.5c0-.83-.67-1.5-1.5-1.5-.62 0-1.15.38-1.38.91-.5-.26-1.08-.41-1.72-.41H3c-.55 0-1 .45-1 1 0 3.87 3.13 7 7 7h6c3.31 0 6-2.69 6-6 .55 0 1-.45 1-1Z" />
-    <rect width="3" height="3" x="5" y="8" rx=".5" />
-    <rect width="3" height="3" x="9" y="8" rx=".5" />
-    <rect width="3" height="3" x="13" y="8" rx=".5" />
-    <rect width="3" height="3" x="9" y="4" rx=".5" />
+  /* Assistentes de IA */
+  <svg key="ai" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+    <rect width="16" height="16" x="4" y="4" rx="2" />
+    <rect width="6" height="6" x="9" y="9" rx="1" />
+    <path d="M15 2v2" />
+    <path d="M15 20v2" />
+    <path d="M2 15h2" />
+    <path d="M2 9h2" />
+    <path d="M20 15h2" />
+    <path d="M20 9h2" />
+    <path d="M9 2v2" />
+    <path d="M9 20v2" />
   </svg>,
-  <svg key="docs" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-    <polyline points="14 2 14 8 20 8" />
-    <line x1="16" x2="8" y1="13" y2="13" />
-    <line x1="16" x2="8" y1="17" y2="17" />
+  /* Uso pessoal */
+  <svg key="personal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
   </svg>,
 ]
 
 const SHOWCASE_VARIANTS: ('rag' | 'audit' | 'curation')[] = ['rag', 'audit', 'curation']
+const SHOWCASE_LINKS = ['#workflows', '#faq', '#pricing']
 
 export const HomeView: React.FC = () => {
   const { t, i18n } = useTranslation()
@@ -428,7 +452,9 @@ export const HomeView: React.FC = () => {
               <QuoteSliderSection>
                 <VerticalContent $align="left" $gap={24}>
                   <HeadingH2>{t('quoteSection.title')}</HeadingH2>
-                  <DownloadDropdown label={t('quoteSection.cta')} align="left" />
+                  <PillButton href="#showcase" variant="secondary">
+                    {t('quoteSection.cta')}
+                  </PillButton>
                   <ReviewSummary>
                     <FiveStars />
                     <SmallText>{t('quoteSection.reviewLabel')}</SmallText>
@@ -540,13 +566,9 @@ export const HomeView: React.FC = () => {
                               </BulletList>
                             </VerticalContent>
 
-                            {idx === 2 ? (
-                              <PillButton href="#pricing" variant="primary">
-                                {card.cta}
-                              </PillButton>
-                            ) : (
-                              <DownloadDropdown label={card.cta} align="left" />
-                            )}
+                            <PillButton href={SHOWCASE_LINKS[idx]} variant="secondary">
+                              {card.cta}
+                            </PillButton>
                           </AppCardBody>
 
                           <FeatureAppShot variant={SHOWCASE_VARIANTS[idx]} />
@@ -584,7 +606,7 @@ export const HomeView: React.FC = () => {
                             <LogoBoxIcon>{ECOSYSTEM_ICONS[idx % ECOSYSTEM_ICONS.length]}</LogoBoxIcon>
                             <LogoBoxName>{item.name}</LogoBoxName>
                           </LogoBoxCenter>
-                          <LogoBoxCaption>{item.sub}</LogoBoxCaption>
+                          <LogoBoxDesc>{item.sub}</LogoBoxDesc>
                         </LogoBox>
                       ))}
                   </LogoBoxGrid>
@@ -786,19 +808,6 @@ export const HomeView: React.FC = () => {
               </VerticalSection>
             </Container>
           </Section>
-
-          {/* 8. PRE-FOOTER CENTERED CTA SECTION ("Comece em 30 segundos.") */}
-          <Section $bg="gradient">
-            <Container>
-              <ContentM $center>
-                <VerticalContent $align="center" $gap={22}>
-                  <HeadingH2>{t('finalCta.title')}</HeadingH2>
-                  <BodyText>{t('finalCta.subtitle')}</BodyText>
-                  <DownloadDropdown label={t('finalCta.cta')} />
-                </VerticalContent>
-              </ContentM>
-            </Container>
-          </Section>
         </Main>
 
         {/* 9. SIGNATURE DARK FOOTER */}
@@ -822,10 +831,7 @@ export const HomeView: React.FC = () => {
                   <FooterQuoteBox>
                     <FooterQuoteText>{t('footer.quote')}</FooterQuoteText>
                     <FooterAuthorRow>
-                      <FooterAvatar
-                        src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo.png`}
-                        alt="MetisArch"
-                      />
+                      <FooterAvatar src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo.png`} alt="MetisArch" />
                       <div>
                         <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--foreground)' }}>
                           {t('footer.quoteAuthor')}
@@ -871,22 +877,14 @@ export const HomeView: React.FC = () => {
                     <FooterMenuLink href={APP_RELEASE_CONFIG.files.linuxAppImage.url}>
                       {t('hero.downloadMenu.linuxAppImage')}
                     </FooterMenuLink>
-                    <FooterMenuLink
-                      href={APP_RELEASE_CONFIG.releasesPageUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <FooterMenuLink href={APP_RELEASE_CONFIG.releasesPageUrl} target="_blank" rel="noopener noreferrer">
                       {t('hero.downloadMenu.mac')}
                     </FooterMenuLink>
                   </FooterMenuCol>
 
                   <FooterMenuCol>
                     <FooterMenuTitle>{t('footer.col4Title')}</FooterMenuTitle>
-                    <FooterMenuLink
-                      href={APP_RELEASE_CONFIG.releasesPageUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <FooterMenuLink href={APP_RELEASE_CONFIG.releasesPageUrl} target="_blank" rel="noopener noreferrer">
                       {t('footer.links.releases')}
                     </FooterMenuLink>
                     <FooterMenuLink href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/llms.txt`}>
@@ -904,10 +902,7 @@ export const HomeView: React.FC = () => {
                 <div>
                   <FooterBottom>
                     <FooterBottomLeft>
-                      <Link
-                        href="/"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-                      >
+                      <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                         <img
                           src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo.png`}
                           alt="MetisArch Logo"

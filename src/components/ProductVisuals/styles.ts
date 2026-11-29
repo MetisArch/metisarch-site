@@ -278,8 +278,14 @@ export const AppShotWrapper = styled.div`
   background-color: var(--rail);
 
   @media (max-width: 991px) {
-    height: 360px;
+    height: auto;
+    min-height: 320px;
     padding: 24px;
+  }
+
+  @media (max-width: 640px) {
+    min-height: auto;
+    padding: 16px;
   }
 `
 
@@ -292,8 +298,7 @@ export const GraphicCanvas = styled.div<{ $variant: 'rag' | 'audit' | 'curation'
   ${({ $variant }) =>
     $variant === 'rag' &&
     css`
-      background:
-        radial-gradient(circle at 18% 20%, rgba(182, 146, 246, 0.55), transparent 45%),
+      background: radial-gradient(circle at 18% 20%, rgba(182, 146, 246, 0.55), transparent 45%),
         radial-gradient(circle at 82% 85%, rgba(97, 114, 243, 0.55), transparent 50%),
         linear-gradient(135deg, #7f56d9 0%, #5b3ec8 48%, #221b4f 100%);
     `}
@@ -301,8 +306,7 @@ export const GraphicCanvas = styled.div<{ $variant: 'rag' | 'audit' | 'curation'
   ${({ $variant }) =>
     $variant === 'audit' &&
     css`
-      background:
-        radial-gradient(circle at 80% 18%, rgba(247, 144, 9, 0.35), transparent 42%),
+      background: radial-gradient(circle at 80% 18%, rgba(247, 144, 9, 0.35), transparent 42%),
         radial-gradient(circle at 20% 80%, rgba(127, 86, 217, 0.65), transparent 55%),
         linear-gradient(135deg, #4b2d96 0%, #6172f3 55%, #1d2244 100%);
     `}
@@ -310,8 +314,7 @@ export const GraphicCanvas = styled.div<{ $variant: 'rag' | 'audit' | 'curation'
   ${({ $variant }) =>
     $variant === 'curation' &&
     css`
-      background:
-        radial-gradient(circle at 24% 25%, rgba(18, 183, 106, 0.35), transparent 45%),
+      background: radial-gradient(circle at 24% 25%, rgba(18, 183, 106, 0.35), transparent 45%),
         radial-gradient(circle at 75% 75%, rgba(127, 86, 217, 0.65), transparent 55%),
         linear-gradient(135deg, #351d70 0%, #7f56d9 52%, #29387a 100%);
     `}
@@ -342,14 +345,15 @@ export const OffsetWindowCard = styled.div`
   overflow: hidden;
 
   @media (max-width: 991px) {
-    width: 104%;
-    margin-top: 12px;
-    margin-left: 4px;
+    width: 100%;
+    margin-top: 0;
+    margin-left: 0;
   }
 `
 
 export const ShotHeader = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -408,6 +412,12 @@ export const ShotRow = styled.div<{ $muted?: boolean }>`
   background-color: var(--surface-raised);
   border: 1px solid var(--border);
   opacity: ${({ $muted }) => ($muted ? 0.52 : 1)};
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
 `
 
 export const ShotRowTitle = styled.span`
@@ -458,6 +468,10 @@ export const CurationCompareGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
 `
 
 export const CompareBox = styled.div<{ $tone: 'old' | 'new' }>`

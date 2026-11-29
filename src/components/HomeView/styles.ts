@@ -16,6 +16,7 @@ export const Main = styled.main`
 export const Section = styled.section<{ $bg?: 'base' | 'neutral' | 'gradient' | 'footer' }>`
   padding-top: var(--section-padding);
   padding-bottom: var(--section-padding);
+  scroll-margin-top: var(--navbar-height);
   ${({ $bg }) =>
     $bg === 'gradient'
       ? css`
@@ -92,7 +93,7 @@ export const VerticalSection = styled.div<{ $gap?: 'sm' | 'md' | 'lg'; $alignCen
 export const VerticalContent = styled.div<{ $align?: 'left' | 'center'; $gap?: number }>`
   display: flex;
   flex-direction: column;
-  gap: ${({ $gap }) => ($gap ?? 24)}px;
+  gap: ${({ $gap }) => $gap ?? 24}px;
   align-items: ${({ $align }) => ($align === 'center' ? 'center' : 'flex-start')};
   text-align: ${({ $align }) => ($align === 'center' ? 'center' : 'left')};
 `
@@ -110,6 +111,11 @@ export const HeadingH1 = styled.h1`
     font-size: 40px;
     line-height: 1.12;
   }
+
+  @media (max-width: 640px) {
+    font-size: 32px;
+    line-height: 1.14;
+  }
 `
 
 export const HeadingH2 = styled.h2`
@@ -124,6 +130,11 @@ export const HeadingH2 = styled.h2`
     font-size: 33px;
     line-height: 1.15;
   }
+
+  @media (max-width: 640px) {
+    font-size: 28px;
+    line-height: 1.18;
+  }
 `
 
 export const MutedSpan = styled.span`
@@ -137,12 +148,21 @@ export const HeadingH5 = styled.h3`
   line-height: 1.3;
   letter-spacing: -0.015em;
   color: var(--foreground);
+
+  @media (max-width: 640px) {
+    font-size: 20px;
+  }
 `
 
 export const BodyText = styled.p`
   font-size: 16px;
   line-height: 1.6;
   color: var(--foreground-muted);
+
+  @media (max-width: 640px) {
+    font-size: 15px;
+    line-height: 1.55;
+  }
 `
 
 export const SmallText = styled.span`
@@ -161,6 +181,11 @@ export const HeroSection = styled(Section)`
     padding-top: 84px;
     padding-bottom: 80px;
   }
+
+  @media (max-width: 640px) {
+    padding-top: 56px;
+    padding-bottom: 60px;
+  }
 `
 
 export const HeroAmbientLayer = styled.div`
@@ -174,8 +199,7 @@ export const HeroAmbientLayer = styled.div`
 export const HeroGridMesh = styled.div`
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(28, 34, 49, 0.48) 1px, transparent 1px),
+  background-image: linear-gradient(to right, rgba(28, 34, 49, 0.48) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(28, 34, 49, 0.48) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 30%, transparent 82%);
@@ -204,9 +228,10 @@ export const HeroCenterWrap = styled.div`
 
 export const PartnerRow = styled.div`
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px 10px;
 `
 
 export const PartnerBadge = styled.span`
@@ -242,8 +267,15 @@ export const HeroCtaRow = styled.div`
 export const ReviewSummary = styled.div<{ $bright?: boolean }>`
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   opacity: ${({ $bright }) => ($bright ? 0.95 : 0.72)};
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
 `
 
 export const StarsRow = styled.div`
@@ -355,14 +387,14 @@ export const QuoteVisualPanel = styled.div`
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
-  background:
-    radial-gradient(circle at 18% 18%, rgba(182, 146, 246, 0.35), transparent 52%),
+  background: radial-gradient(circle at 18% 18%, rgba(182, 146, 246, 0.35), transparent 52%),
     linear-gradient(145deg, #2d1b63 0%, #15192a 60%, #090a0f 100%);
   border-right: 1px solid var(--border);
 
   @media (max-width: 767px) {
     border-right: none;
     border-bottom: 1px solid var(--border);
+    padding: 22px 18px;
   }
 `
 
@@ -389,6 +421,10 @@ export const QuoteMetricValue = styled.div`
   font-size: 36px;
   line-height: 1.1;
   color: var(--foreground);
+
+  @media (max-width: 640px) {
+    font-size: 28px;
+  }
 `
 
 export const QuoteMetricSub = styled.div`
@@ -405,6 +441,7 @@ export const QuoteSnippetCard = styled.div`
   font-size: 11.5px;
   line-height: 1.65;
   color: var(--foreground-muted);
+  word-break: break-word;
 `
 
 export const QuoteSnippetLabel = styled.div`
@@ -420,6 +457,11 @@ export const QuoteCardBody = styled.div`
   justify-content: space-between;
   gap: 28px;
   padding: 28px;
+
+  @media (max-width: 640px) {
+    padding: 22px 18px;
+    gap: 20px;
+  }
 `
 
 export const QuoteText = styled.p`
@@ -428,6 +470,10 @@ export const QuoteText = styled.p`
   font-weight: 600;
   line-height: 1.38;
   color: var(--foreground);
+
+  @media (max-width: 640px) {
+    font-size: 18px;
+  }
 `
 
 export const QuoteCardFooter = styled.div`
@@ -533,19 +579,24 @@ export const LogoBoxGrid = styled.div`
     max-width: var(--content-m);
     margin: 0 auto;
   }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
 `
 
 export const LogoBox = styled.div`
-  aspect-ratio: 1;
+  min-height: 248px;
   border-radius: var(--radius-default);
   background-color: var(--surface);
   border: 1px solid var(--border);
-  padding: 18px;
+  padding: 22px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
   text-align: center;
+  gap: 16px;
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease,
@@ -556,11 +607,26 @@ export const LogoBox = styled.div`
     background-color: var(--surface-raised);
     transform: translateY(-2px);
   }
+
+  @media (max-width: 640px) {
+    min-height: auto;
+    padding: 20px 18px;
+    gap: 12px;
+  }
 `
 
 export const LogoBoxCaption = styled.span`
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--foreground-subtle);
+`
+
+export const LogoBoxDesc = styled.p`
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--foreground-muted);
 `
 
 export const LogoBoxCenter = styled.div`
@@ -571,12 +637,12 @@ export const LogoBoxCenter = styled.div`
 `
 
 export const LogoBoxIcon = styled.div`
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 10px;
   background-color: var(--surface-raised);
   border: 1px solid var(--border);
-  color: var(--foreground);
+  color: var(--brand-light);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -584,8 +650,9 @@ export const LogoBoxIcon = styled.div`
 
 export const LogoBoxName = styled.div`
   font-family: ${({ theme }) => theme.fontFamily.cal};
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 600;
+  line-height: 1.25;
   color: var(--foreground);
 `
 
@@ -713,10 +780,15 @@ export const PricingCard = styled.div<{ $inner?: boolean }>`
   display: flex;
   flex-direction: column;
   gap: 20px;
+
+  @media (max-width: 640px) {
+    padding: 22px 18px;
+  }
 `
 
 export const PricingHeader = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -805,6 +877,11 @@ export const FaqTrigger = styled.button`
   &:hover {
     background-color: var(--surface-hover);
   }
+
+  @media (max-width: 640px) {
+    padding: 16px 18px;
+    font-size: 15px;
+  }
 `
 
 export const FaqChevron = styled.svg<{ $open: boolean }>`
@@ -819,6 +896,11 @@ export const FaqAnswer = styled.div`
   font-size: 15px;
   line-height: 1.65;
   color: var(--foreground-muted);
+
+  @media (max-width: 640px) {
+    padding: 0 18px 16px;
+    font-size: 14px;
+  }
 `
 
 /* 8. SIGNATURE BONSAI DARK FOOTER */
@@ -852,9 +934,13 @@ export const FooterCtaBox = styled.div`
   align-items: center;
   justify-content: center;
   overflow: visible;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(182, 146, 246, 0.55), transparent 48%),
+  background: radial-gradient(circle at 20% 20%, rgba(182, 146, 246, 0.55), transparent 48%),
     linear-gradient(90deg, #7f56d9 0%, #6172f3 52%, #3b1f7a 100%);
+
+  @media (max-width: 640px) {
+    min-height: 168px;
+    padding: 36px 18px;
+  }
 `
 
 export const FooterQuoteBox = styled.div`
@@ -867,6 +953,11 @@ export const FooterQuoteBox = styled.div`
   justify-content: space-between;
   gap: 32px;
   text-align: left;
+
+  @media (max-width: 640px) {
+    padding: 22px 18px;
+    gap: 20px;
+  }
 `
 
 export const FooterQuoteText = styled.p`
@@ -874,6 +965,10 @@ export const FooterQuoteText = styled.p`
   font-size: 20px;
   line-height: 1.38;
   color: var(--foreground);
+
+  @media (max-width: 640px) {
+    font-size: 17px;
+  }
 `
 
 export const FooterAuthorRow = styled.div`

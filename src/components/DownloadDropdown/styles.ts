@@ -99,6 +99,7 @@ export const MenuPanel = styled.div<{ $align?: 'left' | 'center' | 'right' }>`
           `}
   z-index: 140;
   width: 280px;
+  max-width: calc(100vw - 32px);
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
