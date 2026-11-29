@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   AlertBox,
@@ -8,33 +8,12 @@ import {
   CompareBox,
   CompareLabel,
   CompareVal,
-  CurationActionBtn,
-  CurationBadge,
-  CurationBar,
   CurationCompareGrid,
-  CurationCopy,
-  CurationText,
-  DashboardBody,
-  DashboardFrame,
-  DashboardMain,
-  DashboardSidebar,
-  DashboardTopBar,
   DiffLine,
-  Dot,
   GraphicCanvas,
   GraphicTextureSvg,
-  HitCard,
-  HitFile,
-  HitHeader,
-  HitScore,
-  HitSnippet,
-  LiveDot,
-  LivePill,
   OffsetWindowCard,
   QueryBox,
-  QueryEyebrow,
-  QueryHeader,
-  QueryLatency,
   QueryPrompt,
   ShotBadge,
   ShotBody,
@@ -45,107 +24,7 @@ import {
   ShotRowTag,
   ShotRowTitle,
   ShotTitle,
-  SideLabel,
-  SourceItem,
-  SourceMeta,
-  SourceName,
-  TopBarTitle,
-  TrafficDots,
-  WorkspaceItem,
 } from './styles'
-
-interface SourceObj {
-  name: string
-  meta: string
-}
-
-export const HeroDashboardMockup: React.FC = () => {
-  const { t } = useTranslation()
-  const [selectedWs, setSelectedWs] = useState(0)
-  const [approved, setApproved] = useState(false)
-
-  const sidebarItems = t('hero.dashboard.sidebarItems', { returnObjects: true }) as string[]
-  const sources = t('hero.dashboard.sources', { returnObjects: true }) as SourceObj[]
-
-  return (
-    <DashboardFrame aria-label={t('hero.dashboard.appTitle')}>
-      <DashboardTopBar>
-        <TrafficDots>
-          <Dot $color="#f04438" />
-          <Dot $color="#f79009" />
-          <Dot $color="#12b76a" />
-        </TrafficDots>
-        <TopBarTitle>{t('hero.dashboard.appTitle')}</TopBarTitle>
-        <LivePill>
-          <LiveDot />
-          {t('hero.dashboard.mcpStatus')}
-        </LivePill>
-      </DashboardTopBar>
-
-      <DashboardBody>
-        <DashboardSidebar>
-          <div>
-            <SideLabel>{t('hero.dashboard.sidebarTitle')}</SideLabel>
-            {Array.isArray(sidebarItems) &&
-              sidebarItems.map((item, idx) => (
-                <WorkspaceItem key={item} type="button" $active={selectedWs === idx} onClick={() => setSelectedWs(idx)}>
-                  <span style={{ color: selectedWs === idx ? '#b692f6' : '#636a79' }}>◆</span>
-                  <span>{item}</span>
-                </WorkspaceItem>
-              ))}
-          </div>
-
-          <div>
-            <SideLabel>{t('hero.dashboard.sourcesTitle')}</SideLabel>
-            {Array.isArray(sources) &&
-              sources.map((src) => (
-                <SourceItem key={src.name}>
-                  <SourceName>{src.name}</SourceName>
-                  <SourceMeta>{src.meta}</SourceMeta>
-                </SourceItem>
-              ))}
-          </div>
-        </DashboardSidebar>
-
-        <DashboardMain>
-          <QueryBox>
-            <QueryHeader>
-              <QueryEyebrow>{t('hero.dashboard.queryLabel')}</QueryEyebrow>
-              <QueryLatency>{t('hero.dashboard.hitsBadge')}</QueryLatency>
-            </QueryHeader>
-            <QueryPrompt>{t('hero.dashboard.queryText')}</QueryPrompt>
-          </QueryBox>
-
-          <HitCard>
-            <HitHeader>
-              <HitFile>{t('hero.dashboard.hit1File')}</HitFile>
-              <HitScore>{t('hero.dashboard.hit1Score')}</HitScore>
-            </HitHeader>
-            <HitSnippet>{t('hero.dashboard.hit1Snippet')}</HitSnippet>
-          </HitCard>
-
-          <HitCard>
-            <HitHeader>
-              <HitFile>{t('hero.dashboard.hit2File')}</HitFile>
-              <HitScore>{t('hero.dashboard.hit2Score')}</HitScore>
-            </HitHeader>
-            <HitSnippet>{t('hero.dashboard.hit2Snippet')}</HitSnippet>
-          </HitCard>
-
-          <CurationBar>
-            <CurationCopy>
-              <CurationBadge>{t('hero.dashboard.curationBadge')}</CurationBadge>
-              <CurationText>{t('hero.dashboard.curationText')}</CurationText>
-            </CurationCopy>
-            <CurationActionBtn type="button" $approved={approved} onClick={() => setApproved((prev) => !prev)}>
-              {approved ? t('hero.dashboard.curationDone') : t('hero.dashboard.curationBtn')}
-            </CurationActionBtn>
-          </CurationBar>
-        </DashboardMain>
-      </DashboardBody>
-    </DashboardFrame>
-  )
-}
 
 interface FeatureAppShotProps {
   variant: 'rag' | 'audit' | 'curation'

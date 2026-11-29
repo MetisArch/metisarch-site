@@ -48,7 +48,7 @@ interface MegaItem {
 export const Header: React.FC = () => {
   const { t, i18n } = useTranslation()
   const isPt = i18n.language !== AppLanguage.EnUS
-  const [openMenu, setOpenMenu] = useState<'products' | 'useCases' | null>(null)
+  const [productsOpen, setProductsOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const headerRef = useRef<HTMLElement | null>(null)
 
@@ -59,12 +59,12 @@ export const Header: React.FC = () => {
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
-        setOpenMenu(null)
+        setProductsOpen(false)
       }
     }
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setOpenMenu(null)
+        setProductsOpen(false)
         setMobileOpen(false)
       }
     }
@@ -79,15 +79,13 @@ export const Header: React.FC = () => {
   const col1Items = t('nav.mega.col1Items', { returnObjects: true }) as MegaItem[]
   const col2Items = t('nav.mega.col2Items', { returnObjects: true }) as MegaItem[]
   const col3Items = t('nav.mega.col3Items', { returnObjects: true }) as MegaItem[]
-  const useCasesCol1 = t('nav.mega.useCasesCol1', { returnObjects: true }) as MegaItem[]
-  const useCasesCol2 = t('nav.mega.useCasesCol2', { returnObjects: true }) as MegaItem[]
 
   return (
     <NavbarOuter ref={headerRef}>
       <NavbarBg />
       <NavbarContents>
         <NavRowBlock>
-          <BrandLink href="/" onClick={() => setOpenMenu(null)}>
+          <BrandLink href="/" onClick={() => setProductsOpen(false)}>
             <LogoImg src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo.png`} alt="MetisArch Logo" />
             <BrandText>METISARCH</BrandText>
           </BrandLink>
@@ -96,9 +94,9 @@ export const Header: React.FC = () => {
             <NavLinksRow>
               <DropdownTriggerBtn
                 type="button"
-                $open={openMenu === 'products'}
-                aria-expanded={openMenu === 'products'}
-                onClick={() => setOpenMenu((prev) => (prev === 'products' ? null : 'products'))}
+                $open={productsOpen}
+                aria-expanded={productsOpen}
+                onClick={() => setProductsOpen((prev) => !prev)}
               >
                 <span>{t('nav.products')}</span>
                 <svg
@@ -116,35 +114,13 @@ export const Header: React.FC = () => {
                 </svg>
               </DropdownTriggerBtn>
 
-              <DropdownTriggerBtn
-                type="button"
-                $open={openMenu === 'useCases'}
-                aria-expanded={openMenu === 'useCases'}
-                onClick={() => setOpenMenu((prev) => (prev === 'useCases' ? null : 'useCases'))}
-              >
-                <span>{t('nav.useCases')}</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="13"
-                  height="13"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </DropdownTriggerBtn>
-
-              <NavLinkItem href="#workflows" onClick={() => setOpenMenu(null)}>
+              <NavLinkItem href="#workflows" onClick={() => setProductsOpen(false)}>
                 {t('nav.workflows')}
               </NavLinkItem>
-              <NavLinkItem href="#pricing" onClick={() => setOpenMenu(null)}>
+              <NavLinkItem href="#pricing" onClick={() => setProductsOpen(false)}>
                 {t('nav.pricing')}
               </NavLinkItem>
-              <NavLinkItem href="#faq" onClick={() => setOpenMenu(null)}>
+              <NavLinkItem href="#faq" onClick={() => setProductsOpen(false)}>
                 {t('nav.faq')}
               </NavLinkItem>
             </NavLinksRow>
@@ -202,15 +178,15 @@ export const Header: React.FC = () => {
         </NavButtons>
       </NavbarContents>
 
-      {openMenu === 'products' && (
+      {productsOpen && (
         <MegaMenuBackdrop>
           <MegaMenuContainer>
-            <MegaMenuGrid $cols={3}>
+            <MegaMenuGrid>
               <MegaCol>
                 <MegaHeading>{t('nav.mega.col1Title')}</MegaHeading>
                 {Array.isArray(col1Items) &&
                   col1Items.map((item) => (
-                    <MegaLink key={item.title} href={item.href} onClick={() => setOpenMenu(null)}>
+                    <MegaLink key={item.title} href={item.href} onClick={() => setProductsOpen(false)}>
                       <MegaLinkTitle>{item.title}</MegaLinkTitle>
                       <MegaLinkDesc>{item.desc}</MegaLinkDesc>
                     </MegaLink>
@@ -221,7 +197,7 @@ export const Header: React.FC = () => {
                 <MegaHeading>{t('nav.mega.col2Title')}</MegaHeading>
                 {Array.isArray(col2Items) &&
                   col2Items.map((item) => (
-                    <MegaLink key={item.title} href={item.href} onClick={() => setOpenMenu(null)}>
+                    <MegaLink key={item.title} href={item.href} onClick={() => setProductsOpen(false)}>
                       <MegaLinkTitle>{item.title}</MegaLinkTitle>
                       <MegaLinkDesc>{item.desc}</MegaLinkDesc>
                     </MegaLink>
@@ -232,14 +208,14 @@ export const Header: React.FC = () => {
                 <MegaHeading>{t('nav.mega.col3Title')}</MegaHeading>
                 {Array.isArray(col3Items) &&
                   col3Items.map((item) => (
-                    <MegaLink key={item.title} href={item.href} onClick={() => setOpenMenu(null)}>
+                    <MegaLink key={item.title} href={item.href} onClick={() => setProductsOpen(false)}>
                       <MegaLinkTitle>{item.title}</MegaLinkTitle>
                       <MegaLinkDesc>{item.desc}</MegaLinkDesc>
                     </MegaLink>
                   ))}
               </MegaCol>
 
-              <MegaFeaturedCard href="#ecosystem" onClick={() => setOpenMenu(null)}>
+              <MegaFeaturedCard href="#ecosystem" onClick={() => setProductsOpen(false)}>
                 <MegaFeaturedBadge>
                   ● {t('nav.mega.featuredBadge')} • v{APP_RELEASE_CONFIG.version}
                 </MegaFeaturedBadge>
@@ -251,47 +227,10 @@ export const Header: React.FC = () => {
         </MegaMenuBackdrop>
       )}
 
-      {openMenu === 'useCases' && (
-        <MegaMenuBackdrop>
-          <MegaMenuContainer>
-            <MegaMenuGrid $cols={2}>
-              <MegaCol>
-                {Array.isArray(useCasesCol1) &&
-                  useCasesCol1.map((item) => (
-                    <MegaLink key={item.title} href={item.href} onClick={() => setOpenMenu(null)}>
-                      <MegaLinkTitle>{item.title}</MegaLinkTitle>
-                      <MegaLinkDesc>{item.desc}</MegaLinkDesc>
-                    </MegaLink>
-                  ))}
-              </MegaCol>
-
-              <MegaCol>
-                {Array.isArray(useCasesCol2) &&
-                  useCasesCol2.map((item) => (
-                    <MegaLink key={item.title} href={item.href} onClick={() => setOpenMenu(null)}>
-                      <MegaLinkTitle>{item.title}</MegaLinkTitle>
-                      <MegaLinkDesc>{item.desc}</MegaLinkDesc>
-                    </MegaLink>
-                  ))}
-              </MegaCol>
-
-              <MegaFeaturedCard href="#showcase" onClick={() => setOpenMenu(null)}>
-                <MegaFeaturedBadge>{t('nav.mega.useCasesFeaturedBadge')}</MegaFeaturedBadge>
-                <MegaFeaturedTitle>{t('nav.mega.useCasesFeaturedTitle')}</MegaFeaturedTitle>
-                <MegaFeaturedDesc>{t('nav.mega.useCasesFeaturedDesc')}</MegaFeaturedDesc>
-              </MegaFeaturedCard>
-            </MegaMenuGrid>
-          </MegaMenuContainer>
-        </MegaMenuBackdrop>
-      )}
-
       {mobileOpen && (
         <MobileDrawer>
           <MobileNavLink href="#pillars" onClick={() => setMobileOpen(false)}>
             {t('nav.products')}
-          </MobileNavLink>
-          <MobileNavLink href="#showcase" onClick={() => setMobileOpen(false)}>
-            {t('nav.useCases')}
           </MobileNavLink>
           <MobileNavLink href="#workflows" onClick={() => setMobileOpen(false)}>
             {t('nav.workflows')}

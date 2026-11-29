@@ -10,7 +10,6 @@ export const enUS: typeof import('./pt-BR').ptBR = {
   },
   nav: {
     products: 'Product',
-    useCases: 'Teams',
     workflows: 'Routines',
     pricing: 'Pricing',
     faq: 'FAQ',
@@ -44,34 +43,6 @@ export const enUS: typeof import('./pt-BR').ptBR = {
       featuredTitle: 'Consult the official source from anywhere',
       featuredDesc:
         'Use the same base in your browser, your AI assistants, and your daily tools without duplicating documents.',
-      useCasesCol1: [
-        {
-          title: 'Support and Operations',
-          desc: 'Confirm deadlines, exceptions, and procedures without reading long manuals.',
-          href: '#workflows',
-        },
-        {
-          title: 'Legal and Management',
-          desc: 'Check active clauses and keep guidelines aligned across departments.',
-          href: '#workflows',
-        },
-      ],
-      useCasesCol2: [
-        {
-          title: 'Product and Commercial',
-          desc: 'Avoid proposals or decisions based on outdated commercial policies.',
-          href: '#workflows',
-        },
-        {
-          title: 'Software Engineering',
-          desc: 'Keep specifications and internal rules close to daily delivery.',
-          href: '#workflows',
-        },
-      ],
-      useCasesFeaturedBadge: 'Human review',
-      useCasesFeaturedTitle: 'No changes without your approval',
-      useCasesFeaturedDesc:
-        'The Librarian flags conflicts across files, unused documents, and organization improvements without changing anything on its own.',
     },
   },
   hero: {
@@ -82,32 +53,6 @@ export const enUS: typeof import('./pt-BR').ptBR = {
     primaryCta: 'Download free',
     secondaryCta: 'View plans',
     reviewSummary: 'Runs on your machine or your internal server • v0.1.2',
-    dashboard: {
-      appTitle: 'MetisArch',
-      mcpStatus: 'Local base active',
-      workspaceName: 'Commercial Policies',
-      sidebarTitle: 'SPACES',
-      sidebarItems: ['Commercial Policies', 'Contracts and Legal', 'Operations Manuals'],
-      sourcesTitle: 'OFFICIAL DOCUMENTS',
-      sources: [
-        { name: 'commercial-policy.docx', meta: 'Active rule • v4' },
-        { name: 'standard-contract.docx', meta: 'Legal • Active' },
-        { name: 'support-manual.md', meta: 'Operations • Updated' },
-      ],
-      queryLabel: 'DIRECT CONSULTATION',
-      queryText: '“What is the official deadline for penalty-free cancellation?”',
-      hitsBadge: 'Exact excerpt found',
-      hit1File: 'commercial-policy.docx',
-      hit1Score: 'Section 3.2',
-      hit1Snippet: 'Cancellation requests within 7 calendar days receive a full refund with no penalty.',
-      hit2File: 'standard-contract.docx',
-      hit2Score: 'Clause 8.1',
-      hit2Snippet: 'After 30 days active, termination requires 15 business days of prior notice.',
-      curationBadge: 'Librarian suggestion',
-      curationText: 'Proposed update: extend installment limit from 6 to 12 payments.',
-      curationBtn: 'Approve review',
-      curationDone: '✓ Review approved',
-    },
     downloadMenu: {
       versionBadge: 'v{{version}}',
       windows: 'Windows',
@@ -440,12 +385,6 @@ export const enUS: typeof import('./pt-BR').ptBR = {
         a: 'No. The Basic plan is free with no time limit, including full local execution, up to 5 linked projects, human review, and Librarian alerts.',
       },
     ],
-  },
-  finalCta: {
-    title: 'Organize once. Consult anywhere.',
-    subtitle:
-      'Download MetisArch on your machine, connect your official documentation, and bring team knowledge into daily work.',
-    cta: 'Download MetisArch free',
   },
   footer: {
     topTitle: 'Official knowledge ready for every decision',

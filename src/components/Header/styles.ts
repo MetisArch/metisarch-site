@@ -139,9 +139,9 @@ export const MegaMenuContainer = styled.div`
   padding: 28px 24px 32px;
 `
 
-export const MegaMenuGrid = styled.div<{ $cols: number }>`
+export const MegaMenuGrid = styled.div`
   display: grid;
-  grid-template-columns: ${({ $cols }) => `repeat(${$cols}, minmax(0, 1fr)) 320px`};
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 320px;
   gap: 28px;
   align-items: start;
 `

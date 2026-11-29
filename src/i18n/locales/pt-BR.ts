@@ -10,7 +10,6 @@ export const ptBR = {
   },
   nav: {
     products: 'Produto',
-    useCases: 'Áreas',
     workflows: 'Rotinas',
     pricing: 'Planos',
     faq: 'Dúvidas',
@@ -44,34 +43,6 @@ export const ptBR = {
       featuredTitle: 'Consulte a fonte oficial de qualquer lugar',
       featuredDesc:
         'Use a mesma base no seu navegador, nos seus assistentes de IA e nas suas ferramentas do dia a dia sem duplicar documentos.',
-      useCasesCol1: [
-        {
-          title: 'Atendimento e Operações',
-          desc: 'Confirme prazos, exceções e procedimentos sem abrir manuais extensos.',
-          href: '#workflows',
-        },
-        {
-          title: 'Jurídico e Gestão',
-          desc: 'Consulte cláusulas vigentes e mantenha diretrizes alinhadas entre áreas.',
-          href: '#workflows',
-        },
-      ],
-      useCasesCol2: [
-        {
-          title: 'Produto e Comercial',
-          desc: 'Evite propostas ou decisões baseadas em políticas comerciais antigas.',
-          href: '#workflows',
-        },
-        {
-          title: 'Engenharia de Software',
-          desc: 'Traga especificações e regras de negócio para perto das entregas diárias.',
-          href: '#workflows',
-        },
-      ],
-      useCasesFeaturedBadge: 'Revisão humana',
-      useCasesFeaturedTitle: 'Nenhuma alteração sem sua aprovação',
-      useCasesFeaturedDesc:
-        'A Bibliotecária aponta conflitos entre arquivos, documentos sem uso e melhorias de organização sem alterar nada sozinha.',
     },
   },
   hero: {
@@ -82,32 +53,6 @@ export const ptBR = {
     primaryCta: 'Baixar grátis',
     secondaryCta: 'Ver planos',
     reviewSummary: 'Roda na sua máquina ou no seu servidor interno • v0.1.2',
-    dashboard: {
-      appTitle: 'MetisArch',
-      mcpStatus: 'Base local ativa',
-      workspaceName: 'Políticas Comerciais',
-      sidebarTitle: 'ESPAÇOS',
-      sidebarItems: ['Políticas Comerciais', 'Contratos e Jurídico', 'Manuais de Operação'],
-      sourcesTitle: 'DOCUMENTOS OFICIAIS',
-      sources: [
-        { name: 'politica-comercial.docx', meta: 'Regra vigente • v4' },
-        { name: 'contrato-padrao.docx', meta: 'Jurídico • Vigente' },
-        { name: 'manual-atendimento.md', meta: 'Operações • Atualizado' },
-      ],
-      queryLabel: 'CONSULTA DIRETA',
-      queryText: '“Qual o prazo oficial para cancelamento sem multa?”',
-      hitsBadge: 'Trecho exato encontrado',
-      hit1File: 'politica-comercial.docx',
-      hit1Score: 'Seção 3.2',
-      hit1Snippet: 'Pedidos de cancelamento em até 7 dias corridos têm reembolso integral sem cobrança de multa.',
-      hit2File: 'contrato-padrao.docx',
-      hit2Score: 'Cláusula 8.1',
-      hit2Snippet: 'Após 30 dias de vigência, o encerramento exige aviso prévio de 15 dias úteis.',
-      curationBadge: 'Sugestão da Bibliotecária',
-      curationText: 'Nova regra proposta: atualizar prazo de parcelamento de 6 para 12 vezes.',
-      curationBtn: 'Aprovar revisão',
-      curationDone: '✓ Revisão aprovada',
-    },
     downloadMenu: {
       versionBadge: 'v{{version}}',
       windows: 'Windows',
@@ -444,12 +389,6 @@ export const ptBR = {
         a: 'Não. O plano Básico é gratuito sem limite de tempo, com execução local completa, até 5 projetos vinculados, revisão humana e alertas da Bibliotecária.',
       },
     ],
-  },
-  finalCta: {
-    title: 'Organize uma vez. Consulte sempre.',
-    subtitle:
-      'Baixe o MetisArch na sua máquina, conecte sua documentação oficial e traga o conhecimento da equipe para o dia a dia.',
-    cta: 'Baixar MetisArch grátis',
   },
   footer: {
     topTitle: 'Conhecimento oficial pronto para quem decide',
