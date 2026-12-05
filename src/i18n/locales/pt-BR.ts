@@ -2,9 +2,9 @@ export const ptBR = {
   meta: {
     title: 'MetisArch — Sua base de conhecimento, conectada ao seu dia a dia',
     description:
-      'Organize o conhecimento da sua equipe em uma base local, consulte o trecho exato nas suas ferramentas do dia a dia e conte com revisão humana e apoio da Bibliotecária.',
+      'Organize o conhecimento da sua equipe em uma base local, consulte o trecho exato pela extensão de navegador, chat ou assistentes de IA e conte com revisão humana, Bibliotecária e recursos de áudio e voz no plano Profissional.',
     keywords:
-      'MetisArch, base de conhecimento local, documentação interna, regras internas, protocolo MCP, API REST, privacidade local, Bibliotecária',
+      'MetisArch, base de conhecimento local, extensão de navegador, transcrição local, ditado por voz, leitura por voz, TTS, protocolo MCP, API REST, privacidade local, Bibliotecária',
     ogImageAlt: 'MetisArch — Sua base de conhecimento, conectada ao seu dia a dia',
     locale: 'pt_BR',
   },
@@ -20,36 +20,74 @@ export const ptBR = {
       col1Title: 'Base e consulta',
       col1Items: [
         { title: 'Precisão na resposta', desc: 'Apenas o trecho exato da fonte oficial', href: '#pillars' },
-        { title: 'Uma base, vários usos', desc: 'Organize uma vez e consulte de onde trabalhar', href: '#showcase' },
-        { title: 'Escopo por frente', desc: 'Políticas e manuais separados por projeto', href: '#pillars' },
+        {
+          title: 'Extensão e assistentes',
+          desc: 'Chrome, Firefox, Claude, Cursor, VS Code e Chat',
+          href: '#integrations',
+        },
+        {
+          title: 'Markdown e Grafo',
+          desc: 'Arquivos abertos com grafo de relações e re-ranking',
+          href: '#integrations',
+        },
       ],
-      col2Title: 'Curadoria e privacidade',
+      col2Title: 'Curadoria e segurança',
       col2Items: [
-        { title: 'Conferência de regras', desc: 'Identifique conflitos antes de publicar mudanças', href: '#showcase' },
+        { title: 'Conferência de regras', desc: 'Confronte mudanças antes que gerem retrabalho', href: '#showcase' },
         {
           title: 'Bibliotecária',
-          desc: 'Detecta conflitos entre documentos e sugere melhorias de organização',
+          desc: 'Detecta contradições e organiza revisões lado a lado',
           href: '#showcase',
         },
-        { title: 'Privacidade real', desc: 'Execução na sua máquina ou no seu servidor interno', href: '#ecosystem' },
+        {
+          title: 'MetisArch vs. Chats',
+          desc: 'Compare com pastas soltas e memórias presas',
+          href: '#compare',
+        },
       ],
-      col3Title: 'Para equipes',
+      col3Title: 'Equipes e voz',
       col3Items: [
-        { title: 'Base compartilhada', desc: 'Alinhamento contínuo entre equipes e projetos', href: '#pricing' },
-        { title: 'Servidor interno', desc: 'Implantação na sua própria infraestrutura', href: '#pricing' },
-        { title: 'Planos', desc: 'Plano individual gratuito ou licença para equipes', href: '#pricing' },
+        {
+          title: 'Áudio, ditado e voz (Pro)',
+          desc: 'Transcrição local, gravador e leitura em voz alta',
+          href: '#workflows',
+        },
+        { title: 'Servidor Docker', desc: 'Implantação headless na sua infraestrutura', href: '#workflows' },
+        { title: 'Planos Básico e Pro', desc: 'Uso individual gratuito ou licença para equipes', href: '#pricing' },
       ],
-      featuredBadge: 'Base local',
-      featuredTitle: 'Consulte a fonte oficial de qualquer lugar',
+      featuredBadge: 'Base local • v0.1.2',
+      featuredTitle: 'Mesma pergunta, qualquer ferramenta',
       featuredDesc:
-        'Use a mesma base no seu navegador, nos seus assistentes de IA e nas suas ferramentas do dia a dia sem duplicar documentos.',
+        'Organize uma vez em Markdown e consulte na extensão, no editor TipTap, no chat ou via MCP sem duplicar documentos.',
     },
   },
   hero: {
     partnerPrefix: 'Base de conhecimento local',
     partnerBadge: 'Privacidade real',
     title: 'Sua base de conhecimento, conectada ao seu dia a dia.',
-    lead: 'Organize o conhecimento da sua equipe uma única vez em um ambiente local e consulte o trecho exato no seu navegador, nos seus assistentes de IA e nas suas ferramentas do dia a dia.',
+    lead: 'Organize o conhecimento da sua equipe uma única vez em um ambiente local e consulte o trecho exato pela extensão de navegador, chat integrado, editor ou assistentes de IA — com captura de áudio e leitura por voz no plano Profissional.',
+    orbital: [
+      {
+        label: 'Fonte oficial',
+        tag: 'Precisão na resposta',
+        text: 'Entrega apenas o trecho vigente da fonte oficial, sem obrigar ninguém a ler manuais inteiros.',
+      },
+      {
+        label: 'Em qualquer ferramenta',
+        tag: 'Uma única base',
+        text: 'Consulte no navegador, no chat ou nos seus assistentes de IA sem duplicar documentos.',
+      },
+      {
+        label: 'Revisão humana',
+        tag: 'Bibliotecária ativa',
+        text: 'Conflitos entre regras são sinalizados antes de virar retrabalho, sempre sob sua aprovação.',
+      },
+      {
+        label: 'Privacidade local',
+        tag: 'Μῆτις • Sabedoria prática',
+        text: 'Execução na sua máquina ou no servidor da empresa, mantendo total controle dos seus dados.',
+      },
+    ],
     primaryCta: 'Baixar grátis',
     secondaryCta: 'Ver planos',
     reviewSummary: 'Roda na sua máquina ou no seu servidor interno • v0.1.2',
@@ -87,11 +125,11 @@ export const ptBR = {
       },
       {
         title: 'Uma base, vários usos',
-        desc: 'Você organiza a documentação uma única vez e consulta de onde estiver trabalhando.',
+        desc: 'Organize a documentação uma vez e consulte pela extensão de navegador, chat do Metis, editor ou assistentes de IA.',
       },
       {
-        title: 'Privacidade real',
-        desc: 'Roda na sua máquina ou no seu servidor interno, sem enviar documentos para servidores de terceiros.',
+        title: 'Privacidade e segurança',
+        desc: 'Roda na sua máquina ou servidor interno, com tokens de acesso com expiração configurável e proteção contra dados sensíveis.',
       },
       {
         title: 'Base sempre atualizada',
@@ -102,62 +140,8 @@ export const ptBR = {
         desc: 'Cada equipe ou produto mantém suas próprias políticas isoladas, sem misturar regras de projetos diferentes.',
       },
       {
-        title: 'Pronto para equipes',
-        desc: 'Compartilhe a fonte oficial pelo repositório interno ou rode a base no seu próprio servidor.',
-      },
-    ],
-  },
-  quoteSection: {
-    title: 'Pare de caçar informação em pastas espalhadas',
-    cta: 'Ver como funciona',
-    reviewLabel: 'Plano individual gratuito sem limite de tempo',
-    prevAria: 'Exemplo anterior',
-    nextAria: 'Próximo exemplo',
-    slides: [
-      {
-        badge: 'Precisão',
-        metric: 'Trecho exato',
-        metricSub: 'Direto da fonte oficial',
-        quote:
-          '“Em vez de abrir quatro manuais para confirmar uma exceção de cancelamento, a resposta chega com o parágrafo vigente em segundos.”',
-        author: 'Atendimento e Operações',
-        role: 'Políticas comerciais e procedimentos',
-        snippetLabel: 'Consulta • Regra de cancelamento',
-        snippetLines: [
-          '→ Fonte: politica-comercial-2026.docx',
-          '→ Seção 3.2: estorno integral em até 7 dias',
-          '→ Restante do documento ignorado',
-        ],
-      },
-      {
-        badge: 'Uma base, vários usos',
-        metric: 'Fonte única',
-        metricSub: 'Organize uma vez, consulte de qualquer lugar',
-        quote:
-          '“Produto, jurídico e engenharia passam a trabalhar sobre a mesma regra, sem decisões baseadas em documento antigo.”',
-        author: 'Produto e Engenharia',
-        role: 'Contratos, escopo e especificações',
-        snippetLabel: 'Espaço • Cobrança e faturamento',
-        snippetLines: [
-          '• Contrato padrão de prestação de serviços',
-          '• Política comercial de faturamento',
-          '• Regras internas de cobrança e prazos',
-        ],
-      },
-      {
-        badge: 'Bibliotecária',
-        metric: 'Revisão humana',
-        metricSub: 'Controle humano em cada mudança',
-        quote:
-          '“A Bibliotecária detecta regras contraditórias entre documentos, sugere novos temas conforme as buscas do time e aguarda aprovação humana antes de qualquer mudança.”',
-        author: 'Gestão do Conhecimento',
-        role: 'Curadoria e histórico de versões',
-        snippetLabel: 'Painel da Bibliotecária',
-        snippetLines: [
-          '• Conflito: prazo de estorno diverge entre contrato e manual',
-          '• Sugestão: criar índice para tema buscado pela equipe',
-          '• Diagnóstico: 2 arquivos sem nenhuma consulta recente',
-        ],
+        title: 'Equipes, áudio e voz',
+        desc: 'Compartilhe no servidor interno e conte no plano Profissional com transcrição local, ditado por voz e leitura em voz alta.',
       },
     ],
   },
@@ -170,7 +154,7 @@ export const ptBR = {
         bullets: [
           'Localiza cláusulas, prazos e procedimentos sem exigir a leitura de manuais inteiros.',
           'Mostra exatamente de qual contrato ou política comercial veio a resposta.',
-          'Funciona no seu navegador, nos seus assistentes de IA e nas suas ferramentas do dia a dia.',
+          'Funciona pela extensão de navegador, no chat integrado, no editor visual e nos seus assistentes de IA.',
         ],
         cta: 'Ver rotinas',
         mockupTitle: 'Consulta direta • Política comercial',
@@ -218,96 +202,50 @@ export const ptBR = {
       },
     ],
   },
-  ecosystem: {
-    titleMain: 'Uma única base',
-    titleMuted: 'para cada frente do seu trabalho',
-    reviewLabel: 'Organize uma vez e consulte nas suas ferramentas do dia a dia',
-    items: [
-      {
-        category: 'Regras de negócio',
-        name: 'Critérios oficiais',
-        sub: 'Consulte condições, prazos e exceções do negócio sem depender da memória de ninguém.',
-      },
-      {
-        category: 'Produto',
-        name: 'Histórico de decisões',
-        sub: 'Entenda o motivo de cada regra antes de mudar um fluxo ou propor alterações de escopo.',
-      },
-      {
-        category: 'Desenvolvimento',
-        name: 'Regras perto do código',
-        sub: 'Aplique especificações e padrões técnicos sem procurar em pastas ou repositórios antigos.',
-      },
-      {
-        category: 'Arquitetura',
-        name: 'Escolhas registradas',
-        sub: 'Recupere decisões técnicas, limites do sistema e acordos internos sem caçar mensagens antigas.',
-      },
-      {
-        category: 'Onboarding',
-        name: 'Entrada sem atrito',
-        sub: 'Deixe o contexto do projeto, glossário e rotinas prontos para consulta desde o primeiro dia.',
-      },
-      {
-        category: 'Suporte técnico',
-        name: 'Respostas consistentes',
-        sub: 'Consulte procedimentos, prazos e exceções oficiais em segundos durante o atendimento.',
-      },
-      {
-        category: 'Assistentes de IA',
-        name: 'Contexto confiável',
-        sub: 'Entregue apenas o trecho oficial da sua base para seus assistentes responderem com precisão.',
-      },
-      {
-        category: 'Uso pessoal',
-        name: 'Referências à mão',
-        sub: 'Reúna estudos, anotações e guias próprios para consultar de qualquer tela.',
-      },
-    ],
-  },
   workflows: {
-    title: 'Caminhos práticos para começar hoje',
-    cardCta: 'Ver detalhes',
+    titleMain: 'Como você ganha tempo',
+    titleMuted: 'no dia a dia com o MetisArch',
+    subtitle:
+      'Seja para organizar seus próprios projetos ou alinhar uma equipe inteira, com menos retrabalho e mais segurança.',
     items: [
       {
-        category: 'Consulta rápida',
-        title: 'Encontrar respostas sem vasculhar pastas',
-        summary: 'Localize o trecho oficial da sua documentação em poucos segundos, sem abrir arquivos extensos.',
+        category: 'Produtividade',
+        title: 'Respostas oficiais direto onde você trabalha',
+        summary: 'Consulte suas notas, contratos e manuais no navegador ou nos assistentes de IA em segundos.',
         steps: [
-          'Aponte as pastas onde já vive a documentação oficial da sua equipe.',
-          'Consulte a base direto no seu navegador, nos seus assistentes de IA ou nas ferramentas do dia a dia.',
-          'Receba apenas o trecho oficial aplicável à tarefa, com indicação exata da fonte.',
+          'Reúna documentos, anotações e referências em um único lugar.',
+          'Pesquise direto pela extensão do navegador ou nos seus assistentes do dia a dia.',
+          'Receba apenas o trecho exato necessário, com indicação clara da fonte.',
         ],
       },
       {
-        category: 'Conferência',
-        title: 'Validar entregas contra regras vigentes',
-        summary: 'Compare novas propostas, textos ou alterações com as diretrizes oficiais antes de aprovar.',
+        category: 'Áudio e Voz',
+        title: 'Transforme reuniões e voz em conhecimento vivo',
+        summary: 'Capture chamadas, aulas ou reuniões, dite ideias por voz e ouça documentos sem digitar tudo.',
         steps: [
-          'Submeta uma mudança ou entrega para conferência contra o espaço correspondente.',
-          'O MetisArch cruza o conteúdo com prazos, cláusulas e procedimentos em vigor.',
-          'Qualquer conflito é sinalizado na hora com a referência do documento oficial.',
+          'Grave áudios direto da aba do navegador ou dite comandos pelo microfone.',
+          'Receba a transcrição organizada em parágrafos prontos para consulta.',
+          'Ouça documentos em voz alta ou envie decisões extraídas para a sua base.',
         ],
       },
       {
-        category: 'Bibliotecária',
-        title: 'Manter a base viva sob seu controle',
-        summary:
-          'A Bibliotecária encontra contradições entre documentos, aponta arquivos esquecidos e organiza novas regras sob sua aprovação.',
+        category: 'Organização',
+        title: 'Evite decisões baseadas em documento antigo',
+        summary: 'Identifique divergências antes de aprovar mudanças e mantenha controle total sobre cada informação.',
         steps: [
-          'Quando uma regra muda na rotina, a proposta entra na fila de revisão humana.',
-          'Você compara o texto anterior e o novo lado a lado e aprova a atualização com um clique.',
-          'A Bibliotecária alerta sobre conflitos entre documentos e arquivos sem uso sem alterar nada por conta própria.',
+          'Compare novas ideias ou propostas com as regras e notas vigentes.',
+          'Receba alertas da Bibliotecária quando dois documentos se contradizem.',
+          'Revise o antes e o depois lado a lado e aprove atualizações com um clique.',
         ],
       },
       {
-        category: 'Equipes',
-        title: 'Compartilhar no seu servidor interno',
-        summary: 'Centralize a fonte oficial na sua própria infraestrutura com privacidade e controle de acesso.',
+        category: 'Flexibilidade',
+        title: 'Da sua máquina ao servidor compartilhado',
+        summary: 'Comece localmente para uso próprio e compartilhe a mesma fonte oficial quando precisar colaborar.',
         steps: [
-          'Separe espaços por área ou produto para que nenhuma regra se misture.',
-          'Sincronize atualizações aprovadas no repositório interno ou no seu servidor próprio.',
-          'Proteja o acesso com chave de segurança e acompanhe o registro de consultas.',
+          'Mantenha tudo rodando localmente com privacidade para estudos e projetos pessoais.',
+          'Separe espaços por assunto ou projeto para nada se misturar.',
+          'Sincronize com sua equipe ou hospede em servidor interno quando o time crescer.',
         ],
       },
     ],
@@ -316,6 +254,80 @@ export const ptBR = {
       subtitle: 'O plano Profissional inclui espaços ilimitados e servidor interno.',
       cta: 'Ver licença Profissional',
     },
+  },
+  integrations: {
+    eyebrow: 'Compatibilidade e Arquitetura',
+    titleMain: 'Mesma pergunta. Outra ferramenta.',
+    titleMuted: 'A resposta continua lá.',
+    subtitle:
+      'Conecte a mesma base oficial aos seus editores, navegadores e assistentes de IA mantendo seus documentos em arquivos abertos.',
+    clients: [
+      { name: 'Claude Desktop & Code', tag: 'MCP' },
+      { name: 'Cursor', tag: 'MCP' },
+      { name: 'VS Code', tag: 'MCP' },
+      { name: 'ChatGPT & Codex', tag: 'MCP' },
+      { name: 'Gemini', tag: 'MCP' },
+      { name: 'Chrome & Firefox', tag: 'Extensão' },
+      { name: 'Chat & Editor TipTap', tag: 'Nativo' },
+      { name: 'Sistemas internos', tag: 'API REST' },
+    ],
+    pillars: [
+      {
+        badge: 'Arquivos abertos',
+        title: 'Seus documentos em Markdown que você controla',
+        desc: 'Sem bancos proprietários fechados. Suas regras e notas continuam em arquivos padrão legíveis por humanos, editáveis em qualquer editor e prontos para versionamento em Git.',
+      },
+      {
+        badge: 'Grafo semântico',
+        title: 'Grafo de relações entre documentos',
+        desc: 'O MetisArch mapeia referências e dependências entre manuais, contratos e especificações para encontrar contexto conectado sem perder o fio da decisão.',
+      },
+      {
+        badge: 'Busca local',
+        title: 'Busca híbrida com re-ranking adaptativo',
+        desc: 'Combina busca lexical, vetorial e re-ranking local para devolver apenas o trecho exato aplicável à tarefa, com cache local em SQLite.',
+      },
+    ],
+  },
+  comparison: {
+    titleMain: 'Por que usar o MetisArch',
+    titleMuted: 'em vez de improvisar na memória dos chats',
+    subtitle: 'Compare uma base local governada com pastas espalhadas ou memórias presas em um único chat de IA.',
+    colCriteria: 'Critério',
+    colMetis: 'MetisArch',
+    colOther: 'Pastas soltas e memória nativa de IAs',
+    rows: [
+      {
+        criteria: 'Posse e formato',
+        metis: 'Arquivos Markdown e documentos locais que você controla e versiona',
+        other: 'Resumos opacos presos na nuvem de cada fornecedor ou pastas dispersas',
+      },
+      {
+        criteria: 'Uso entre ferramentas',
+        metis: 'Mesma base no navegador (extensão), Claude, Cursor, ChatGPT, VS Code e chat próprio',
+        other: 'Contexto isolado dentro de um único aplicativo ou janela de chat',
+      },
+      {
+        criteria: 'Precisão na consulta',
+        metis: 'Entrega apenas o trecho exato da fonte oficial com citação',
+        other: 'Respostas genéricas ou necessidade de abrir documentos inteiros manualmente',
+      },
+      {
+        criteria: 'Governança e conflitos',
+        metis: 'Revisão humana lado a lado e alertas da Bibliotecária sobre contradições',
+        other: 'Memória automática sem aprovação ou documentos desatualizados sem aviso',
+      },
+      {
+        criteria: 'Segurança de acesso',
+        metis: 'Execução local ou servidor interno com tokens com prazo de expiração',
+        other: 'Dados enviados para servidores externos sem controle granular de expiração',
+      },
+      {
+        criteria: 'Áudio e voz (Pro)',
+        metis: 'Captura com transcrição local, ditado por voz e leitura em voz alta (TTS)',
+        other: 'Limitado a texto ou dependente de ferramentas externas desconectadas',
+      },
+    ],
   },
   pricing: {
     eyebrow: 'Planos',
@@ -344,7 +356,8 @@ export const ptBR = {
       f2: 'Sincronização da base oficial pelo repositório interno da equipe',
       f3: 'Execução em servidor interno na sua própria infraestrutura',
       f4: 'Comparador visual de versões para revisar mudanças com segurança',
-      f5: 'Controle de acesso por chave de segurança e registro de consultas',
+      f5: 'Controle de acesso por token com prazo de expiração e registro de consultas',
+      f6: 'Captura de áudio com transcrição local, ditado por voz (extensão, chat e editor) e leitura por voz (TTS)',
       cta: 'Adquirir licença Profissional',
     },
   },
@@ -353,40 +366,28 @@ export const ptBR = {
     title: 'Perguntas e respostas',
     items: [
       {
-        q: 'Que problema o MetisArch resolve no dia a dia?',
-        a: 'Ele elimina a perda de tempo procurando regras em pastas espalhadas e evita decisões tomadas com base em documentos antigos. Você recebe apenas o trecho exato da fonte oficial no momento em que precisa.',
-      },
-      {
-        q: 'O MetisArch serve apenas para equipes de software?',
-        a: 'Não. Ele atende tanto quem desenvolve software quanto equipes de produto, operações, atendimento, jurídico e gestão que dependem de documentação atualizada no dia a dia.',
-      },
-      {
-        q: 'Meus documentos são enviados para servidores externos?',
-        a: 'Não. O MetisArch roda na sua própria máquina ou no seu servidor interno. Além disso, arquivos sensíveis (como .env e chaves privadas) são bloqueados na entrada e credenciais são mascaradas automaticamente antes de qualquer resposta.',
-      },
-      {
-        q: 'O que a Bibliotecária faz exatamente?',
-        a: 'A Bibliotecária acompanha a saúde da base em segundo plano: detecta números ou prazos contraditórios entre documentos, sugere novos índices conforme as buscas da equipe, aponta arquivos sem uso e avalia se novas regras na fila de revisão conflitam com documentos existentes — sem nunca alterar arquivos por conta própria.',
-      },
-      {
-        q: 'Onde consigo consultar a base depois de organizar?',
-        a: 'Você organiza os documentos uma única vez e consulta no seu navegador, nos seus assistentes de IA, editores e sistemas internos (via protocolo MCP ou API REST local), sem precisar copiar e colar textos longos.',
+        q: 'Meus documentos e a extensão de navegador são seguros?',
+        a: 'Sim. Tudo roda na sua máquina ou no seu servidor interno. Arquivos sensíveis (como .env e chaves privadas) são bloqueados na entrada, credenciais são mascaradas antes de qualquer resposta e a extensão de navegador usa tokens de acesso com prazo de expiração configurável e validação contínua de permissões.',
       },
       {
         q: 'Preciso reescrever minha documentação do zero?',
-        a: 'Não. Você aproveita a documentação que a equipe já tem hoje e registra novas decisões aos poucos, conforme a rotina avança.',
+        a: 'Não. Você aproveita a documentação que a equipe já tem hoje em Markdown e arquivos locais, e registra novas decisões aos poucos conforme a rotina avança.',
       },
       {
-        q: 'Como evitar que regras de áreas ou projetos diferentes se misturem?',
-        a: 'Cada frente de trabalho pode ficar em seu próprio espaço isolado. Assim, uma consulta sobre atendimento ou um produto específico busca apenas nas políticas e manuais daquele escopo.',
+        q: 'A Bibliotecária altera meus arquivos sozinha?',
+        a: 'Nunca. Ela atua em segundo plano detectando contradições entre documentos, sugerindo novos índices e apontando arquivos sem uso. Qualquer alteração entra na fila de revisão visual lado a lado e só vai para a base após aprovação humana.',
+      },
+      {
+        q: 'Como funcionam a captura de áudio, o ditado por voz e a leitura por voz?',
+        a: 'Esses três recursos fazem parte do plano Profissional. A captura de áudio grava e transcreve localmente em parágrafos estruturados, o gravador de ditado por voz fica disponível na extensão, no chat do Metis e no editor TipTap, e a leitura por voz (TTS) funciona com motor local (quando suportado pelo hardware) ou via chave de API externa.',
       },
       {
         q: 'Como funciona o compartilhamento com o restante da equipe?',
-        a: 'No plano Profissional, a base aprovada pode ser sincronizada pelo repositório interno da equipe ou hospedada no seu servidor interno, mantendo todos na mesma versão.',
+        a: 'No plano Profissional, a base aprovada pode ser sincronizada pelo repositório interno da equipe ou hospedada no seu próprio servidor em container, mantendo todos na mesma versão.',
       },
       {
-        q: 'O plano Básico tem prazo de expiração?',
-        a: 'Não. O plano Básico é gratuito sem limite de tempo, com execução local completa, até 5 projetos vinculados, revisão humana e alertas da Bibliotecária.',
+        q: 'O plano Básico expira ou exige cartão de crédito?',
+        a: 'Não. O plano Básico é gratuito sem limite de tempo para uso individual, com execução local completa, 1 espaço de trabalho, até 5 projetos vinculados, revisão humana e alertas da Bibliotecária.',
       },
     ],
   },
@@ -408,7 +409,7 @@ export const ptBR = {
     links: {
       pillars: 'Benefícios principais',
       showcase: 'Como funciona',
-      ecosystem: 'Áreas atendidas',
+      integrations: 'Compatibilidade',
       pricing: 'Planos',
       workflows: 'Caminhos práticos',
       faq: 'Dúvidas frequentes',

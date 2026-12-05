@@ -215,7 +215,7 @@ export const Header: React.FC = () => {
                   ))}
               </MegaCol>
 
-              <MegaFeaturedCard href="#ecosystem" onClick={() => setProductsOpen(false)}>
+              <MegaFeaturedCard href="#integrations" onClick={() => setProductsOpen(false)}>
                 <MegaFeaturedBadge>
                   ● {t('nav.mega.featuredBadge')} • v{APP_RELEASE_CONFIG.version}
                 </MegaFeaturedBadge>

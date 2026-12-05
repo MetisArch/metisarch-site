@@ -2,6 +2,14 @@ import React, { useMemo, useState } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
+import {
+  SiAnthropic,
+  SiFirefoxbrowser,
+  SiGooglechrome,
+  SiGooglegemini,
+  SiOpenai,
+  SiVisualstudiocode,
+} from 'react-icons/si'
 import { changeAppLanguage } from '@/i18n'
 import { AppLanguage } from '@/i18n/constants'
 import { APP_RELEASE_CONFIG } from '@/config/releases'
@@ -9,6 +17,7 @@ import { Header } from '@/components/Header'
 import { DownloadDropdown } from '@/components/DownloadDropdown'
 import { PillButton } from '@/components/PillButton'
 import { FeatureAppShot } from '@/components/ProductVisuals'
+import { HeroOrbitalTitle } from '@/components/HeroOrbitalTitle'
 import {
   AppCardBody,
   AppCardHorizontal,
@@ -18,6 +27,18 @@ import {
   BulletCheck,
   BulletItem,
   BulletList,
+  CompatCard,
+  CompatGrid,
+  CompatLeft,
+  CompatLogoWrap,
+  CompatName,
+  CompatTag,
+  CompareCellInner,
+  CompareStatusIcon,
+  CompareTable,
+  CompareTableWrap,
+  CompareTd,
+  CompareTh,
   Container,
   ContentL,
   ContentM,
@@ -45,7 +66,6 @@ import {
   FooterQuoteText,
   FooterTop,
   GradientCardWrap,
-  HeadingH1,
   HeadingH2,
   HeadingH5,
   HeroAmbientLayer,
@@ -59,13 +79,6 @@ import {
   IconCardBody,
   IconCardDesc,
   IconCardTitle,
-  LogoBox,
-  LogoBoxCaption,
-  LogoBoxCenter,
-  LogoBoxDesc,
-  LogoBoxGrid,
-  LogoBoxIcon,
-  LogoBoxName,
   Main,
   MutedSpan,
   PageWrapper,
@@ -81,35 +94,21 @@ import {
   PriceLine,
   PricingCard,
   PricingHeader,
-  QuoteCard,
-  QuoteCardBody,
-  QuoteCardFooter,
-  QuoteMetricBlock,
-  QuoteMetricSub,
-  QuoteMetricValue,
-  QuoteSliderSection,
-  QuoteSnippetCard,
-  QuoteSnippetLabel,
-  QuoteText,
-  QuoteVisualBadge,
-  QuoteVisualPanel,
   ReviewSummary,
   Section,
-  SliderControls,
-  SliderIconBtn,
   SmallText,
-  StarsRow,
-  StepNum,
   TemplateCard,
+  TemplateCardTop,
   TemplateCategory,
   TemplateGrid,
+  TemplateStepLine,
+  TemplateStepList,
+  TemplateStepNum,
+  TemplateSummary,
   TemplateTitle,
   VerticalBento,
   VerticalContent,
   VerticalSection,
-  WorkflowModalCard,
-  WorkflowModalOverlay,
-  WorkflowStepItem,
 } from './styles'
 
 interface PillarItem {
@@ -117,27 +116,10 @@ interface PillarItem {
   desc: string
 }
 
-interface QuoteSlide {
-  badge: string
-  metric: string
-  metricSub: string
-  quote: string
-  author: string
-  role: string
-  snippetLabel: string
-  snippetLines: string[]
-}
-
 interface ShowcaseCard {
   title: string
   bullets: string[]
   cta: string
-}
-
-interface EcosystemItem {
-  category: string
-  name: string
-  sub: string
 }
 
 interface WorkflowItem {
@@ -147,21 +129,22 @@ interface WorkflowItem {
   steps: string[]
 }
 
-const StarIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-  </svg>
-)
+interface IntegrationClient {
+  name: string
+  tag: string
+}
 
-const FiveStars = () => (
-  <StarsRow aria-hidden="true">
-    <StarIcon />
-    <StarIcon />
-    <StarIcon />
-    <StarIcon />
-    <StarIcon />
-  </StarsRow>
-)
+interface IntegrationPillar {
+  badge: string
+  title: string
+  desc: string
+}
+
+interface ComparisonRow {
+  criteria: string
+  metis: string
+  other: string
+}
 
 const CheckCircle = () => (
   <svg
@@ -216,86 +199,80 @@ const PILLAR_ICONS = [
   </svg>,
 ]
 
-const ECOSYSTEM_ICONS = [
-  /* Regras de negócio */
+const SHOWCASE_VARIANTS: ('rag' | 'audit' | 'curation')[] = ['rag', 'audit', 'curation']
+const SHOWCASE_LINKS = ['#workflows', '#faq', '#pricing']
+
+const COMPAT_LOGOS = [
+  <SiAnthropic key="claude" size={15} title="Claude" />,
+  <svg key="cursor" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M11.925 2.132a.75.75 0 0 1 .75 0l8.25 4.764a.75.75 0 0 1 .375.65v9.528a.75.75 0 0 1-.375.65l-8.25 4.764a.75.75 0 0 1-.75 0l-8.25-4.764a.75.75 0 0 1-.375-.65V7.546a.75.75 0 0 1 .375-.65l8.25-4.764Zm.375 2.043L5.55 8.072l6.75 3.897 6.75-3.897-6.75-3.897Zm7.5 5.196-6.75 3.897v7.794l6.75-3.897V9.371Z" />
+  </svg>,
+  <SiVisualstudiocode key="vscode" size={15} title="VS Code" />,
+  <SiOpenai key="openai" size={15} title="ChatGPT & Codex" />,
+  <SiGooglegemini key="gemini" size={15} title="Gemini" />,
+  <span key="browsers" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+    <SiGooglechrome size={12} title="Chrome" />
+    <SiFirefoxbrowser size={12} title="Firefox" />
+  </span>,
+  <img
+    key="metis"
+    src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo.png`}
+    alt="MetisArch"
+    width={16}
+    height={16}
+    style={{ borderRadius: '50%' }}
+  />,
   <svg
-    key="business-rules"
-    width="20"
-    height="20"
+    key="rest"
+    width="15"
+    height="15"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.9"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
   >
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-    <path d="m9 12 2 2 4-4" />
-  </svg>,
-  /* Produto */
-  <svg key="product" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <polygon points="12 2 2 7 12 12 22 7 12 2" />
-    <polyline points="2 17 12 22 22 17" />
-    <polyline points="2 12 12 17 22 12" />
-  </svg>,
-  /* Desenvolvimento */
-  <svg key="dev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <polyline points="16 18 22 12 16 6" />
-    <polyline points="8 6 2 12 8 18" />
-  </svg>,
-  /* Arquitetura */
-  <svg key="arch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <rect width="7" height="7" x="3" y="3" rx="1" />
-    <rect width="7" height="7" x="14" y="3" rx="1" />
-    <rect width="7" height="7" x="14" y="14" rx="1" />
-    <rect width="7" height="7" x="3" y="14" rx="1" />
-  </svg>,
-  /* Onboarding */
-  <svg key="onboarding" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <circle cx="12" cy="12" r="10" />
-    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-  </svg>,
-  /* Suporte técnico */
-  <svg key="support" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-  </svg>,
-  /* Assistentes de IA */
-  <svg key="ai" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <rect width="16" height="16" x="4" y="4" rx="2" />
-    <rect width="6" height="6" x="9" y="9" rx="1" />
-    <path d="M15 2v2" />
-    <path d="M15 20v2" />
-    <path d="M2 15h2" />
-    <path d="M2 9h2" />
-    <path d="M20 15h2" />
-    <path d="M20 9h2" />
-    <path d="M9 2v2" />
-    <path d="M9 20v2" />
-  </svg>,
-  /* Uso pessoal */
-  <svg key="personal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+    <path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2" />
+    <path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06" />
+    <path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8" />
   </svg>,
 ]
 
-const SHOWCASE_VARIANTS: ('rag' | 'audit' | 'curation')[] = ['rag', 'audit', 'curation']
-const SHOWCASE_LINKS = ['#workflows', '#faq', '#pricing']
+const INTEGRATION_PILLAR_ICONS = [
+  <svg key="md" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+    <polyline points="14 2 14 8 20 8" />
+    <line x1="8" x2="16" y1="13" y2="13" />
+    <line x1="8" x2="14" y1="17" y2="17" />
+  </svg>,
+  <svg key="graph" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <circle cx="18" cy="5" r="3" />
+    <circle cx="6" cy="12" r="3" />
+    <circle cx="18" cy="19" r="3" />
+    <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+    <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+  </svg>,
+  <svg key="hybrid" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <circle cx="11" cy="11" r="8" />
+    <path d="m21 21-4.3-4.3" />
+  </svg>,
+]
 
 export const HomeView: React.FC = () => {
   const { t, i18n } = useTranslation()
   const isPt = i18n.language !== AppLanguage.EnUS
 
-  const [activeSlide, setActiveSlide] = useState(0)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
-  const [selectedWorkflow, setSelectedWorkflow] = useState<WorkflowItem | null>(null)
 
   const pillars = t('pillars.items', { returnObjects: true }) as PillarItem[]
-  const slides = t('quoteSection.slides', { returnObjects: true }) as QuoteSlide[]
   const showcaseCards = t('showcase.cards', { returnObjects: true }) as ShowcaseCard[]
-  const ecosystemItems = t('ecosystem.items', { returnObjects: true }) as EcosystemItem[]
   const workflows = t('workflows.items', { returnObjects: true }) as WorkflowItem[]
+  const integrationClients = t('integrations.clients', { returnObjects: true }) as IntegrationClient[]
+  const integrationPillars = t('integrations.pillars', { returnObjects: true }) as IntegrationPillar[]
+  const comparisonRows = t('comparison.rows', { returnObjects: true }) as ComparisonRow[]
   const faqItems = t('faq.items', { returnObjects: true }) as { q: string; a: string }[]
-
-  const currentSlide = Array.isArray(slides) && slides.length > 0 ? slides[activeSlide % slides.length] : null
 
   const jsonLd = useMemo(
     () => ({
@@ -342,16 +319,6 @@ export const HomeView: React.FC = () => {
     }),
     [t, faqItems]
   )
-
-  const handlePrevSlide = () => {
-    if (!Array.isArray(slides) || slides.length === 0) return
-    setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length)
-  }
-
-  const handleNextSlide = () => {
-    if (!Array.isArray(slides) || slides.length === 0) return
-    setActiveSlide((prev) => (prev + 1) % slides.length)
-  }
 
   return (
     <>
@@ -408,7 +375,7 @@ export const HomeView: React.FC = () => {
                     </PartnerBadge>
                   </PartnerRow>
 
-                  <HeadingH1>{t('hero.title')}</HeadingH1>
+                  <HeroOrbitalTitle />
 
                   <BodyText style={{ maxWidth: '600px' }}>{t('hero.lead')}</BodyText>
 
@@ -420,7 +387,6 @@ export const HomeView: React.FC = () => {
                   </HeroCtaRow>
 
                   <ReviewSummary>
-                    <FiveStars />
                     <SmallText>{t('hero.reviewSummary')}</SmallText>
                   </ReviewSummary>
                 </VerticalContent>
@@ -446,99 +412,7 @@ export const HomeView: React.FC = () => {
             </Container>
           </Section>
 
-          {/* 3. QUOTE & VALUE SLIDER SECTION (1fr / 2fr split) */}
-          <Section $bg="base">
-            <Container>
-              <QuoteSliderSection>
-                <VerticalContent $align="left" $gap={24}>
-                  <HeadingH2>{t('quoteSection.title')}</HeadingH2>
-                  <PillButton href="#showcase" variant="secondary">
-                    {t('quoteSection.cta')}
-                  </PillButton>
-                  <ReviewSummary>
-                    <FiveStars />
-                    <SmallText>{t('quoteSection.reviewLabel')}</SmallText>
-                  </ReviewSummary>
-                </VerticalContent>
-
-                {currentSlide && (
-                  <QuoteCard>
-                    <QuoteVisualPanel>
-                      <QuoteVisualBadge>{currentSlide.badge}</QuoteVisualBadge>
-
-                      <QuoteMetricBlock>
-                        <QuoteMetricValue>{currentSlide.metric}</QuoteMetricValue>
-                        <QuoteMetricSub>{currentSlide.metricSub}</QuoteMetricSub>
-                      </QuoteMetricBlock>
-
-                      <QuoteSnippetCard>
-                        <QuoteSnippetLabel>{currentSlide.snippetLabel}</QuoteSnippetLabel>
-                        {currentSlide.snippetLines.map((line) => (
-                          <div key={line}>{line}</div>
-                        ))}
-                      </QuoteSnippetCard>
-                    </QuoteVisualPanel>
-
-                    <QuoteCardBody>
-                      <QuoteText>{currentSlide.quote}</QuoteText>
-
-                      <QuoteCardFooter>
-                        <div>
-                          <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--foreground)' }}>
-                            {currentSlide.author}
-                          </div>
-                          <div style={{ fontSize: '13.5px', color: 'var(--foreground-muted)' }}>
-                            {currentSlide.role}
-                          </div>
-                        </div>
-
-                        <SliderControls>
-                          <SliderIconBtn
-                            type="button"
-                            aria-label={t('quoteSection.prevAria')}
-                            onClick={handlePrevSlide}
-                          >
-                            <svg
-                              width="15"
-                              height="15"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <path d="m15 18-6-6 6-6" />
-                            </svg>
-                          </SliderIconBtn>
-                          <SliderIconBtn
-                            type="button"
-                            aria-label={t('quoteSection.nextAria')}
-                            onClick={handleNextSlide}
-                          >
-                            <svg
-                              width="15"
-                              height="15"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <path d="m9 18 6-6-6-6" />
-                            </svg>
-                          </SliderIconBtn>
-                        </SliderControls>
-                      </QuoteCardFooter>
-                    </QuoteCardBody>
-                  </QuoteCard>
-                )}
-              </QuoteSliderSection>
-            </Container>
-          </Section>
-
-          {/* 4. THREE STACKED HORIZONTAL APP SHOWCASE CARDS */}
+          {/* 3. THREE STACKED HORIZONTAL APP SHOWCASE CARDS */}
           <Section $bg="neutral" id="showcase">
             <Container>
               <VerticalSection $alignCenter>
@@ -580,48 +454,68 @@ export const HomeView: React.FC = () => {
             </Container>
           </Section>
 
-          {/* 5. ECOSYSTEM COMPATIBILITY 4x2 SQUARE LOGO BOX GRID */}
-          <Section $bg="base" id="ecosystem">
+          {/* 4. COMPATIBLE TOOLS & OPEN ARCHITECTURE (MARKDOWN + GRAPH) */}
+          <Section $bg="base" id="integrations">
             <Container>
-              <VerticalSection $alignCenter>
-                <ContentL $center>
-                  <VerticalContent $align="center" $gap={20}>
+              <VerticalSection $alignCenter $gap="sm">
+                <ContentM $center>
+                  <VerticalContent $align="center" $gap={16}>
                     <HeadingH2>
-                      {t('ecosystem.titleMain')} <MutedSpan>{t('ecosystem.titleMuted')}</MutedSpan>
+                      {t('integrations.titleMain')}
+                      <br />
+                      <MutedSpan>{t('integrations.titleMuted')}</MutedSpan>
                     </HeadingH2>
-                    <ReviewSummary>
-                      <FiveStars />
-                      <SmallText>{t('ecosystem.reviewLabel')}</SmallText>
-                    </ReviewSummary>
+                    <BodyText>{t('integrations.subtitle')}</BodyText>
                   </VerticalContent>
-                </ContentL>
+                </ContentM>
 
                 <ContentXL $center>
-                  <LogoBoxGrid>
-                    {Array.isArray(ecosystemItems) &&
-                      ecosystemItems.map((item, idx) => (
-                        <LogoBox key={item.name}>
-                          <LogoBoxCaption>{item.category}</LogoBoxCaption>
-                          <LogoBoxCenter>
-                            <LogoBoxIcon>{ECOSYSTEM_ICONS[idx % ECOSYSTEM_ICONS.length]}</LogoBoxIcon>
-                            <LogoBoxName>{item.name}</LogoBoxName>
-                          </LogoBoxCenter>
-                          <LogoBoxDesc>{item.sub}</LogoBoxDesc>
-                        </LogoBox>
+                  <CompatGrid>
+                    {Array.isArray(integrationClients) &&
+                      integrationClients.map((client, idx) => (
+                        <CompatCard key={client.name}>
+                          <CompatLeft>
+                            <CompatLogoWrap aria-hidden="true">
+                              {COMPAT_LOGOS[idx % COMPAT_LOGOS.length]}
+                            </CompatLogoWrap>
+                            <CompatName>{client.name}</CompatName>
+                          </CompatLeft>
+                          <CompatTag>{client.tag}</CompatTag>
+                        </CompatCard>
                       ))}
-                  </LogoBoxGrid>
+                  </CompatGrid>
+                </ContentXL>
+
+                <ContentXL $center>
+                  <BentoThirds>
+                    {Array.isArray(integrationPillars) &&
+                      integrationPillars.map((item, idx) => (
+                        <IconCard key={item.title}>
+                          <IconCardBody>
+                            <IconCardBadge>
+                              {INTEGRATION_PILLAR_ICONS[idx % INTEGRATION_PILLAR_ICONS.length]}
+                            </IconCardBadge>
+                            <IconCardTitle>{item.title}</IconCardTitle>
+                            <IconCardDesc>{item.desc}</IconCardDesc>
+                          </IconCardBody>
+                        </IconCard>
+                      ))}
+                  </BentoThirds>
                 </ContentXL>
               </VerticalSection>
             </Container>
           </Section>
 
-          {/* 6. WORKFLOWS GRADIENT-BORDER CARDS + DARK PILL POPOUT CTA */}
+          {/* 5. WORKFLOWS GRADIENT-BORDER CARDS + DARK PILL POPOUT CTA */}
           <Section $bg="neutral" id="workflows">
             <Container>
               <VerticalSection $alignCenter $gap="sm">
                 <ContentM $center>
                   <VerticalContent $align="center" $gap={16}>
-                    <HeadingH2>{t('workflows.title')}</HeadingH2>
+                    <HeadingH2>
+                      {t('workflows.titleMain')} <MutedSpan>{t('workflows.titleMuted')}</MutedSpan>
+                    </HeadingH2>
+                    <BodyText>{t('workflows.subtitle')}</BodyText>
                   </VerticalContent>
                 </ContentM>
 
@@ -632,12 +526,20 @@ export const HomeView: React.FC = () => {
                         <GradientCardWrap key={wf.title} $variant={idx}>
                           <TemplateCard>
                             <div>
-                              <TemplateCategory>{wf.category}</TemplateCategory>
+                              <TemplateCardTop>
+                                <TemplateCategory>{wf.category}</TemplateCategory>
+                              </TemplateCardTop>
                               <TemplateTitle>{wf.title}</TemplateTitle>
+                              <TemplateSummary>{wf.summary}</TemplateSummary>
                             </div>
-                            <PillButton size="compact" variant="primary" onClick={() => setSelectedWorkflow(wf)}>
-                              {t('workflows.cardCta')}
-                            </PillButton>
+                            <TemplateStepList>
+                              {wf.steps.map((step, stepIdx) => (
+                                <TemplateStepLine key={step}>
+                                  <TemplateStepNum>{stepIdx + 1}</TemplateStepNum>
+                                  <span>{step}</span>
+                                </TemplateStepLine>
+                              ))}
+                            </TemplateStepList>
                           </TemplateCard>
                         </GradientCardWrap>
                       ))}
@@ -657,8 +559,62 @@ export const HomeView: React.FC = () => {
             </Container>
           </Section>
 
+          {/* 6. COMPARISON TABLE */}
+          <Section $bg="base" id="compare">
+            <Container>
+              <VerticalSection $alignCenter $gap="sm">
+                <ContentM $center>
+                  <VerticalContent $align="center" $gap={16}>
+                    <HeadingH2>
+                      {t('comparison.titleMain')} <MutedSpan>{t('comparison.titleMuted')}</MutedSpan>
+                    </HeadingH2>
+                    <BodyText>{t('comparison.subtitle')}</BodyText>
+                  </VerticalContent>
+                </ContentM>
+
+                <ContentXL $center>
+                  <CompareTableWrap>
+                    <CompareTable>
+                      <thead>
+                        <tr>
+                          <CompareTh $criteria>{t('comparison.colCriteria')}</CompareTh>
+                          <CompareTh $featured>{t('comparison.colMetis')}</CompareTh>
+                          <CompareTh>{t('comparison.colOther')}</CompareTh>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {Array.isArray(comparisonRows) &&
+                          comparisonRows.map((row) => (
+                            <tr key={row.criteria}>
+                              <CompareTd $criteria>{row.criteria}</CompareTd>
+                              <CompareTd $featured>
+                                <CompareCellInner>
+                                  <CompareStatusIcon $tone="metis" aria-hidden="true">
+                                    ✓
+                                  </CompareStatusIcon>
+                                  <span>{row.metis}</span>
+                                </CompareCellInner>
+                              </CompareTd>
+                              <CompareTd>
+                                <CompareCellInner>
+                                  <CompareStatusIcon $tone="other" aria-hidden="true">
+                                    —
+                                  </CompareStatusIcon>
+                                  <span>{row.other}</span>
+                                </CompareCellInner>
+                              </CompareTd>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </CompareTable>
+                  </CompareTableWrap>
+                </ContentXL>
+              </VerticalSection>
+            </Container>
+          </Section>
+
           {/* 7. PRICING BENTO & FAQ ACCORDION */}
-          <Section $bg="base" id="pricing">
+          <Section $bg="neutral" id="pricing">
             <Container>
               <VerticalSection $alignCenter>
                 <ContentM $center>
@@ -750,6 +706,10 @@ export const HomeView: React.FC = () => {
                             <CheckCircle />
                             <span>{t('pricing.pro.f5')}</span>
                           </FeatureListItem>
+                          <FeatureListItem>
+                            <CheckCircle />
+                            <span>{t('pricing.pro.f6')}</span>
+                          </FeatureListItem>
                         </FeatureList>
 
                         <div style={{ marginTop: 'auto' }}>
@@ -818,7 +778,6 @@ export const HomeView: React.FC = () => {
                 <FooterTop>
                   <HeadingH2>{t('footer.topTitle')}</HeadingH2>
                   <ReviewSummary $bright>
-                    <FiveStars />
                     <SmallText style={{ color: 'var(--foreground)' }}>{t('footer.topReview')}</SmallText>
                   </ReviewSummary>
                 </FooterTop>
@@ -849,7 +808,7 @@ export const HomeView: React.FC = () => {
                     <FooterMenuTitle>{t('footer.col1Title')}</FooterMenuTitle>
                     <FooterMenuLink href="#pillars">{t('footer.links.pillars')}</FooterMenuLink>
                     <FooterMenuLink href="#showcase">{t('footer.links.showcase')}</FooterMenuLink>
-                    <FooterMenuLink href="#ecosystem">{t('footer.links.ecosystem')}</FooterMenuLink>
+                    <FooterMenuLink href="#integrations">{t('footer.links.integrations')}</FooterMenuLink>
                     <FooterMenuLink href="#pricing">{t('footer.links.pricing')}</FooterMenuLink>
                   </FooterMenuCol>
 
@@ -931,57 +890,6 @@ export const HomeView: React.FC = () => {
           </Container>
         </Section>
       </PageWrapper>
-
-      {/* Workflow Details Modal */}
-      {selectedWorkflow && (
-        <WorkflowModalOverlay onClick={() => setSelectedWorkflow(null)}>
-          <WorkflowModalCard onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
-              <div>
-                <TemplateCategory>{selectedWorkflow.category}</TemplateCategory>
-                <HeadingH5>{selectedWorkflow.title}</HeadingH5>
-              </div>
-              <SliderIconBtn
-                type="button"
-                aria-label={t('hero.dockerModal.closeBtn')}
-                onClick={() => setSelectedWorkflow(null)}
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M18 6 6 18" />
-                  <path d="m6 6 12 12" />
-                </svg>
-              </SliderIconBtn>
-            </div>
-
-            <BodyText style={{ fontSize: '15px' }}>{selectedWorkflow.summary}</BodyText>
-
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {selectedWorkflow.steps.map((step, i) => (
-                <WorkflowStepItem key={step}>
-                  <StepNum>{i + 1}</StepNum>
-                  <span>{step}</span>
-                </WorkflowStepItem>
-              ))}
-            </ul>
-
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '6px' }}>
-              <PillButton variant="secondary" size="compact" onClick={() => setSelectedWorkflow(null)}>
-                {t('hero.dockerModal.closeBtn')}
-              </PillButton>
-              <DownloadDropdown label={t('hero.primaryCta')} size="compact" align="right" />
-            </div>
-          </WorkflowModalCard>
-        </WorkflowModalOverlay>
-      )}
     </>
   )
 }

@@ -1,19 +1,20 @@
 # MetisArch
 
-> Servidor local Model Context Protocol (MCP) e motor de RAG local que transforma a documentação do produto em uma base de conhecimento ativa para qualquer assistente de IA ou IDE compatível com MCP.
+> Base de conhecimento local com motor RAG híbrido, protocolo Model Context Protocol (MCP), API REST local, extensão de navegador e recursos de áudio e voz para equipes e assistentes de IA.
 
 ## Visão Geral
-O **MetisArch** resolve o paradoxo da documentação na era da IA: textos gerados em abundância que ninguém tem tempo de ler e que ficam obsoletos rapidamente. Em vez de manter manuais estáticos em wikis isoladas do código, o MetisArch indexa regras de negócio, decisões de produto e múltiplos repositórios em um motor de RAG 100% local, expondo esse contexto via protocolo padrão **MCP (Model Context Protocol)**.
+O **MetisArch** resolve a fragmentação da documentação técnica e de negócio. Em vez de manter manuais estáticos em pastas isoladas, o MetisArch indexa regras de negócio, decisões de produto e múltiplos repositórios em um motor de busca híbrida 100% local com re-ranking adaptativo (`bge-reranker-v2-m3`), expondo apenas o trecho exato necessário via protocolo padrão **MCP**, API REST local, chat integrado, editor visual e extensão de navegador (Chrome e Firefox).
 
 ## Principais Capacidades
-- **RAG Local & Instantâneo**: Recuperação precisa de regras de negócio e código diretamente na máquina do usuário, sem enviar dados para servidores de terceiros e sem exigir chaves de API externas.
-- **Protocolo Padrão MCP**: Compatível com qualquer editor, IDE, agente ou assistente de IA que aceite conexões MCP.
-- **Documentação Ativa no Dia a Dia**:
-  1. **Guia a escrita de código**: Entrega apenas a regra exata para a tarefa em andamento, evitando alucinações.
-  2. **Audita alterações antes do Pull Request**: Compara o resumo comportamental das mudanças locais contra as regras ativas da base de conhecimento.
-  3. **Evolução contínua com curadoria humana**: Novas regras ou decisões tomadas durante o desenvolvimento são enviadas para uma fila de revisão visual (antes/depois) e aprovadas com 1 clique.
-- **Base de Conhecimento Multi-Repositório**: Agrupa múltiplos repositórios (locais, GitHub e Azure DevOps) e documentos (`.md`, PDFs, planilhas, contratos OpenAPI) por domínio de negócio, com escopo isolado por projeto.
+- **RAG Local & Precisão**: Recuperação exata de regras de negócio e código diretamente na sua máquina ou servidor interno, sem enviar documentos para servidores de terceiros e com mascaramento automático de credenciais sensíveis.
+- **Extensão de Navegador & Segurança**: Integração direta no Chrome e Firefox com tokens de acesso pessoais com prazo de expiração configurável e validação de permissões nas duas pontas.
+- **Chat Integrado & Editor Visual**: Sidesheet de chat com o Metis (modos de busca selecionáveis) e editor Markdown visual (TipTap) com comandos contextuais.
+- **Bibliotecária & Curadoria Humana**: Detecta conflitos entre documentos, aponta arquivos sem consulta recente, sugere novos índices e mantém atualizações em fila de revisão visual lado a lado sob aprovação humana.
+- **Áudio, Ditado e Leitura por Voz (Plano Profissional)**:
+  - **Captura de Áudio e Transcrição Local**: Gravação e transcrição local (Whisper) organizada em parágrafos estruturados.
+  - **Gravador / Ditado por Voz**: Botão de microfone discreto na extensão, no chat do Metis e no editor TipTap.
+  - **Leitura por Voz (TTS)**: Leitura de documentos e transcrições com motor local (quando suportado pelo hardware) ou via provedor de API externa configurável.
 
 ## Planos e Execução
-- **Plano Básico (Grátis para sempre)**: Uso individual para Linux, macOS e Windows, com motor RAG 100% local, 1 workspace e até 5 projetos vinculados.
-- **Plano Profissional (Equipes & Self-Hosted)**: Workspaces e projetos ilimitados, sincronização da base de conhecimento em equipe via Git (GitHub / Azure DevOps) e execução Self-Hosted em container Docker na infraestrutura da empresa.
+- **Plano Básico (Grátis sem limite de tempo)**: Uso individual para Linux, macOS e Windows, com motor RAG local, 1 espaço de trabalho e até 5 projetos vinculados, conferência de regras, revisão humana e diagnósticos da Bibliotecária.
+- **Plano Profissional (Equipes & Servidor Interno)**: Espaços e projetos ilimitados, sincronização da base oficial em equipe, servidor interno em container, controle de acesso por token com expiração, além de captura de áudio com transcrição local, ditado por voz e leitura por voz (TTS).

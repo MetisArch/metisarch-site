@@ -2,9 +2,9 @@ export const enUS: typeof import('./pt-BR').ptBR = {
   meta: {
     title: 'MetisArch — Your knowledge base, connected to your daily work',
     description:
-      'Organize your team knowledge in a local base, consult the exact excerpt in your daily tools, and rely on human review with guidance from the Librarian.',
+      'Organize your team knowledge in a local base, consult the exact excerpt via browser extension, chat, or AI assistants, and rely on human review, the Librarian, plus audio and voice features on the Professional plan.',
     keywords:
-      'MetisArch, local knowledge base, internal documentation, MCP protocol, REST API, local privacy, Librarian',
+      'MetisArch, local knowledge base, browser extension, local transcription, voice dictation, voice reading, TTS, MCP protocol, REST API, local privacy, Librarian',
     ogImageAlt: 'MetisArch — Your knowledge base, connected to your daily work',
     locale: 'en_US',
   },
@@ -20,36 +20,74 @@ export const enUS: typeof import('./pt-BR').ptBR = {
       col1Title: 'Base and retrieval',
       col1Items: [
         { title: 'Exact answers', desc: 'Only the exact excerpt from the official source', href: '#pillars' },
-        { title: 'One base, many uses', desc: 'Organize once and consult wherever you work', href: '#showcase' },
-        { title: 'Isolated scopes', desc: 'Keep policies and manuals separated by project', href: '#pillars' },
+        {
+          title: 'Extension and AI',
+          desc: 'Chrome, Firefox, Claude, Cursor, VS Code, and Chat',
+          href: '#integrations',
+        },
+        {
+          title: 'Markdown and Graph',
+          desc: 'Open files with semantic relation graph and reranking',
+          href: '#integrations',
+        },
       ],
-      col2Title: 'Curation and privacy',
+      col2Title: 'Curation and security',
       col2Items: [
-        { title: 'Rule review', desc: 'Catch conflicts before publishing changes', href: '#showcase' },
+        { title: 'Rule review', desc: 'Catch conflicts before changes create rework', href: '#showcase' },
         {
           title: 'The Librarian',
-          desc: 'Detects conflicts across documents and suggests cleaner organization',
+          desc: 'Detects contradictions and organizes side-by-side reviews',
           href: '#showcase',
         },
-        { title: 'Real privacy', desc: 'Runs on your machine or your internal server', href: '#ecosystem' },
+        {
+          title: 'MetisArch vs. Chats',
+          desc: 'Compare against scattered folders and locked memory',
+          href: '#compare',
+        },
       ],
-      col3Title: 'For teams',
+      col3Title: 'Teams and voice',
       col3Items: [
-        { title: 'Shared base', desc: 'Consistent alignment across every department', href: '#pricing' },
-        { title: 'Internal server', desc: 'Deploy directly on your own infrastructure', href: '#pricing' },
-        { title: 'Plans', desc: 'Free individual plan or complete team license', href: '#pricing' },
+        {
+          title: 'Audio, dictation & voice (Pro)',
+          desc: 'Local transcription, mic recorder, and TTS reading',
+          href: '#workflows',
+        },
+        { title: 'Docker server', desc: 'Headless deployment on your own infrastructure', href: '#workflows' },
+        { title: 'Basic & Pro plans', desc: 'Free individual use or Professional team license', href: '#pricing' },
       ],
-      featuredBadge: 'Local base',
-      featuredTitle: 'Consult the official source from anywhere',
+      featuredBadge: 'Local base • v0.1.2',
+      featuredTitle: 'Same question, any tool',
       featuredDesc:
-        'Use the same base in your browser, your AI assistants, and your daily tools without duplicating documents.',
+        'Organize once in Markdown and consult in the browser extension, TipTap editor, chat, or MCP without duplicating docs.',
     },
   },
   hero: {
     partnerPrefix: 'Local knowledge base',
     partnerBadge: 'Real privacy',
     title: 'Your knowledge base, connected to your daily work.',
-    lead: 'Organize your team knowledge once in a local environment and consult the exact excerpt in your browser, your AI assistants, and your daily tools.',
+    lead: 'Organize your team knowledge once in a local environment and consult the exact excerpt via the browser extension, built-in chat, editor, or AI assistants — with audio capture and voice reading on the Professional plan.',
+    orbital: [
+      {
+        label: 'Official source',
+        tag: 'Exact answers',
+        text: 'Delivers only the active excerpt from the official source without reading full manuals.',
+      },
+      {
+        label: 'In any tool',
+        tag: 'One single base',
+        text: 'Consult from your browser, built-in chat, or AI assistants without duplicating docs.',
+      },
+      {
+        label: 'Human review',
+        tag: 'Active Librarian',
+        text: 'Contradictions across rules are flagged before causing rework, always under your approval.',
+      },
+      {
+        label: 'Local privacy',
+        tag: 'Μῆτις • Practical wisdom',
+        text: 'Runs on your machine or company server, keeping full ownership over your data.',
+      },
+    ],
     primaryCta: 'Download free',
     secondaryCta: 'View plans',
     reviewSummary: 'Runs on your machine or your internal server • v0.1.2',
@@ -87,11 +125,11 @@ export const enUS: typeof import('./pt-BR').ptBR = {
       },
       {
         title: 'One base, many uses',
-        desc: 'Organize your documentation once and consult it from wherever you are working.',
+        desc: 'Organize your documentation once and consult it via browser extension, Metis chat, visual editor, or AI assistants.',
       },
       {
-        title: 'Real privacy',
-        desc: 'Runs on your machine or your internal server without sending documents to third-party servers.',
+        title: 'Privacy and security',
+        desc: 'Runs on your machine or internal server, with expiring access tokens and automatic masking for sensitive data.',
       },
       {
         title: 'Always up to date',
@@ -102,58 +140,8 @@ export const enUS: typeof import('./pt-BR').ptBR = {
         desc: 'Each department or product keeps its own policies isolated so unrelated rules never mix.',
       },
       {
-        title: 'Built for teams',
-        desc: 'Share the official source through your internal repository or host it on your own server.',
-      },
-    ],
-  },
-  quoteSection: {
-    title: 'Stop hunting for answers across scattered folders',
-    cta: 'See how it works',
-    reviewLabel: 'Free individual plan with no time limit',
-    prevAria: 'Previous example',
-    nextAria: 'Next example',
-    slides: [
-      {
-        badge: 'Precision',
-        metric: 'Exact excerpt',
-        metricSub: 'Straight from the official policy',
-        quote:
-          '“Instead of opening four manuals to confirm a cancellation exception, the exact active paragraph arrives in seconds.”',
-        author: 'Support and Operations',
-        role: 'Commercial policies and procedures',
-        snippetLabel: 'Lookup • Cancellation rule',
-        snippetLines: [
-          '→ Source: commercial-policy-2026.docx',
-          '→ Section 3.2: full refund within 7 days',
-          '→ Rest of the manual skipped',
-        ],
-      },
-      {
-        badge: 'One base, many uses',
-        metric: 'Single source',
-        metricSub: 'Organize once, consult anywhere',
-        quote:
-          '“Product, legal, and engineering work from the exact same rule, avoiding decisions based on outdated documents.”',
-        author: 'Product and Engineering',
-        role: 'Contracts, scope, and specifications',
-        snippetLabel: 'Space • Billing and renewals',
-        snippetLines: ['• Standard service agreement', '• Commercial billing policy', '• Internal deadlines and rules'],
-      },
-      {
-        badge: 'The Librarian',
-        metric: 'Human review',
-        metricSub: 'Human control over every change',
-        quote:
-          '“The Librarian spots conflicting rules across documents, suggests new topics based on team queries, and waits for human approval before any update.”',
-        author: 'Knowledge Governance',
-        role: 'Curation and version history',
-        snippetLabel: 'Librarian panel',
-        snippetLines: [
-          '• Conflict: refund deadline differs between contract and manual',
-          '• Suggestion: create index for a frequently queried topic',
-          '• Diagnosis: 2 files with zero recent consultations',
-        ],
+        title: 'Teams, audio & voice',
+        desc: 'Share on your internal server and unlock local transcription, voice dictation, and voice reading on the Professional plan.',
       },
     ],
   },
@@ -166,7 +154,7 @@ export const enUS: typeof import('./pt-BR').ptBR = {
         bullets: [
           'Finds clauses, deadlines, and procedures without reading lengthy manuals.',
           'Shows the exact contract or commercial policy behind every answer.',
-          'Works in your browser, your AI assistants, and your daily tools.',
+          'Works in the browser extension, built-in chat, visual editor, and your AI assistants.',
         ],
         cta: 'See routines',
         mockupTitle: 'Direct lookup • Commercial policy',
@@ -214,96 +202,49 @@ export const enUS: typeof import('./pt-BR').ptBR = {
       },
     ],
   },
-  ecosystem: {
-    titleMain: 'One single base',
-    titleMuted: 'for every part of your work',
-    reviewLabel: 'Organize once and consult across your daily tools',
-    items: [
-      {
-        category: 'Business rules',
-        name: 'Official criteria',
-        sub: 'Consult business terms, deadlines, and exceptions without relying on anyone’s memory.',
-      },
-      {
-        category: 'Product',
-        name: 'Decision history',
-        sub: 'Understand why each rule exists before changing a flow or proposing scope updates.',
-      },
-      {
-        category: 'Development',
-        name: 'Rules near code',
-        sub: 'Apply technical standards and specifications without digging through old folders or repositories.',
-      },
-      {
-        category: 'Architecture',
-        name: 'Recorded choices',
-        sub: 'Retrieve technical decisions, system boundaries, and internal agreements without hunting old messages.',
-      },
-      {
-        category: 'Onboarding',
-        name: 'Smooth ramp-up',
-        sub: 'Keep project context, glossary, and routines ready to consult from day one.',
-      },
-      {
-        category: 'Technical support',
-        name: 'Consistent answers',
-        sub: 'Check official procedures, deadlines, and exceptions in seconds during support.',
-      },
-      {
-        category: 'AI assistants',
-        name: 'Reliable context',
-        sub: 'Deliver only the official excerpt from your base so your assistants answer with accuracy.',
-      },
-      {
-        category: 'Personal use',
-        name: 'References at hand',
-        sub: 'Gather studies, notes, and personal guides to consult from any screen.',
-      },
-    ],
-  },
   workflows: {
-    title: 'Practical ways to start today',
-    cardCta: 'View details',
+    titleMain: 'How you save hours',
+    titleMuted: 'every day with MetisArch',
+    subtitle: 'Whether organizing your own projects or aligning an entire team, with less rework and more clarity.',
     items: [
       {
-        category: 'Quick lookup',
-        title: 'Find answers without digging through folders',
-        summary: 'Locate the official excerpt in your documentation in seconds without opening long files.',
+        category: 'Productivity',
+        title: 'Official answers right where you work',
+        summary: 'Consult your notes, contracts, and playbooks inside your browser or AI assistants in seconds.',
         steps: [
-          'Point to the folders where your team official documentation already lives.',
-          'Consult the base from your browser, your AI assistants, or your daily tools.',
-          'Receive only the exact official excerpt needed for the task at hand.',
+          'Bring together documents, notes, and references in one place.',
+          'Search straight from the browser extension or your daily AI assistants.',
+          'Get only the exact excerpt you need with a clear source citation.',
         ],
       },
       {
-        category: 'Verification',
-        title: 'Check changes against active rules',
-        summary: 'Compare new proposals, drafts, or deliverables against official guidelines before approval.',
+        category: 'Audio & Voice',
+        title: 'Turn meetings and voice into living knowledge',
+        summary: 'Capture calls, lectures, or meetings, dictate ideas by voice, and listen to docs without typing.',
         steps: [
-          'Submit a change or deliverable for review against the relevant workspace.',
-          'MetisArch checks the content against active deadlines, clauses, and procedures.',
-          'Any conflict is highlighted immediately with a reference to the official document.',
+          'Record audio from your browser tab or dictate commands with your mic.',
+          'Get clean, paragraph-structured transcripts ready for quick lookup.',
+          'Listen to documents aloud or send extracted decisions to your knowledge base.',
         ],
       },
       {
-        category: 'The Librarian',
-        title: 'Keep the base alive under your control',
-        summary:
-          'The Librarian finds contradictions across documents, flags forgotten files, and organizes new rules under your approval.',
+        category: 'Organization',
+        title: 'Avoid decisions based on outdated docs',
+        summary: 'Spot contradictions before changes ship and keep full human control over every piece of context.',
         steps: [
-          'When a rule changes in daily work, the proposal enters the human review queue.',
-          'Compare previous and new wording side by side and approve the update with one click.',
-          'The Librarian alerts you to document conflicts and unused files without changing anything on its own.',
+          'Compare new ideas or proposals against your active rules and notes.',
+          'Receive Librarian alerts whenever two documents contradict each other.',
+          'Compare old and new wording side by side and approve updates in one click.',
         ],
       },
       {
-        category: 'Teams',
-        title: 'Share on your own internal server',
-        summary: 'Centralize the official source on your own infrastructure with full privacy and access control.',
+        category: 'Flexibility',
+        title: 'From your machine to a shared server',
+        summary: 'Start locally for personal use and share the exact same official source when you collaborate.',
         steps: [
-          'Separate spaces by department or product so unrelated rules never mix.',
-          'Sync approved updates via your internal repository or your own server.',
-          'Protect access with a security key and review consultation logs.',
+          'Keep everything running locally with full privacy for personal projects and study.',
+          'Separate spaces by topic or project so unrelated context never mixes.',
+          'Sync with your team or host on an internal server whenever your group grows.',
         ],
       },
     ],
@@ -312,6 +253,80 @@ export const enUS: typeof import('./pt-BR').ptBR = {
       subtitle: 'The Professional plan includes unlimited spaces and internal server support.',
       cta: 'View Professional license',
     },
+  },
+  integrations: {
+    eyebrow: 'Compatibility & Architecture',
+    titleMain: 'Same question. A different AI.',
+    titleMuted: 'The answer is still there.',
+    subtitle:
+      'Connect the same official base to your editors, browsers, and AI assistants while keeping your documents in open files.',
+    clients: [
+      { name: 'Claude Desktop & Code', tag: 'MCP' },
+      { name: 'Cursor', tag: 'MCP' },
+      { name: 'VS Code', tag: 'MCP' },
+      { name: 'ChatGPT & Codex', tag: 'MCP' },
+      { name: 'Gemini', tag: 'MCP' },
+      { name: 'Chrome & Firefox', tag: 'Extension' },
+      { name: 'Built-in Chat & TipTap', tag: 'Native' },
+      { name: 'Internal systems', tag: 'REST API' },
+    ],
+    pillars: [
+      {
+        badge: 'Open files',
+        title: 'Markdown documents you truly own',
+        desc: 'No opaque proprietary lock-in. Your rules and notes stay in human-readable standard files you can edit anywhere and version with Git.',
+      },
+      {
+        badge: 'Semantic graph',
+        title: 'Document relationship graph',
+        desc: 'MetisArch maps links and dependencies across manuals, contracts, and specs so answers preserve connected context across decisions.',
+      },
+      {
+        badge: 'Local search',
+        title: 'Hybrid search with adaptive reranking',
+        desc: 'Combines lexical search, embeddings, and local reranking to return only the exact excerpt needed for the task.',
+      },
+    ],
+  },
+  comparison: {
+    titleMain: 'Why choose MetisArch',
+    titleMuted: 'instead of locked-in chat memory',
+    subtitle: 'Compare a governed local base against scattered folders or memory trapped inside a single AI chat.',
+    colCriteria: 'Criteria',
+    colMetis: 'MetisArch',
+    colOther: 'Scattered folders & built-in AI memory',
+    rows: [
+      {
+        criteria: 'Ownership & format',
+        metis: 'Local Markdown and documents you own, read, and version-control',
+        other: 'Opaque summaries locked inside each vendor cloud or scattered folders',
+      },
+      {
+        criteria: 'Cross-tool sharing',
+        metis: 'Same base across browser extension, Claude, Cursor, ChatGPT, VS Code, and chat',
+        other: 'Context isolated inside a single app or chat thread',
+      },
+      {
+        criteria: 'Answer precision',
+        metis: 'Delivers only the exact excerpt from the official source with citation',
+        other: 'Generic guesses or manually skimming entire documents',
+      },
+      {
+        criteria: 'Governance & conflicts',
+        metis: 'Side-by-side human review and Librarian contradiction alerts',
+        other: 'Silent auto-memory overwrites or outdated files with no warning',
+      },
+      {
+        criteria: 'Access security',
+        metis: 'Local execution or internal server with configurable expiring tokens',
+        other: 'Data sent to third-party servers without granular token expiration',
+      },
+      {
+        criteria: 'Audio & voice (Pro)',
+        metis: 'Local audio transcription, voice dictation, and voice reading (TTS)',
+        other: 'Text-only or fragmented across disconnected external tools',
+      },
+    ],
   },
   pricing: {
     eyebrow: 'Pricing',
@@ -340,7 +355,8 @@ export const enUS: typeof import('./pt-BR').ptBR = {
       f2: 'Shared official base synchronized through your internal repository',
       f3: 'Internal server deployment on your own infrastructure',
       f4: 'Visual version comparison to review updates safely',
-      f5: 'Security key access control and consultation history',
+      f5: 'Expiring access token control and consultation history',
+      f6: 'Audio capture with local transcription, voice dictation (extension, chat, and editor), and voice reading (TTS)',
       cta: 'Get Professional license',
     },
   },
@@ -349,40 +365,28 @@ export const enUS: typeof import('./pt-BR').ptBR = {
     title: 'Questions and answers',
     items: [
       {
-        q: 'What daily problem does MetisArch solve?',
-        a: 'It stops teams from wasting time hunting through scattered folders and prevents decisions based on outdated documents. You receive only the exact excerpt from the official source when you need it.',
-      },
-      {
-        q: 'Is MetisArch only for software engineering teams?',
-        a: 'No. It serves software developers as well as product, operations, support, legal, and management teams who rely on up-to-date documentation every day.',
-      },
-      {
-        q: 'Are my documents sent to external servers?',
-        a: 'No. MetisArch runs on your own machine or your own internal server. In addition, sensitive files (such as .env and private keys) are blocked on ingestion and credentials are automatically masked before any response.',
-      },
-      {
-        q: 'What does the Librarian actually do?',
-        a: 'The Librarian monitors the health of your base in the background: it detects conflicting numbers or deadlines across documents, suggests new indexes from real team queries, flags unused files, and checks whether pending rules conflict with existing documents — without ever modifying files on its own.',
-      },
-      {
-        q: 'Where can I consult the base once it is organized?',
-        a: 'You organize your documents once and consult them from your browser, your AI assistants, editors, and internal systems (via the MCP protocol or local REST API) without copying and pasting long texts.',
+        q: 'Are my documents and the browser extension secure?',
+        a: 'Yes. Everything runs on your machine or your own internal server. Sensitive files (such as .env and private keys) are blocked on ingestion, credentials are masked before any response, and the browser extension uses personal access tokens with configurable expiration dates and two-way permission checks.',
       },
       {
         q: 'Do I have to rewrite my documentation from scratch?',
-        a: 'No. You keep the documentation your team already has today and register new decisions gradually as work evolves.',
+        a: 'No. You keep the Markdown and local documentation your team already has today and register new decisions gradually as work evolves.',
       },
       {
-        q: 'How do I prevent rules from different departments or projects from mixing?',
-        a: 'Each workstream can live in its own isolated space. A query for customer support or a specific product looks only inside the policies and manuals for that scope.',
+        q: 'Does the Librarian modify my files on its own?',
+        a: 'Never. It works in the background to detect contradictions across documents, suggest new indexes, and flag unused files. Any update enters a side-by-side visual review queue and only lands after human approval.',
+      },
+      {
+        q: 'How do audio capture, voice dictation, and voice reading work?',
+        a: 'These three features are part of the Professional plan. Audio capture records and transcribes locally into structured paragraphs, the voice dictation recorder is available in the extension, Metis chat, and TipTap editor, and voice reading (TTS) runs locally (when supported by hardware) or via an external API key.',
       },
       {
         q: 'How do we share the base across the rest of the team?',
-        a: 'On the Professional plan, your approved base can be synced through your team internal repository or hosted on your own internal server, keeping everyone on the same version.',
+        a: 'On the Professional plan, your approved base can be synced through your team internal repository or hosted on your own containerized internal server, keeping everyone on the same version.',
       },
       {
-        q: 'Does the Basic plan expire?',
-        a: 'No. The Basic plan is free with no time limit, including full local execution, up to 5 linked projects, human review, and Librarian alerts.',
+        q: 'Does the Basic plan expire or require a credit card?',
+        a: 'No. The Basic plan is free with no time limit for individual use, including full local execution, 1 workspace, up to 5 linked projects, human review, and Librarian alerts.',
       },
     ],
   },
@@ -404,7 +408,7 @@ export const enUS: typeof import('./pt-BR').ptBR = {
     links: {
       pillars: 'Core benefits',
       showcase: 'How it works',
-      ecosystem: 'Teams served',
+      integrations: 'Compatibility',
       pricing: 'Pricing',
       workflows: 'Practical routines',
       faq: 'FAQ',
