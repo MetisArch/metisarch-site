@@ -2,7 +2,7 @@ import styled from 'styled-components'
 import Link from 'next/link'
 
 export const NavbarOuter = styled.header`
-  position: sticky;
+  position: fixed;
   top: 0;
   z-index: 90;
   height: var(--navbar-height);
@@ -12,7 +12,6 @@ export const NavbarOuter = styled.header`
 export const NavbarBg = styled.div`
   position: absolute;
   inset: 0;
-  background-color: rgba(12, 14, 20, 0.86);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);

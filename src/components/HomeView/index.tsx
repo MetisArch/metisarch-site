@@ -2,14 +2,9 @@ import React, { useMemo, useState } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
-import {
-  SiAnthropic,
-  SiFirefoxbrowser,
-  SiGooglechrome,
-  SiGooglegemini,
-  SiOpenai,
-  SiVisualstudiocode,
-} from 'react-icons/si'
+import { SiAnthropic, SiFirefoxbrowser, SiGooglechrome, SiGooglegemini } from 'react-icons/si'
+import { RiOpenaiFill } from 'react-icons/ri'
+import { VscVscode } from 'react-icons/vsc'
 import { changeAppLanguage } from '@/i18n'
 import { AppLanguage } from '@/i18n/constants'
 import { APP_RELEASE_CONFIG } from '@/config/releases'
@@ -207,8 +202,8 @@ const COMPAT_LOGOS = [
   <svg key="cursor" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M11.925 2.132a.75.75 0 0 1 .75 0l8.25 4.764a.75.75 0 0 1 .375.65v9.528a.75.75 0 0 1-.375.65l-8.25 4.764a.75.75 0 0 1-.75 0l-8.25-4.764a.75.75 0 0 1-.375-.65V7.546a.75.75 0 0 1 .375-.65l8.25-4.764Zm.375 2.043L5.55 8.072l6.75 3.897 6.75-3.897-6.75-3.897Zm7.5 5.196-6.75 3.897v7.794l6.75-3.897V9.371Z" />
   </svg>,
-  <SiVisualstudiocode key="vscode" size={15} title="VS Code" />,
-  <SiOpenai key="openai" size={15} title="ChatGPT & Codex" />,
+  <VscVscode key="vscode" size={15} title="VS Code" />,
+  <RiOpenaiFill key="openai" size={15} title="ChatGPT & Codex" />,
   <SiGooglegemini key="gemini" size={15} title="Gemini" />,
   <span key="browsers" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
     <SiGooglechrome size={12} title="Chrome" />

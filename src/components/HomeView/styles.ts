@@ -180,7 +180,8 @@ export const HeroAmbientLayer = styled.div`
 export const HeroGridMesh = styled.div`
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(to right, rgba(28, 34, 49, 0.48) 1px, transparent 1px),
+  background-image:
+    linear-gradient(to right, rgba(28, 34, 49, 0.48) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(28, 34, 49, 0.48) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 30%, transparent 82%);
@@ -710,7 +711,8 @@ export const FooterCtaBox = styled.div`
   align-items: center;
   justify-content: center;
   overflow: visible;
-  background: radial-gradient(circle at 20% 20%, rgba(182, 146, 246, 0.55), transparent 48%),
+  background:
+    radial-gradient(circle at 20% 20%, rgba(182, 146, 246, 0.55), transparent 48%),
     linear-gradient(90deg, #7f56d9 0%, #6172f3 52%, #3b1f7a 100%);
 
   @media (max-width: 640px) {

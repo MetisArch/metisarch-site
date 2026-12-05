@@ -1,16 +1,6 @@
 import { createGlobalStyle } from 'styled-components'
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || ''
-
 export const GlobalStyles = createGlobalStyle`
-  @font-face {
-    font-family: 'Cal Sans';
-    src: url('${BASE_PATH}/CalSans-SemiBold.ttf') format('truetype');
-    font-weight: 400 700;
-    font-style: normal;
-    font-display: swap;
-  }
-
   :root {
     color-scheme: dark;
 

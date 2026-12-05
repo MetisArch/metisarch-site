@@ -51,6 +51,17 @@ export default class MyDocument extends Document {
             type="font/ttf"
             crossOrigin="anonymous"
           />
+          <style
+            dangerouslySetInnerHTML={{
+              __html: `@font-face {
+  font-family: 'Cal Sans';
+  src: url('${process.env.NEXT_PUBLIC_BASE_PATH || ''}/CalSans-SemiBold.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}`,
+            }}
+          />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
           <link
