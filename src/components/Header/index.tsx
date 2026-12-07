@@ -114,14 +114,17 @@ export const Header: React.FC = () => {
                 </svg>
               </DropdownTriggerBtn>
 
-              <NavLinkItem href="#workflows" onClick={() => setProductsOpen(false)}>
+              <NavLinkItem href="/#workflows" onClick={() => setProductsOpen(false)}>
                 {t('nav.workflows')}
               </NavLinkItem>
-              <NavLinkItem href="#pricing" onClick={() => setProductsOpen(false)}>
+              <NavLinkItem href="/#pricing" onClick={() => setProductsOpen(false)}>
                 {t('nav.pricing')}
               </NavLinkItem>
-              <NavLinkItem href="#faq" onClick={() => setProductsOpen(false)}>
+              <NavLinkItem href="/#faq" onClick={() => setProductsOpen(false)}>
                 {t('nav.faq')}
+              </NavLinkItem>
+              <NavLinkItem href="/docs" onClick={() => setProductsOpen(false)}>
+                {t('nav.docs')}
               </NavLinkItem>
             </NavLinksRow>
           </DesktopNav>
@@ -215,7 +218,7 @@ export const Header: React.FC = () => {
                   ))}
               </MegaCol>
 
-              <MegaFeaturedCard href="#integrations" onClick={() => setProductsOpen(false)}>
+              <MegaFeaturedCard href="/#integrations" onClick={() => setProductsOpen(false)}>
                 <MegaFeaturedBadge>
                   ● {t('nav.mega.featuredBadge')} • v{APP_RELEASE_CONFIG.version}
                 </MegaFeaturedBadge>
@@ -229,17 +232,20 @@ export const Header: React.FC = () => {
 
       {mobileOpen && (
         <MobileDrawer>
-          <MobileNavLink href="#pillars" onClick={() => setMobileOpen(false)}>
+          <MobileNavLink href="/#pillars" onClick={() => setMobileOpen(false)}>
             {t('nav.products')}
           </MobileNavLink>
-          <MobileNavLink href="#workflows" onClick={() => setMobileOpen(false)}>
+          <MobileNavLink href="/#workflows" onClick={() => setMobileOpen(false)}>
             {t('nav.workflows')}
           </MobileNavLink>
-          <MobileNavLink href="#pricing" onClick={() => setMobileOpen(false)}>
+          <MobileNavLink href="/#pricing" onClick={() => setMobileOpen(false)}>
             {t('nav.pricing')}
           </MobileNavLink>
-          <MobileNavLink href="#faq" onClick={() => setMobileOpen(false)}>
+          <MobileNavLink href="/#faq" onClick={() => setMobileOpen(false)}>
             {t('nav.faq')}
+          </MobileNavLink>
+          <MobileNavLink href="/docs" onClick={() => setMobileOpen(false)}>
+            {t('nav.docs')}
           </MobileNavLink>
           <MobileActions>
             <DownloadDropdown label={t('nav.download')} fullWidth />

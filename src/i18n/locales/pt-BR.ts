@@ -2,7 +2,7 @@ export const ptBR = {
   meta: {
     title: 'MetisArch — Sua base de conhecimento, conectada ao seu dia a dia',
     description:
-      'Organize o conhecimento da sua equipe em uma base local, consulte o trecho exato pela extensão de navegador, chat ou assistentes de IA e conte com revisão humana, Bibliotecária e recursos de áudio e voz no plano Profissional.',
+      'Organize o conhecimento da sua equipe em uma base local, consulte o trecho exato pela extensão de navegador, chat ou assistentes de IA com revisão humana e privacidade real.',
     keywords:
       'MetisArch, base de conhecimento local, extensão de navegador, transcrição local, ditado por voz, leitura por voz, TTS, protocolo MCP, API REST, privacidade local, Bibliotecária',
     ogImageAlt: 'MetisArch — Sua base de conhecimento, conectada ao seu dia a dia',
@@ -13,36 +13,37 @@ export const ptBR = {
     workflows: 'Rotinas',
     pricing: 'Planos',
     faq: 'Dúvidas',
+    docs: 'Documentação',
     releases: 'Versões',
     download: 'Baixar grátis',
     langSwitch: 'EN',
     mega: {
       col1Title: 'Base e consulta',
       col1Items: [
-        { title: 'Precisão na resposta', desc: 'Apenas o trecho exato da fonte oficial', href: '#pillars' },
+        { title: 'Precisão na resposta', desc: 'Apenas o trecho exato da fonte oficial', href: '/#pillars' },
         {
           title: 'Extensão e assistentes',
           desc: 'Chrome, Firefox, Claude, Cursor, VS Code e Chat',
-          href: '#integrations',
+          href: '/#integrations',
         },
         {
           title: 'Markdown e Grafo',
           desc: 'Arquivos abertos com grafo de relações e re-ranking',
-          href: '#integrations',
+          href: '/#integrations',
         },
       ],
       col2Title: 'Curadoria e segurança',
       col2Items: [
-        { title: 'Conferência de regras', desc: 'Confronte mudanças antes que gerem retrabalho', href: '#showcase' },
+        { title: 'Conferência de regras', desc: 'Confronte mudanças antes que gerem retrabalho', href: '/#showcase' },
         {
           title: 'Bibliotecária',
           desc: 'Detecta contradições e organiza revisões lado a lado',
-          href: '#showcase',
+          href: '/#showcase',
         },
         {
           title: 'MetisArch vs. Chats',
           desc: 'Compare com pastas soltas e memórias presas',
-          href: '#compare',
+          href: '/#compare',
         },
       ],
       col3Title: 'Equipes e voz',
@@ -50,10 +51,10 @@ export const ptBR = {
         {
           title: 'Áudio, ditado e voz (Pro)',
           desc: 'Transcrição local, gravador e leitura em voz alta',
-          href: '#workflows',
+          href: '/#workflows',
         },
-        { title: 'Servidor Docker', desc: 'Implantação headless na sua infraestrutura', href: '#workflows' },
-        { title: 'Planos Básico e Pro', desc: 'Uso individual gratuito ou licença para equipes', href: '#pricing' },
+        { title: 'Servidor Docker', desc: 'Implantação headless na sua infraestrutura', href: '/#workflows' },
+        { title: 'Planos Básico e Pro', desc: 'Uso individual gratuito ou licença para equipes', href: '/#pricing' },
       ],
       featuredBadge: 'Base local • v0.1.2',
       featuredTitle: 'Mesma pergunta, qualquer ferramenta',
@@ -65,7 +66,7 @@ export const ptBR = {
     partnerPrefix: 'Base de conhecimento local',
     partnerBadge: 'Privacidade real',
     title: 'Sua base de conhecimento, conectada ao seu dia a dia.',
-    lead: 'Organize o conhecimento da sua equipe uma única vez em um ambiente local e consulte o trecho exato pela extensão de navegador, chat integrado, editor ou assistentes de IA — com captura de áudio e leitura por voz no plano Profissional.',
+    lead: 'Organize o conhecimento da sua equipe uma única vez em um ambiente local e consulte o trecho exato pela extensão de navegador, chat integrado, editor ou assistentes de IA — com privacidade total e sem retrabalho.',
     orbital: [
       {
         label: 'Fonte oficial',
@@ -418,5 +419,208 @@ export const ptBR = {
       llms: 'llms.txt',
       switchLang: 'Switch to English',
     },
+  },
+  docs: {
+    metaTitle: 'Documentação — MetisArch',
+    metaDesc:
+      'Guia prático de uso do MetisArch: workspaces, conexão com assistentes de IA, extensão de navegador, VS Code, recursos de voz e segurança.',
+    badge: 'Documentação Oficial',
+    title: 'Guia completo do MetisArch',
+    lead: 'Aprenda passo a passo como organizar sua base de conhecimento local, conectar seus assistentes de IA, consultar regras direto no navegador e no editor de código.',
+    sidebarTitle: 'Nesta página',
+    sections: [
+      {
+        id: 'visao-geral',
+        tag: '01 • VISÃO GERAL',
+        navLabel: 'Como o MetisArch funciona',
+        title: 'Uma única fonte oficial para equipe e IA',
+        paragraphs: [
+          'Em muitas equipes, regras de negócio ficam espalhadas em documentos antigos, chats e planilhas enquanto os projetos avançam todos os dias. Isso gera retrabalho e respostas imprecisas quando alguém — ou uma IA — consulta uma regra desatualizada.',
+          'O MetisArch reúne sua documentação em Markdown e o contexto dos seus projetos em um ambiente local rápido, entregando apenas o trecho vigente e exato da fonte oficial.',
+        ],
+        cards: [
+          {
+            title: 'Respostas precisas',
+            body: 'Cruza palavras exatas, sentido da pergunta e relação entre documentos para entregar apenas o trecho relevante, com citação da origem.',
+          },
+          {
+            title: 'Sempre atualizado',
+            body: 'Quando seus arquivos mudam, apenas o conteúdo alterado é atualizado no índice local, mantendo a consulta instantânea.',
+          },
+          {
+            title: 'Privacidade real',
+            body: 'Tudo roda na sua máquina ou no servidor interno da empresa, mantendo controle total sobre documentos e código.',
+          },
+          {
+            title: 'Desktop ou Servidor Interno',
+            body: 'Use no computador no dia a dia (Windows, macOS e Linux) ou implante em servidor compartilhado para toda a equipe.',
+          },
+        ],
+      },
+      {
+        id: 'workspaces-regras',
+        tag: '02 • WORKSPACES E CURADORIA',
+        navLabel: 'Workspaces e revisão humana',
+        title: 'Workspaces, Dicionário e Revisão Humana',
+        paragraphs: [
+          'No MetisArch, cada área ou produto fica organizado em seu próprio Workspace. Isso garante que regras de faturamento, pagamentos ou atendimento nunca se misturem nas buscas.',
+        ],
+        subsections: [
+          {
+            title: 'Como criar e organizar um Workspace',
+            steps: [
+              'Abra a aba Workspaces e crie um novo espaço informando nome e descrição.',
+              'Vincule pastas locais ou repositórios da equipe para indexar documentos e arquivos do projeto.',
+              'Adicione siglas e termos internos no Dicionário para que buscas por apelidos do negócio encontrem os documentos certos.',
+            ],
+          },
+          {
+            title: 'Fila de Aprovação e Bibliotecária',
+            bullets: [
+              'Sugestões e rascunhos enviados pela extensão ou por transcrição nunca sobrescrevem documentos oficiais sem aviso.',
+              'Toda atualização passa por uma fila de revisão humana com comparação lado a lado do antes e depois.',
+              'A Bibliotecária identifica possíveis contradições entre regras e aponta documentos sem uso, sempre aguardando sua aprovação.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'conectar-ide-mcp',
+        tag: '03 • ASSISTENTES DE IA (MCP)',
+        navLabel: 'Conectar assistentes (MCP)',
+        title: 'Conectando Cursor, Claude, VS Code e outros assistentes',
+        paragraphs: [
+          'O MetisArch disponibiliza um servidor compatível com o padrão aberto MCP (Model Context Protocol) na porta padrão 3030. Assim, seu assistente de IA consulta automaticamente as regras vigentes antes de sugerir alterações.',
+        ],
+        cards: [
+          {
+            title: 'Consulta de conhecimento',
+            body: 'Permite que o assistente busque regras de negócio, documentação técnica e anexos vinculados ao projeto antes de implementar qualquer mudança.',
+          },
+          {
+            title: 'Conferência de impacto',
+            body: 'Compara mudanças propostas contra as regras em vigor e alerta quando uma alteração pode violar políticas ou prazos da base.',
+          },
+        ],
+        steps: [
+          'No MetisArch Desktop, acesse MCP → Segurança, escolha a validade desejada para o token e clique em Gerar token.',
+          'Na tela Início, copie o bloco de configuração pronto para o seu workspace.',
+          'Cole nas configurações MCP da sua ferramenta de IA (Cursor, Claude, Antigravity ou VS Code).',
+        ],
+        code: `{
+  "servers": {
+    "metisarch": {
+      "type": "http",
+      "url": "http://127.0.0.1:3030/<workspace>?project=<projeto>",
+      "headers": {
+        "Authorization": "Bearer \${input:metisarch-token}"
+      }
+    }
+  }
+}`,
+        callout:
+          'Dica: as consultas respondem a partir da base local já indexada, garantindo respostas rápidas sem travar seu editor.',
+      },
+      {
+        id: 'extensao-navegador',
+        tag: '04 • EXTENSÃO DE NAVEGADOR',
+        navLabel: 'Chrome, Brave, Edge e Firefox',
+        title: 'Extensão de Navegador: Consulta, Notas e Áudio',
+        paragraphs: [
+          'Com a extensão instalada no Chrome, Brave, Edge ou Firefox, você consulta documentos oficiais sem sair da página em que está trabalhando — seja pelo menu rápido ou pelo painel lateral fixo.',
+        ],
+        subsections: [
+          {
+            title: 'Conexão rápida em 1 passo',
+            steps: [
+              'No MetisArch Desktop, abra MCP → Segurança e clique em "Copiar pareamento (Extensão)".',
+              'Nas Configurações da extensão no navegador, cole o código copiado no campo Token ou Endpoint.',
+              'Os dados de conexão são preenchidos automaticamente. Clique em Salvar para validar.',
+            ],
+          },
+          {
+            title: 'O que você pode fazer na extensão',
+            bullets: [
+              'Pesquisa e leitura: encontre qualquer regra no workspace ativo e leia o documento completo formatado.',
+              'Criar novas notas: redija rascunhos diretamente no editor integrado (com suporte a ditado por voz no plano Profissional) e salve ou envie para revisão.',
+              'Ouvir documentos (Pro): reproduza o conteúdo em voz alta com destaque sincronizado no texto.',
+              'Capturar áudio de abas (Pro): grave reuniões, aulas ou vídeos da aba ativa, revise a transcrição e envie para a fila de aprovação no Desktop.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'extensao-vscode',
+        tag: '05 • EXTENSÃO DO VS CODE',
+        navLabel: 'Extensão do VS Code',
+        title: 'Regras de negócio direto no editor de código',
+        paragraphs: [
+          'A extensão para VS Code traz o contexto das regras de produto para dentro do código, evitando que você precise alternar de janela para entender decisões antigas.',
+        ],
+        cards: [
+          {
+            title: 'Conexão automática',
+            body: 'Ao abrir um projeto já vinculado no Desktop, a extensão reconhece o repositório e conecta automaticamente.',
+          },
+          {
+            title: 'Conexão manual ou rápida',
+            body: 'Pela paleta de comandos ("MetisArch: Configurar Conexão"), você também pode informar a URL do projeto ou colar o código de pareamento do Desktop.',
+          },
+        ],
+        bullets: [
+          'Hover inteligente: passe o mouse sobre trechos marcados na margem do editor para ler a regra vinculada.',
+          'Busca rápida no editor: pesquise na base pela paleta de comandos ou clicando com o botão direito sobre um trecho selecionado.',
+          'Configuração MCP em 1 clique: gere a configuração MCP do workspace com prompt protegido para o token.',
+        ],
+      },
+      {
+        id: 'voz-e-audio',
+        tag: '06 • ÁUDIO, DITADO E VOZ (PRO)',
+        navLabel: 'Áudio, ditado e voz',
+        title: 'Transcrição local, ditado e leitura por voz',
+        paragraphs: [
+          'No plano Profissional, o MetisArch conta com recursos completos de voz e áudio tanto no aplicativo Desktop quanto na extensão de navegador.',
+        ],
+        cards: [
+          {
+            title: 'Modo Local',
+            body: 'Executa transcrição e leitura por voz diretamente no seu computador quando compatível com o hardware, sem depender de serviços externos.',
+          },
+          {
+            title: 'Provedor Externo (Chave própria)',
+            body: 'Conecte sua própria chave de API nas configurações para escolher entre diferentes modelos de voz, comparando custo estimado, formatos aceitos e velocidade.',
+          },
+        ],
+        bullets: [
+          'Filtro inteligente de silêncio: pausas longas são ignoradas automaticamente durante a captura para manter a transcrição limpa.',
+          'Ajuste automático de formato: o MetisArch seleciona o formato de áudio compatível com o modelo de voz escolhido.',
+        ],
+      },
+      {
+        id: 'seguranca-suporte',
+        tag: '07 • SEGURANÇA, LICENÇA E SUPORTE',
+        navLabel: 'Segurança e suporte',
+        title: 'Proteção de dados, licenças e atendimento',
+        paragraphs: [
+          'O MetisArch foi desenhado para manter documentos, credenciais e código sob seu controle em todas as etapas.',
+        ],
+        subsections: [
+          {
+            title: 'Privacidade e proteção',
+            bullets: [
+              'Arquivos sensíveis (como variáveis de ambiente e chaves privadas) são bloqueados automaticamente na indexação.',
+              'Chaves de API e tokens são armazenados com a proteção nativa do sistema operacional e do navegador, nunca expostos em endereços de URL.',
+            ],
+          },
+          {
+            title: 'Licença Profissional e suporte',
+            bullets: [
+              'Ative sua licença em Configurações → Licença inserindo sua chave. Você pode desvincular um dispositivo ou gerenciar sua assinatura pela mesma tela.',
+              'Precisa de ajuda? Em Configurações → Geral → Diagnóstico de Suporte, clique em "Copiar diagnóstico" para gerar um resumo técnico seguro (sem tokens ou chaves) para enviar ao suporte.',
+            ],
+          },
+        ],
+      },
+    ],
   },
 }
