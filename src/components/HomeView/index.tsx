@@ -8,11 +8,13 @@ import { VscVscode } from 'react-icons/vsc'
 import { changeAppLanguage } from '@/i18n'
 import { AppLanguage } from '@/i18n/constants'
 import { APP_RELEASE_CONFIG } from '@/config/releases'
+import { SITE_CONFIG, getAbsoluteUrl, getAssetUrl } from '@/config/site'
+import { trackEvent } from '@/utils/analytics'
 import { Header } from '@/components/Header'
 import { DownloadDropdown } from '@/components/DownloadDropdown'
 import { PillButton } from '@/components/PillButton'
 import { FeatureAppShot } from '@/components/ProductVisuals'
-import { HeroOrbitalTitle } from '@/components/HeroOrbitalTitle'
+import { HeroPreview } from '@/components/HeroPreview'
 import {
   AppCardBody,
   AppCardHorizontal,
@@ -22,6 +24,7 @@ import {
   BulletCheck,
   BulletItem,
   BulletList,
+  ClosingCtaBox,
   CompatCard,
   CompatGrid,
   CompatLeft,
@@ -38,6 +41,7 @@ import {
   ContentL,
   ContentM,
   ContentXL,
+  Eyebrow,
   FaqAnswer,
   FaqChevron,
   FaqItemCard,
@@ -45,30 +49,25 @@ import {
   FaqTrigger,
   FeatureList,
   FeatureListItem,
-  FooterAuthorRow,
-  FooterAvatar,
-  FooterBentoRow,
   FooterBottom,
   FooterBottomLeft,
-  FooterCtaBox,
   FooterDisclaimer,
   FooterMenuBtn,
   FooterMenuCol,
   FooterMenuLink,
   FooterMenus,
   FooterMenuTitle,
-  FooterQuoteBox,
-  FooterQuoteText,
-  FooterTop,
   GradientCardWrap,
   HeadingH2,
   HeadingH5,
   HeroAmbientLayer,
+  HeroBadge,
   HeroCenterWrap,
   HeroCtaRow,
   HeroGridMesh,
   HeroRadialGlow,
   HeroSection,
+  HeroTitle,
   IconCard,
   IconCardBadge,
   IconCardBody,
@@ -77,51 +76,33 @@ import {
   Main,
   MutedSpan,
   PageWrapper,
-  PartnerBadge,
   PartnerDot,
-  PartnerRow,
   PlanBadge,
-  PopoutCta,
-  PopoutCtaText,
-  PopoutSub,
-  PopoutTitle,
   PriceAmount,
   PriceLine,
   PricingCard,
   PricingHeader,
-  ReviewSummary,
   Section,
+  SecurityGrid,
   SmallText,
-  TemplateCard,
-  TemplateCardTop,
-  TemplateCategory,
-  TemplateGrid,
-  TemplateStepLine,
-  TemplateStepList,
-  TemplateStepNum,
-  TemplateSummary,
-  TemplateTitle,
+  StepTag,
+  TrustLine,
   VerticalBento,
   VerticalContent,
   VerticalSection,
 } from './styles'
 
-interface PillarItem {
+interface ShowcaseCard {
+  step: string
   title: string
   desc: string
-}
-
-interface ShowcaseCard {
-  title: string
   bullets: string[]
   cta: string
 }
 
-interface WorkflowItem {
-  category: string
+interface SecurityItem {
   title: string
-  summary: string
-  steps: string[]
+  desc: string
 }
 
 interface IntegrationClient {
@@ -159,43 +140,8 @@ const CheckCircle = () => (
   </svg>
 )
 
-const PILLAR_ICONS = [
-  <svg key="base" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-  </svg>,
-  <svg key="rag" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <circle cx="11" cy="11" r="8" />
-    <path d="m21 21-4.3-4.3" />
-    <path d="M11 8v6" />
-    <path d="M8 11h6" />
-  </svg>,
-  <svg key="mcp" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M12 2v6" />
-    <path d="M12 16v6" />
-    <path d="M4.93 4.93l4.24 4.24" />
-    <path d="M14.83 14.83l4.24 4.24" />
-    <path d="M2 12h6" />
-    <path d="M16 12h6" />
-    <circle cx="12" cy="12" r="3" />
-  </svg>,
-  <svg key="audit" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-    <path d="m9 12 2 2 4-4" />
-  </svg>,
-  <svg key="curation" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M12 20h9" />
-    <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z" />
-  </svg>,
-  <svg key="docker" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <circle cx="18" cy="18" r="3" />
-    <circle cx="6" cy="6" r="3" />
-    <path d="M13 6h3a2 2 0 0 1 2 2v7" />
-    <line x1="6" x2="6" y1="9" y2="21" />
-  </svg>,
-]
-
 const SHOWCASE_VARIANTS: ('rag' | 'audit' | 'curation')[] = ['rag', 'audit', 'curation']
-const SHOWCASE_LINKS = ['#workflows', '#faq', '#pricing']
+const SHOWCASE_LINKS = ['#pricing', '#security', '#pricing']
 
 const COMPAT_LOGOS = [
   <SiAnthropic key="claude" size={15} title="Claude" />,
@@ -255,47 +201,72 @@ const INTEGRATION_PILLAR_ICONS = [
   </svg>,
 ]
 
+const SECURITY_ICONS = [
+  <svg key="lock" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+  </svg>,
+  <svg key="eye" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+    <line x1="1" x2="23" y1="1" y2="23" />
+  </svg>,
+  <svg key="key" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <circle cx="7.5" cy="15.5" r="5.5" />
+    <path d="m21 2-9.6 9.6" />
+    <path d="m15.5 7.5 3 3L22 7l-3-3" />
+  </svg>,
+  <svg key="server" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+    <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+    <line x1="6" x2="6.01" y1="6" y2="6" />
+    <line x1="6" x2="6.01" y1="18" y2="18" />
+  </svg>,
+]
+
 export const HomeView: React.FC = () => {
   const { t, i18n } = useTranslation()
   const isPt = i18n.language !== AppLanguage.EnUS
 
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
-  const pillars = t('pillars.items', { returnObjects: true }) as PillarItem[]
   const showcaseCards = t('showcase.cards', { returnObjects: true }) as ShowcaseCard[]
-  const workflows = t('workflows.items', { returnObjects: true }) as WorkflowItem[]
+  const securityItems = t('security.items', { returnObjects: true }) as SecurityItem[]
   const integrationClients = t('integrations.clients', { returnObjects: true }) as IntegrationClient[]
   const integrationPillars = t('integrations.pillars', { returnObjects: true }) as IntegrationPillar[]
   const comparisonRows = t('comparison.rows', { returnObjects: true }) as ComparisonRow[]
   const faqItems = t('faq.items', { returnObjects: true }) as { q: string; a: string }[]
+
+  const canonicalUrl = getAbsoluteUrl('/')
+  const ogImageUrl = getAssetUrl(SITE_CONFIG.ogImagePath)
 
   const jsonLd = useMemo(
     () => ({
       '@context': 'https://schema.org',
       '@graph': [
         {
+          '@type': 'WebSite',
+          name: SITE_CONFIG.name,
+          url: canonicalUrl,
+          inLanguage: isPt ? 'pt-BR' : 'en-US',
+          description: t('meta.description'),
+        },
+        {
           '@type': 'SoftwareApplication',
-          name: 'MetisArch',
-          url: 'https://metisarch.com',
-          image: 'https://metisarch.com/logo.png',
-          applicationCategory: 'DeveloperApplication',
+          name: SITE_CONFIG.name,
+          url: canonicalUrl,
+          image: ogImageUrl,
+          applicationCategory: 'ProductivityApplication',
           operatingSystem: 'Windows, macOS, Linux, Docker',
           description: t('meta.description'),
-          offers: [
-            {
-              '@type': 'Offer',
-              name: t('pricing.free.name'),
-              price: '0',
-              priceCurrency: 'USD',
-              description: t('pricing.free.desc'),
-            },
-            {
-              '@type': 'Offer',
-              name: t('pricing.pro.name'),
-              url: 'https://guilhermehumberto.gumroad.com/l/nzlwhq',
-              description: t('pricing.pro.desc'),
-            },
-          ],
+          offers: {
+            '@type': 'Offer',
+            name: t('pricing.free.name'),
+            price: '0',
+            priceCurrency: 'USD',
+            availability: 'https://schema.org/InStock',
+            description: t('pricing.free.desc'),
+          },
         },
         {
           '@type': 'FAQPage',
@@ -312,7 +283,7 @@ export const HomeView: React.FC = () => {
         },
       ],
     }),
-    [t, faqItems]
+    [t, faqItems, canonicalUrl, ogImageUrl, isPt]
   )
 
   return (
@@ -323,25 +294,25 @@ export const HomeView: React.FC = () => {
         <meta name="keywords" content={t('meta.keywords')} />
         <meta name="author" content="MetisArch" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <link rel="canonical" href="https://metisarch.com/" />
+        <link rel="canonical" href={canonicalUrl} />
 
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="MetisArch" />
-        <meta property="og:url" content="https://metisarch.com/" />
+        <meta property="og:site_name" content={SITE_CONFIG.name} />
+        <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={t('meta.title')} />
         <meta property="og:description" content={t('meta.description')} />
-        <meta property="og:image" content="https://metisarch.com/logo.png" />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="512" />
         <meta property="og:image:height" content="512" />
         <meta property="og:image:alt" content={t('meta.ogImageAlt')} />
         <meta property="og:locale" content={t('meta.locale')} />
-        <meta property="og:locale:alternate" content="en_US" />
-        <meta property="og:locale:alternate" content="pt_BR" />
+        <meta property="og:locale:alternate" content={isPt ? 'en_US' : 'pt_BR'} />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={t('meta.title')} />
         <meta name="twitter:description" content={t('meta.description')} />
-        <meta name="twitter:image" content="https://metisarch.com/logo.png" />
+        <meta name="twitter:image" content={ogImageUrl} />
         <meta name="twitter:image:alt" content={t('meta.ogImageAlt')} />
 
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -352,7 +323,7 @@ export const HomeView: React.FC = () => {
         <Header />
 
         <Main>
-          {/* 1. HERO SECTION — Centered with Metis subtle grid mesh background */}
+          {/* 1. HERO + INTERACTIVE PRODUCT PREVIEW */}
           <HeroSection $bg="base">
             <HeroAmbientLayer aria-hidden="true">
               <HeroGridMesh />
@@ -361,16 +332,13 @@ export const HomeView: React.FC = () => {
 
             <Container>
               <HeroCenterWrap>
-                <VerticalContent $align="center" $gap={24}>
-                  <PartnerRow>
-                    <SmallText>{t('hero.partnerPrefix')}</SmallText>
-                    <PartnerBadge>
-                      <PartnerDot />
-                      {t('hero.partnerBadge')}
-                    </PartnerBadge>
-                  </PartnerRow>
+                <VerticalContent $align="center" $gap={26}>
+                  <HeroBadge>
+                    <PartnerDot />
+                    {t('hero.badge')}
+                  </HeroBadge>
 
-                  <HeroOrbitalTitle />
+                  <HeroTitle>{t('hero.title')}</HeroTitle>
 
                   <BodyText style={{ maxWidth: '600px' }}>{t('hero.lead')}</BodyText>
 
@@ -381,84 +349,23 @@ export const HomeView: React.FC = () => {
                     </PillButton>
                   </HeroCtaRow>
 
-                  <ReviewSummary>
-                    <SmallText>{t('hero.reviewSummary')}</SmallText>
-                  </ReviewSummary>
+                  <TrustLine>{t('hero.trustLine')}</TrustLine>
+
+                  <HeroPreview />
                 </VerticalContent>
               </HeroCenterWrap>
             </Container>
           </HeroSection>
 
-          {/* 2. 6-CARD ICON PILLARS BENTO GRID (3x2, 6px gap) */}
-          <Section $bg="gradient" id="pillars">
-            <Container>
-              <BentoThirds>
-                {Array.isArray(pillars) &&
-                  pillars.map((item, idx) => (
-                    <IconCard key={item.title}>
-                      <IconCardBadge>{PILLAR_ICONS[idx % PILLAR_ICONS.length]}</IconCardBadge>
-                      <IconCardBody>
-                        <IconCardTitle>{item.title}</IconCardTitle>
-                        <IconCardDesc>{item.desc}</IconCardDesc>
-                      </IconCardBody>
-                    </IconCard>
-                  ))}
-              </BentoThirds>
-            </Container>
-          </Section>
-
-          {/* 3. THREE STACKED HORIZONTAL APP SHOWCASE CARDS */}
-          <Section $bg="neutral" id="showcase">
-            <Container>
-              <VerticalSection $alignCenter>
-                <ContentL $center>
-                  <VerticalContent $align="center" $gap={16}>
-                    <HeadingH2>{t('showcase.title')}</HeadingH2>
-                  </VerticalContent>
-                </ContentL>
-
-                <ContentXL $center>
-                  <VerticalBento>
-                    {Array.isArray(showcaseCards) &&
-                      showcaseCards.map((card, idx) => (
-                        <AppCardHorizontal key={card.title}>
-                          <AppCardBody>
-                            <VerticalContent $align="left" $gap={18}>
-                              <HeadingH5>{card.title}</HeadingH5>
-                              <BulletList>
-                                {card.bullets.map((b) => (
-                                  <BulletItem key={b}>
-                                    <BulletCheck>✓</BulletCheck>
-                                    <span>{b}</span>
-                                  </BulletItem>
-                                ))}
-                              </BulletList>
-                            </VerticalContent>
-
-                            <PillButton href={SHOWCASE_LINKS[idx]} variant="secondary">
-                              {card.cta}
-                            </PillButton>
-                          </AppCardBody>
-
-                          <FeatureAppShot variant={SHOWCASE_VARIANTS[idx]} />
-                        </AppCardHorizontal>
-                      ))}
-                  </VerticalBento>
-                </ContentXL>
-              </VerticalSection>
-            </Container>
-          </Section>
-
-          {/* 4. COMPATIBLE TOOLS & OPEN ARCHITECTURE (MARKDOWN + GRAPH) */}
-          <Section $bg="base" id="integrations">
+          {/* 2. COMPATIBILITY + OPEN ARCHITECTURE */}
+          <Section $bg="gradient" id="integrations">
             <Container>
               <VerticalSection $alignCenter $gap="sm">
                 <ContentM $center>
-                  <VerticalContent $align="center" $gap={16}>
+                  <VerticalContent $align="center" $gap={14}>
+                    <Eyebrow>{t('integrations.eyebrow')}</Eyebrow>
                     <HeadingH2>
-                      {t('integrations.titleMain')}
-                      <br />
-                      <MutedSpan>{t('integrations.titleMuted')}</MutedSpan>
+                      {t('integrations.titleMain')} <MutedSpan>{t('integrations.titleMuted')}</MutedSpan>
                     </HeadingH2>
                     <BodyText>{t('integrations.subtitle')}</BodyText>
                   </VerticalContent>
@@ -486,10 +393,10 @@ export const HomeView: React.FC = () => {
                     {Array.isArray(integrationPillars) &&
                       integrationPillars.map((item, idx) => (
                         <IconCard key={item.title}>
+                          <IconCardBadge>
+                            {INTEGRATION_PILLAR_ICONS[idx % INTEGRATION_PILLAR_ICONS.length]}
+                          </IconCardBadge>
                           <IconCardBody>
-                            <IconCardBadge>
-                              {INTEGRATION_PILLAR_ICONS[idx % INTEGRATION_PILLAR_ICONS.length]}
-                            </IconCardBadge>
                             <IconCardTitle>{item.title}</IconCardTitle>
                             <IconCardDesc>{item.desc}</IconCardDesc>
                           </IconCardBody>
@@ -501,65 +408,93 @@ export const HomeView: React.FC = () => {
             </Container>
           </Section>
 
-          {/* 5. WORKFLOWS GRADIENT-BORDER CARDS + DARK PILL POPOUT CTA */}
-          <Section $bg="neutral" id="workflows">
+          {/* 3. THREE GUARDRAILS (REFINED DARK SHOWCASE) */}
+          <Section $bg="neutral" id="showcase">
             <Container>
-              <VerticalSection $alignCenter $gap="sm">
+              <VerticalSection $alignCenter>
                 <ContentM $center>
-                  <VerticalContent $align="center" $gap={16}>
+                  <VerticalContent $align="center" $gap={14}>
+                    <Eyebrow>{t('showcase.eyebrow')}</Eyebrow>
                     <HeadingH2>
-                      {t('workflows.titleMain')} <MutedSpan>{t('workflows.titleMuted')}</MutedSpan>
+                      {t('showcase.titleMain')} <MutedSpan>{t('showcase.titleMuted')}</MutedSpan>
                     </HeadingH2>
-                    <BodyText>{t('workflows.subtitle')}</BodyText>
+                    <BodyText>{t('showcase.subtitle')}</BodyText>
                   </VerticalContent>
                 </ContentM>
 
                 <ContentXL $center>
-                  <TemplateGrid>
-                    {Array.isArray(workflows) &&
-                      workflows.map((wf, idx) => (
-                        <GradientCardWrap key={wf.title} $variant={idx}>
-                          <TemplateCard>
-                            <div>
-                              <TemplateCardTop>
-                                <TemplateCategory>{wf.category}</TemplateCategory>
-                              </TemplateCardTop>
-                              <TemplateTitle>{wf.title}</TemplateTitle>
-                              <TemplateSummary>{wf.summary}</TemplateSummary>
-                            </div>
-                            <TemplateStepList>
-                              {wf.steps.map((step, stepIdx) => (
-                                <TemplateStepLine key={step}>
-                                  <TemplateStepNum>{stepIdx + 1}</TemplateStepNum>
-                                  <span>{step}</span>
-                                </TemplateStepLine>
-                              ))}
-                            </TemplateStepList>
-                          </TemplateCard>
-                        </GradientCardWrap>
-                      ))}
-                  </TemplateGrid>
-                </ContentXL>
+                  <VerticalBento>
+                    {Array.isArray(showcaseCards) &&
+                      showcaseCards.map((card, idx) => (
+                        <AppCardHorizontal key={card.title}>
+                          <AppCardBody>
+                            <VerticalContent $align="left" $gap={14}>
+                              <StepTag>{card.step}</StepTag>
+                              <HeadingH5>{card.title}</HeadingH5>
+                              <BodyText style={{ fontSize: '15px' }}>{card.desc}</BodyText>
+                              <BulletList>
+                                {card.bullets.map((b) => (
+                                  <BulletItem key={b}>
+                                    <BulletCheck>✓</BulletCheck>
+                                    <span>{b}</span>
+                                  </BulletItem>
+                                ))}
+                              </BulletList>
+                            </VerticalContent>
 
-                <PopoutCta>
-                  <PopoutCtaText>
-                    <PopoutTitle>{t('workflows.popout.title')}</PopoutTitle>
-                    <PopoutSub>{t('workflows.popout.subtitle')}</PopoutSub>
-                  </PopoutCtaText>
-                  <PillButton href="#pricing" variant="white" size="compact">
-                    {t('workflows.popout.cta')}
-                  </PillButton>
-                </PopoutCta>
+                            <PillButton href={SHOWCASE_LINKS[idx]} variant="secondary">
+                              {card.cta}
+                            </PillButton>
+                          </AppCardBody>
+
+                          <FeatureAppShot variant={SHOWCASE_VARIANTS[idx]} />
+                        </AppCardHorizontal>
+                      ))}
+                  </VerticalBento>
+                </ContentXL>
               </VerticalSection>
             </Container>
           </Section>
 
-          {/* 6. COMPARISON TABLE */}
-          <Section $bg="base" id="compare">
+          {/* 4. SECURITY & PRIVACY (PROMOTED FROM FAQ) */}
+          <Section $bg="base" id="security">
             <Container>
               <VerticalSection $alignCenter $gap="sm">
                 <ContentM $center>
-                  <VerticalContent $align="center" $gap={16}>
+                  <VerticalContent $align="center" $gap={14}>
+                    <Eyebrow>{t('security.eyebrow')}</Eyebrow>
+                    <HeadingH2>
+                      {t('security.titleMain')} <MutedSpan>{t('security.titleMuted')}</MutedSpan>
+                    </HeadingH2>
+                    <BodyText>{t('security.subtitle')}</BodyText>
+                  </VerticalContent>
+                </ContentM>
+
+                <ContentL $center>
+                  <SecurityGrid>
+                    {Array.isArray(securityItems) &&
+                      securityItems.map((item, idx) => (
+                        <IconCard key={item.title}>
+                          <IconCardBadge>{SECURITY_ICONS[idx % SECURITY_ICONS.length]}</IconCardBadge>
+                          <IconCardBody>
+                            <IconCardTitle>{item.title}</IconCardTitle>
+                            <IconCardDesc>{item.desc}</IconCardDesc>
+                          </IconCardBody>
+                        </IconCard>
+                      ))}
+                  </SecurityGrid>
+                </ContentL>
+              </VerticalSection>
+            </Container>
+          </Section>
+
+          {/* 5. COMPARISON TABLE */}
+          <Section $bg="neutral" id="compare">
+            <Container>
+              <VerticalSection $alignCenter $gap="sm">
+                <ContentM $center>
+                  <VerticalContent $align="center" $gap={14}>
+                    <Eyebrow>{t('comparison.eyebrow')}</Eyebrow>
                     <HeadingH2>
                       {t('comparison.titleMain')} <MutedSpan>{t('comparison.titleMuted')}</MutedSpan>
                     </HeadingH2>
@@ -608,12 +543,13 @@ export const HomeView: React.FC = () => {
             </Container>
           </Section>
 
-          {/* 7. PRICING BENTO & FAQ ACCORDION */}
-          <Section $bg="neutral" id="pricing">
+          {/* 6. PRICING + 7. FAQ */}
+          <Section $bg="base" id="pricing">
             <Container>
               <VerticalSection $alignCenter>
                 <ContentM $center>
-                  <VerticalContent $align="center" $gap={16}>
+                  <VerticalContent $align="center" $gap={14}>
+                    <Eyebrow>{t('pricing.eyebrow')}</Eyebrow>
                     <HeadingH2>{t('pricing.title')}</HeadingH2>
                     <BodyText>{t('pricing.subtitle')}</BodyText>
                   </VerticalContent>
@@ -664,8 +600,8 @@ export const HomeView: React.FC = () => {
                       </div>
                     </PricingCard>
 
-                    {/* Professional Plan (Signature Gradient Frame) */}
-                    <GradientCardWrap $variant={0}>
+                    {/* Professional Plan */}
+                    <GradientCardWrap>
                       <PricingCard $inner>
                         <PricingHeader>
                           <HeadingH5>{t('pricing.pro.name')}</HeadingH5>
@@ -714,6 +650,7 @@ export const HomeView: React.FC = () => {
                             rel="noopener noreferrer"
                             variant="primary"
                             fullWidth
+                            onClick={() => trackEvent('license_click', { location: 'pricing' })}
                           >
                             {t('pricing.pro.cta')}
                           </PillButton>
@@ -726,7 +663,10 @@ export const HomeView: React.FC = () => {
                 {/* FAQ Accordion */}
                 <ContentL $center id="faq" style={{ paddingTop: '24px' }}>
                   <VerticalSection $alignCenter $gap="sm">
-                    <HeadingH2>{t('faq.title')}</HeadingH2>
+                    <VerticalContent $align="center" $gap={10}>
+                      <Eyebrow>{t('faq.eyebrow')}</Eyebrow>
+                      <HeadingH2>{t('faq.title')}</HeadingH2>
+                    </VerticalContent>
                     <FaqList>
                       {Array.isArray(faqItems) &&
                         faqItems.map((item, idx) => {
@@ -736,7 +676,12 @@ export const HomeView: React.FC = () => {
                               <FaqTrigger
                                 type="button"
                                 aria-expanded={isOpen}
-                                onClick={() => setOpenFaq(isOpen ? null : idx)}
+                                onClick={() => {
+                                  if (!isOpen) {
+                                    trackEvent('faq_open', { index: idx, question: item.q })
+                                  }
+                                  setOpenFaq(isOpen ? null : idx)
+                                }}
                               >
                                 <span>{item.q}</span>
                                 <FaqChevron
@@ -765,56 +710,40 @@ export const HomeView: React.FC = () => {
           </Section>
         </Main>
 
-        {/* 9. SIGNATURE DARK FOOTER */}
+        {/* 8. CLEAN CLOSING CTA + FOOTER */}
         <Section as="footer" $bg="footer">
           <Container>
             <ContentXL $center>
               <VerticalSection $gap="lg">
-                <FooterTop>
+                <ClosingCtaBox>
                   <HeadingH2>{t('footer.topTitle')}</HeadingH2>
-                  <ReviewSummary $bright>
-                    <SmallText style={{ color: 'var(--foreground)' }}>{t('footer.topReview')}</SmallText>
-                  </ReviewSummary>
-                </FooterTop>
-
-                <FooterBentoRow>
-                  <FooterCtaBox>
-                    <DownloadDropdown label={t('footer.ctaBtn')} variant="white" />
-                  </FooterCtaBox>
-
-                  <FooterQuoteBox>
-                    <FooterQuoteText>{t('footer.quote')}</FooterQuoteText>
-                    <FooterAuthorRow>
-                      <FooterAvatar src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo.png`} alt="MetisArch" />
-                      <div>
-                        <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--foreground)' }}>
-                          {t('footer.quoteAuthor')}
-                        </div>
-                        <div style={{ fontSize: '13px', color: 'var(--foreground-muted)' }}>
-                          {t('footer.quoteRole')}
-                        </div>
-                      </div>
-                    </FooterAuthorRow>
-                  </FooterQuoteBox>
-                </FooterBentoRow>
+                  <BodyText style={{ maxWidth: '560px' }}>{t('footer.topSubtitle')}</BodyText>
+                  <HeroCtaRow>
+                    <DownloadDropdown label={t('footer.ctaPrimary')} align="center" />
+                    <PillButton href="/docs" variant="secondary">
+                      {t('footer.ctaSecondary')}
+                    </PillButton>
+                  </HeroCtaRow>
+                </ClosingCtaBox>
 
                 <FooterMenus>
                   <FooterMenuCol>
                     <FooterMenuTitle>{t('footer.col1Title')}</FooterMenuTitle>
-                    <FooterMenuLink href="#pillars">{t('footer.links.pillars')}</FooterMenuLink>
+                    <FooterMenuLink href="#integrations">{t('footer.links.pillars')}</FooterMenuLink>
                     <FooterMenuLink href="#showcase">{t('footer.links.showcase')}</FooterMenuLink>
-                    <FooterMenuLink href="#integrations">{t('footer.links.integrations')}</FooterMenuLink>
+                    <FooterMenuLink href="#security">{t('footer.links.security')}</FooterMenuLink>
                     <FooterMenuLink href="#pricing">{t('footer.links.pricing')}</FooterMenuLink>
                   </FooterMenuCol>
 
                   <FooterMenuCol>
                     <FooterMenuTitle>{t('footer.col2Title')}</FooterMenuTitle>
-                    <FooterMenuLink href="#workflows">{t('footer.links.workflows')}</FooterMenuLink>
+                    <FooterMenuLink href="#compare">{t('footer.links.compare')}</FooterMenuLink>
                     <FooterMenuLink href="#faq">{t('footer.links.faq')}</FooterMenuLink>
                     <FooterMenuLink
                       href="https://guilhermehumberto.gumroad.com/l/nzlwhq"
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackEvent('license_click', { location: 'footer' })}
                     >
                       {t('footer.links.license')}
                     </FooterMenuLink>
@@ -846,7 +775,15 @@ export const HomeView: React.FC = () => {
                     </FooterMenuLink>
                     <FooterMenuBtn
                       type="button"
-                      onClick={() => void changeAppLanguage(isPt ? AppLanguage.EnUS : AppLanguage.PtBR)}
+                      onClick={() => {
+                        const nextLang = isPt ? AppLanguage.EnUS : AppLanguage.PtBR
+                        trackEvent('language_switch', {
+                          from: isPt ? AppLanguage.PtBR : AppLanguage.EnUS,
+                          to: nextLang,
+                          location: 'footer',
+                        })
+                        void changeAppLanguage(nextLang)
+                      }}
                     >
                       {t('footer.links.switchLang')}
                     </FooterMenuBtn>

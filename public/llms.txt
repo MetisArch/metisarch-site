@@ -1,20 +1,21 @@
 # MetisArch
 
-> Base de conhecimento local com motor RAG híbrido, protocolo Model Context Protocol (MCP), API REST local, extensão de navegador e recursos de áudio e voz para equipes e assistentes de IA.
+> Transforme o que você escreve em conhecimento que age. Base de conhecimento local com busca precisa, alerta de conflitos, revisão humana e protocolo aberto MCP.
+
+## Links Principais
+- Site oficial: https://metisarch.github.io/metisarch-site/
+- Documentação: https://metisarch.github.io/metisarch-site/docs/
 
 ## Visão Geral
-O **MetisArch** resolve a fragmentação da documentação técnica e de negócio. Em vez de manter manuais estáticos em pastas isoladas, o MetisArch indexa regras de negócio, decisões de produto e múltiplos repositórios em um motor de busca híbrida 100% local com re-ranking adaptativo (`bge-reranker-v2-m3`), expondo apenas o trecho exato necessário via protocolo padrão **MCP**, API REST local, chat integrado, editor visual e extensão de navegador (Chrome e Firefox).
+Em vez de acumular arquivos esquecidos em apps de notas passivos, o **MetisArch** mantém sua base viva: encontra apenas o trecho vigente na hora da dúvida, cita a fonte exata, alerta sobre conflitos entre documentos e nunca altera nada sem sua aprovação. Tudo roda 100% local na sua máquina ou no seu servidor interno.
 
 ## Principais Capacidades
-- **RAG Local & Precisão**: Recuperação exata de regras de negócio e código diretamente na sua máquina ou servidor interno, sem enviar documentos para servidores de terceiros e com mascaramento automático de credenciais sensíveis.
-- **Extensão de Navegador & Segurança**: Integração direta no Chrome e Firefox com tokens de acesso pessoais com prazo de expiração configurável e validação de permissões nas duas pontas.
-- **Chat Integrado & Editor Visual**: Sidesheet de chat com o Metis (modos de busca selecionáveis) e editor Markdown visual (TipTap) com comandos contextuais.
-- **Bibliotecária & Curadoria Humana**: Detecta conflitos entre documentos, aponta arquivos sem consulta recente, sugere novos índices e mantém atualizações em fila de revisão visual lado a lado sob aprovação humana.
-- **Áudio, Ditado e Leitura por Voz (Plano Profissional)**:
-  - **Captura de Áudio e Transcrição Local**: Gravação e transcrição local (Whisper) organizada em parágrafos estruturados.
-  - **Gravador / Ditado por Voz**: Botão de microfone discreto na extensão, no chat do Metis e no editor TipTap.
-  - **Leitura por Voz (TTS)**: Leitura de documentos e transcrições com motor local (quando suportado pelo hardware) ou via provedor de API externa configurável.
+- **Conhecimento Ativo e Local**: Seus arquivos permanecem em Markdown aberto no seu computador. A busca local combina correspondência exata, semântica e re-ranking adaptativo para entregar apenas o trecho certo, sem lock-in.
+- **Uso Onde Você Já Trabalha**: Conecte a mesma base oficial ao navegador (extensão), editores, chat integrado e qualquer assistente compatível com o protocolo MCP ou API REST local.
+- **Bibliotecária & Revisão Humana**: Detecta contradições entre documentos, aponta arquivos sem uso e coloca toda atualização em fila visual lado a lado aguardando sua aprovação.
+- **Privacidade e Segurança**: Bloqueio automático de arquivos sensíveis (como `.env` e chaves privadas), mascaramento de credenciais antes de qualquer resposta e tokens pessoais com expiração configurável.
+- **Reuniões e Voz (Plano Profissional)**: Captura de áudio com transcrição local direto para sua fila de revisão, ditado por voz e leitura em voz alta (TTS).
 
-## Planos e Execução
-- **Plano Básico (Grátis sem limite de tempo)**: Uso individual para Linux, macOS e Windows, com motor RAG local, 1 espaço de trabalho e até 5 projetos vinculados, conferência de regras, revisão humana e diagnósticos da Bibliotecária.
-- **Plano Profissional (Equipes & Servidor Interno)**: Espaços e projetos ilimitados, sincronização da base oficial em equipe, servidor interno em container, controle de acesso por token com expiração, além de captura de áudio com transcrição local, ditado por voz e leitura por voz (TTS).
+## Planos
+- **Plano Básico (Grátis para sempre · sem cartão)**: Uso individual em Windows, macOS e Linux, com motor local, 1 workspace e até 5 projetos vinculados, conferência de regras, revisão humana e alertas da Bibliotecária.
+- **Plano Profissional (Sob consulta)**: Workspaces e projetos ilimitados, sincronização por repositório compartilhado, servidor interno em Docker, comparador visual de versões, tokens com expiração, transcrição local, ditado e leitura por voz (TTS).

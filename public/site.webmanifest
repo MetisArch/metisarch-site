@@ -1,14 +1,14 @@
 {
-  "name": "MetisArch — RAG Local & Base de Conhecimento via Protocolo MCP",
+  "name": "MetisArch — Conhecimento que age",
   "short_name": "MetisArch",
-  "description": "Transforme sua documentação em uma base de conhecimento ativa via RAG local e protocolo MCP.",
-  "start_url": "/",
+  "description": "Transforme o que você escreve em conhecimento que age. Base local com citação da fonte, alerta de conflitos e revisão humana.",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0c0e14",
   "theme_color": "#0c0e14",
   "icons": [
     {
-      "src": "/logo.png",
+      "src": "./logo.png",
       "sizes": "512x512",
       "type": "image/png"
     }

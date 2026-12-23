@@ -1,5 +1,12 @@
 import Document, { DocumentContext, Html, Head, Main, NextScript } from 'next/document'
 import { ServerStyleSheet } from 'styled-components'
+import { SITE_CONFIG } from '@/config/site'
+
+const gtmScript = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${SITE_CONFIG.gtmId}');`
 
 export default class MyDocument extends Document {
   static async getInitialProps(ctx: DocumentContext) {
@@ -28,25 +35,23 @@ export default class MyDocument extends Document {
   }
 
   render() {
+    const { basePath, gtmId } = SITE_CONFIG
+
     return (
       <Html lang="pt-BR">
         <Head>
           <meta charSet="utf-8" />
           <meta name="theme-color" content="#0c0e14" />
           <meta name="color-scheme" content="dark" />
-          <link rel="icon" href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/favicon.ico`} sizes="any" />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="512x512"
-            href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo.png`}
-          />
-          <link rel="apple-touch-icon" href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/logo.png`} />
-          <link rel="manifest" href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/site.webmanifest`} />
-          <link rel="alternate" type="text/plain" href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/llms.txt`} />
+          <script dangerouslySetInnerHTML={{ __html: gtmScript }} />
+          <link rel="icon" href={`${basePath}/favicon.ico`} sizes="any" />
+          <link rel="icon" type="image/png" sizes="512x512" href={`${basePath}/logo.png`} />
+          <link rel="apple-touch-icon" href={`${basePath}/logo.png`} />
+          <link rel="manifest" href={`${basePath}/site.webmanifest`} />
+          <link rel="alternate" type="text/plain" href={`${basePath}/llms.txt`} />
           <link
             rel="preload"
-            href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/CalSans-SemiBold.ttf`}
+            href={`${basePath}/CalSans-SemiBold.ttf`}
             as="font"
             type="font/ttf"
             crossOrigin="anonymous"
@@ -55,7 +60,7 @@ export default class MyDocument extends Document {
             dangerouslySetInnerHTML={{
               __html: `@font-face {
   font-family: 'Cal Sans';
-  src: url('${process.env.NEXT_PUBLIC_BASE_PATH || ''}/CalSans-SemiBold.ttf') format('truetype');
+  src: url('${basePath}/CalSans-SemiBold.ttf') format('truetype');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -70,6 +75,15 @@ export default class MyDocument extends Document {
           />
         </Head>
         <body>
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: 'none', visibility: 'hidden' }}
+              title="Google Tag Manager"
+            />
+          </noscript>
           <Main />
           <NextScript />
         </body>

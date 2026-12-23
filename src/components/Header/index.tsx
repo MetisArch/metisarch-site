@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { changeAppLanguage } from '@/i18n'
 import { AppLanguage } from '@/i18n/constants'
 import { APP_RELEASE_CONFIG } from '@/config/releases'
+import { trackEvent } from '@/utils/analytics'
 import { DownloadDropdown } from '@/components/DownloadDropdown'
 import { PillButton } from '@/components/PillButton'
 import {
@@ -53,7 +54,13 @@ export const Header: React.FC = () => {
   const headerRef = useRef<HTMLElement | null>(null)
 
   const toggleLanguage = () => {
-    void changeAppLanguage(isPt ? AppLanguage.EnUS : AppLanguage.PtBR)
+    const nextLang = isPt ? AppLanguage.EnUS : AppLanguage.PtBR
+    trackEvent('language_switch', {
+      from: isPt ? AppLanguage.PtBR : AppLanguage.EnUS,
+      to: nextLang,
+      location: 'header',
+    })
+    void changeAppLanguage(nextLang)
   }
 
   useEffect(() => {
@@ -114,8 +121,8 @@ export const Header: React.FC = () => {
                 </svg>
               </DropdownTriggerBtn>
 
-              <NavLinkItem href="/#workflows" onClick={() => setProductsOpen(false)}>
-                {t('nav.workflows')}
+              <NavLinkItem href="/#security" onClick={() => setProductsOpen(false)}>
+                {t('nav.security')}
               </NavLinkItem>
               <NavLinkItem href="/#pricing" onClick={() => setProductsOpen(false)}>
                 {t('nav.pricing')}
@@ -219,9 +226,7 @@ export const Header: React.FC = () => {
               </MegaCol>
 
               <MegaFeaturedCard href="/#integrations" onClick={() => setProductsOpen(false)}>
-                <MegaFeaturedBadge>
-                  ● {t('nav.mega.featuredBadge')} • v{APP_RELEASE_CONFIG.version}
-                </MegaFeaturedBadge>
+                <MegaFeaturedBadge>● {t('nav.mega.featuredBadge')}</MegaFeaturedBadge>
                 <MegaFeaturedTitle>{t('nav.mega.featuredTitle')}</MegaFeaturedTitle>
                 <MegaFeaturedDesc>{t('nav.mega.featuredDesc')}</MegaFeaturedDesc>
               </MegaFeaturedCard>
@@ -232,11 +237,11 @@ export const Header: React.FC = () => {
 
       {mobileOpen && (
         <MobileDrawer>
-          <MobileNavLink href="/#pillars" onClick={() => setMobileOpen(false)}>
+          <MobileNavLink href="/#integrations" onClick={() => setMobileOpen(false)}>
             {t('nav.products')}
           </MobileNavLink>
-          <MobileNavLink href="/#workflows" onClick={() => setMobileOpen(false)}>
-            {t('nav.workflows')}
+          <MobileNavLink href="/#security" onClick={() => setMobileOpen(false)}>
+            {t('nav.security')}
           </MobileNavLink>
           <MobileNavLink href="/#pricing" onClick={() => setMobileOpen(false)}>
             {t('nav.pricing')}

@@ -12,7 +12,7 @@ export const Main = styled.main`
   flex: 1;
 `
 
-/* SHARED BONSAI SECTION & CONTAINER SYSTEM */
+/* SHARED SECTION & CONTAINER SYSTEM */
 export const Section = styled.section<{ $bg?: 'base' | 'neutral' | 'gradient' | 'footer' }>`
   padding-top: var(--section-padding);
   padding-bottom: var(--section-padding);
@@ -82,38 +82,57 @@ export const ContentXL = styled.div<{ $center?: boolean }>`
 export const VerticalSection = styled.div<{ $gap?: 'sm' | 'md' | 'lg'; $alignCenter?: boolean }>`
   display: flex;
   flex-direction: column;
-  gap: ${({ $gap }) => ($gap === 'sm' ? '44px' : $gap === 'lg' ? '88px' : '64px')};
+  gap: ${({ $gap }) => ($gap === 'sm' ? '40px' : $gap === 'lg' ? '72px' : '56px')};
   align-items: ${({ $alignCenter }) => ($alignCenter ? 'center' : 'stretch')};
 
   @media (max-width: 991px) {
-    gap: ${({ $gap }) => ($gap === 'sm' ? '32px' : $gap === 'lg' ? '56px' : '44px')};
+    gap: ${({ $gap }) => ($gap === 'sm' ? '28px' : $gap === 'lg' ? '48px' : '40px')};
   }
 `
 
 export const VerticalContent = styled.div<{ $align?: 'left' | 'center'; $gap?: number }>`
   display: flex;
   flex-direction: column;
-  gap: ${({ $gap }) => $gap ?? 24}px;
+  gap: ${({ $gap }) => $gap ?? 20}px;
   align-items: ${({ $align }) => ($align === 'center' ? 'center' : 'flex-start')};
   text-align: ${({ $align }) => ($align === 'center' ? 'center' : 'left')};
 `
 
-/* TYPOGRAPHY (Metis Cal Sans + Inter at exact Bonsai scale) */
+/* TYPOGRAPHY */
+export const Eyebrow = styled.span`
+  font-family: ${({ theme }) => theme.fontFamily.mono};
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-light);
+`
+
+export const HeroTitle = styled.h1`
+  font-family: ${({ theme }) => theme.fontFamily.cal};
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  max-width: 720px;
+`
+
 export const HeadingH2 = styled.h2`
   font-family: ${({ theme }) => theme.fontFamily.cal};
-  font-size: 48px;
+  font-size: 44px;
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.022em;
   color: var(--foreground);
 
   @media (max-width: 991px) {
-    font-size: 33px;
+    font-size: 32px;
     line-height: 1.15;
   }
 
   @media (max-width: 640px) {
-    font-size: 28px;
+    font-size: 27px;
     line-height: 1.18;
   }
 `
@@ -124,43 +143,43 @@ export const MutedSpan = styled.span`
 
 export const HeadingH5 = styled.h3`
   font-family: ${({ theme }) => theme.fontFamily.cal};
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.25;
   letter-spacing: -0.015em;
   color: var(--foreground);
 
   @media (max-width: 640px) {
-    font-size: 20px;
+    font-size: 21px;
   }
 `
 
 export const BodyText = styled.p`
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--foreground-muted);
 
   @media (max-width: 640px) {
     font-size: 15px;
-    line-height: 1.55;
+    line-height: 1.56;
   }
 `
 
 export const SmallText = styled.span`
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 13.5px;
+  line-height: 1.45;
   color: var(--foreground-muted);
 `
 
-/* 1. HERO CENTERED WITH GRID MESH BACKGROUND */
+/* 1. HERO WITH INTERACTIVE PRODUCT PREVIEW */
 export const HeroSection = styled(Section)`
   position: relative;
-  padding-top: 120px;
-  padding-bottom: 112px;
+  padding-top: 112px;
+  padding-bottom: 104px;
 
   @media (max-width: 991px) {
     padding-top: 84px;
-    padding-bottom: 80px;
+    padding-bottom: 76px;
   }
 
   @media (max-width: 640px) {
@@ -180,12 +199,11 @@ export const HeroAmbientLayer = styled.div`
 export const HeroGridMesh = styled.div`
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(28, 34, 49, 0.48) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 34, 49, 0.48) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(28, 34, 49, 0.42) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 34, 49, 0.42) 1px, transparent 1px);
   background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 30%, transparent 82%);
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 30%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 34%, #000 28%, transparent 82%);
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 34%, #000 28%, transparent 82%);
 `
 
 export const HeroRadialGlow = styled.div`
@@ -193,11 +211,11 @@ export const HeroRadialGlow = styled.div`
   top: -120px;
   left: 50%;
   transform: translateX(-50%);
-  width: 780px;
-  height: 440px;
+  width: 820px;
+  height: 460px;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(127, 86, 217, 0.16) 0%, rgba(97, 114, 243, 0.06) 45%, transparent 72%);
-  filter: blur(28px);
+  background: radial-gradient(circle, rgba(127, 86, 217, 0.18) 0%, rgba(97, 114, 243, 0.06) 45%, transparent 72%);
+  filter: blur(32px);
 `
 
 export const HeroCenterWrap = styled.div`
@@ -208,20 +226,12 @@ export const HeroCenterWrap = styled.div`
   margin: 0 auto;
 `
 
-export const PartnerRow = styled.div`
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 10px;
-`
-
-export const PartnerBadge = styled.span`
+export const HeroBadge = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 200px;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
   background-color: var(--brand-soft);
   border: 1px solid var(--brand-border);
   font-family: ${({ theme }) => theme.fontFamily.mono};
@@ -242,29 +252,22 @@ export const HeroCtaRow = styled.div`
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
+  margin-top: 8px;
 `
 
-export const ReviewSummary = styled.div<{ $bright?: boolean }>`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  opacity: ${({ $bright }) => ($bright ? 0.95 : 0.72)};
-
-  @media (max-width: 640px) {
-    flex-direction: column;
-    gap: 6px;
-    text-align: center;
-  }
+export const TrustLine = styled.p`
+  font-size: 13.5px;
+  color: var(--foreground-subtle);
+  text-align: center;
 `
 
-/* 2. BENTO THIRDS ICON CARDS */
+/* 2. BENTO GRIDS (3-col & 2-col) */
 export const BentoThirds = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--bento-gap);
+  gap: 12px;
   width: 100%;
 
   @media (max-width: 991px) {
@@ -276,11 +279,22 @@ export const BentoThirds = styled.div`
   }
 `
 
+export const SecurityGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  width: 100%;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+  }
+`
+
 export const IconCard = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
+  gap: 16px;
   padding: 24px;
   border-radius: var(--radius-default);
   background-color: var(--surface-raised);
@@ -288,20 +302,18 @@ export const IconCard = styled.div`
   box-shadow: var(--shadow-sm);
   transition:
     border-color 0.2s ease,
-    background-color 0.2s ease,
-    transform 0.2s ease;
+    background-color 0.2s ease;
 
   &:hover {
     border-color: var(--brand-border);
     background-color: var(--surface-hover);
-    transform: translateY(-2px);
   }
 `
 
 export const IconCardBadge = styled.div`
   width: 38px;
   height: 38px;
-  border-radius: 6px;
+  border-radius: 8px;
   background-color: var(--brand-soft);
   border: 1px solid var(--brand-border);
   color: var(--brand-light);
@@ -328,18 +340,18 @@ export const IconCardDesc = styled.p`
   color: var(--foreground-muted);
 `
 
-/* 4. VERTICAL BENTO OF HORIZONTAL APP CARDS */
+/* 3. SHOWCASE HORIZONTAL APP CARDS */
 export const VerticalBento = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--bento-gap);
+  gap: 16px;
   width: 100%;
 `
 
 export const AppCardHorizontal = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-radius: var(--radius-default);
+  grid-template-columns: 1fr 1.08fr;
+  border-radius: 12px;
   background-color: var(--surface-raised);
   border: 1px solid var(--border);
   overflow: hidden;
@@ -355,26 +367,35 @@ export const AppCardBody = styled.div`
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 36px;
-  padding: 32px;
+  gap: 28px;
+  padding: 34px;
 
   @media (max-width: 767px) {
     padding: 24px;
-    gap: 24px;
+    gap: 20px;
   }
+`
+
+export const StepTag = styled.span`
+  font-family: ${({ theme }) => theme.fontFamily.mono};
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-light);
 `
 
 export const BulletList = styled.ul`
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 `
 
 export const BulletItem = styled.li`
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--foreground-muted);
 `
@@ -385,172 +406,30 @@ export const BulletCheck = styled.span`
   flex-shrink: 0;
 `
 
-/* 6. WORKFLOWS TEMPLATE GRID WITH GRADIENT BORDER WRAP + POPOUT CTA */
-export const TemplateGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--bento-gap);
-  width: 100%;
-
-  @media (max-width: 767px) {
-    grid-template-columns: 1fr;
-  }
-`
-
-export const GradientCardWrap = styled.div<{ $variant?: number }>`
-  border-radius: var(--radius-default);
-  padding: 6px;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  background: ${({ $variant }) =>
-    $variant === 1
-      ? 'linear-gradient(135deg, #6172f3 0%, #7f56d9 55%, #2b1d5a 100%)'
-      : $variant === 2
-        ? 'linear-gradient(135deg, #7f56d9 0%, #12b76a 95%)'
-        : $variant === 3
-          ? 'linear-gradient(135deg, #f79009 0%, #7f56d9 55%, #3b1f7a 100%)'
-          : 'linear-gradient(135deg, #7f56d9 0%, #6172f3 55%, #3b1f7a 100%)'};
-`
-
-export const TemplateCard = styled.div`
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  min-height: 260px;
-  border-radius: 4px;
-  background-color: var(--surface-raised);
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: stretch;
-  gap: 18px;
-`
-
-export const TemplateCardTop = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
-`
-
-export const TemplateCategory = styled.div`
-  font-family: ${({ theme }) => theme.fontFamily.mono};
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--brand-light);
-`
-
-export const TemplateTitle = styled.div`
-  font-family: ${({ theme }) => theme.fontFamily.cal};
-  font-size: 21px;
-  line-height: 1.28;
-  color: var(--foreground);
-  margin-bottom: 8px;
-`
-
-export const TemplateSummary = styled.p`
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: var(--foreground-muted);
-`
-
-export const TemplateStepList = styled.ul`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 4px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-soft);
-`
-
-export const TemplateStepLine = styled.li`
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--foreground-muted);
-`
-
-export const TemplateStepNum = styled.span`
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background-color: var(--brand-soft);
-  border: 1px solid var(--brand-border);
-  color: var(--brand-light);
-  font-family: ${({ theme }) => theme.fontFamily.mono};
-  font-size: 11px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 1px;
-`
-
-export const PopoutCta = styled.div`
-  width: 100%;
-  max-width: var(--content-m);
-  margin: 0 auto;
-  padding: 14px 16px 14px 32px;
-  border-radius: 800px;
-  background-color: var(--rail);
-  border: 1px solid var(--brand-border);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-
-  @media (max-width: 767px) {
-    border-radius: var(--radius-default);
-    flex-direction: column;
-    text-align: center;
-    padding: 20px;
-  }
-`
-
-export const PopoutCtaText = styled.div`
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-`
-
-export const PopoutTitle = styled.div`
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--foreground);
-`
-
-export const PopoutSub = styled.div`
-  font-size: 13.5px;
-  color: var(--foreground-muted);
-`
-
-/* 7. PRICING BENTO & FAQ ACCORDION */
+/* 4. PRICING BENTO & GRADIENT FRAME */
 export const BentoHalves = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--bento-gap);
+  gap: 12px;
   width: 100%;
 
   @media (max-width: 767px) {
     grid-template-columns: 1fr;
   }
+`
+
+export const GradientCardWrap = styled.div`
+  border-radius: 10px;
+  padding: 1px;
+  background: linear-gradient(135deg, #7f56d9 0%, #6172f3 55%, rgba(127, 86, 217, 0.35) 100%);
+  display: flex;
+  flex-direction: column;
 `
 
 export const PricingCard = styled.div<{ $inner?: boolean }>`
   flex: 1;
   height: 100%;
-  border-radius: ${({ $inner }) => ($inner ? '4px' : 'var(--radius-default)')};
+  border-radius: ${({ $inner }) => ($inner ? '9px' : '10px')};
   background-color: var(--surface-raised);
   border: ${({ $inner }) => ($inner ? 'none' : '1px solid var(--border)')};
   padding: 28px;
@@ -594,13 +473,14 @@ export const PlanBadge = styled.span<{ $featured?: boolean }>`
 
 export const PriceLine = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 8px;
 `
 
 export const PriceAmount = styled.span`
   font-family: ${({ theme }) => theme.fontFamily.cal};
-  font-size: 36px;
+  font-size: 34px;
   line-height: 1.1;
   color: var(--foreground);
 `
@@ -621,10 +501,11 @@ export const FeatureListItem = styled.li`
   color: var(--foreground-muted);
 `
 
+/* 5. FAQ ACCORDION */
 export const FaqList = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--bento-gap);
+  gap: 8px;
   width: 100%;
 `
 
@@ -671,7 +552,7 @@ export const FaqChevron = styled.svg<{ $open: boolean }>`
 export const FaqAnswer = styled.div`
   padding: 0 24px 20px;
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.62;
   color: var(--foreground-muted);
 
   @media (max-width: 640px) {
@@ -680,86 +561,22 @@ export const FaqAnswer = styled.div`
   }
 `
 
-/* 8. SIGNATURE BONSAI DARK FOOTER */
-export const FooterTop = styled.div`
-  max-width: var(--content-m);
-  margin: 0 auto;
+/* 6. CLEAN CLOSING CTA + FOOTER */
+export const ClosingCtaBox = styled.div`
+  width: 100%;
+  border-radius: 14px;
+  padding: 56px 28px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 20px;
-`
-
-export const FooterBentoRow = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--bento-gap);
-  width: 100%;
-
-  @media (max-width: 767px) {
-    grid-template-columns: 1fr;
-  }
-`
-
-export const FooterCtaBox = styled.div`
-  position: relative;
-  border-radius: var(--radius-default);
-  min-height: 220px;
-  padding: 56px 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(182, 146, 246, 0.55), transparent 48%),
-    linear-gradient(90deg, #7f56d9 0%, #6172f3 52%, #3b1f7a 100%);
+  border: 1px solid var(--brand-border);
+  background: radial-gradient(ellipse 70% 80% at 50% 0%, rgba(127, 86, 217, 0.2), transparent 72%), var(--surface);
 
   @media (max-width: 640px) {
-    min-height: 168px;
-    padding: 36px 18px;
+    padding: 40px 20px;
   }
-`
-
-export const FooterQuoteBox = styled.div`
-  border-radius: var(--radius-default);
-  background-color: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  text-align: left;
-
-  @media (max-width: 640px) {
-    padding: 22px 18px;
-    gap: 20px;
-  }
-`
-
-export const FooterQuoteText = styled.p`
-  font-family: ${({ theme }) => theme.fontFamily.cal};
-  font-size: 20px;
-  line-height: 1.38;
-  color: var(--foreground);
-
-  @media (max-width: 640px) {
-    font-size: 17px;
-  }
-`
-
-export const FooterAuthorRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-`
-
-export const FooterAvatar = styled.img`
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  object-fit: cover;
 `
 
 export const FooterMenus = styled.div`
@@ -840,10 +657,11 @@ export const FooterDisclaimer = styled.p`
   max-width: 720px;
 `
 
+/* COMPATIBILITY GRID */
 export const CompatGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  gap: 10px;
   width: 100%;
 
   @media (max-width: 991px) {
@@ -860,8 +678,8 @@ export const CompatCard = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 14px 16px;
-  border-radius: 6px;
+  padding: 13px 15px;
+  border-radius: 8px;
   background-color: var(--surface);
   border: 1px solid var(--border);
   transition:
@@ -895,7 +713,7 @@ export const CompatLogoWrap = styled.span`
 `
 
 export const CompatName = styled.span`
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--foreground);
   overflow: hidden;
@@ -905,7 +723,7 @@ export const CompatName = styled.span`
 
 export const CompatTag = styled.span`
   font-family: ${({ theme }) => theme.fontFamily.mono};
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 999px;
@@ -915,6 +733,7 @@ export const CompatTag = styled.span`
   white-space: nowrap;
 `
 
+/* COMPARISON TABLE */
 export const CompareTableWrap = styled.div`
   width: 100%;
   overflow-x: auto;
@@ -925,7 +744,7 @@ export const CompareTableWrap = styled.div`
 
 export const CompareTable = styled.table`
   width: 100%;
-  min-width: 680px;
+  min-width: 640px;
   border-collapse: collapse;
   text-align: left;
   table-layout: fixed;
@@ -933,8 +752,8 @@ export const CompareTable = styled.table`
 
 export const CompareTh = styled.th<{ $featured?: boolean; $criteria?: boolean }>`
   width: ${({ $criteria }) => ($criteria ? '22%' : '39%')};
-  padding: 18px 22px;
-  font-size: 13.5px;
+  padding: 16px 20px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: ${({ $featured }) => ($featured ? 'var(--foreground)' : 'var(--foreground-muted)')};
@@ -944,9 +763,9 @@ export const CompareTh = styled.th<{ $featured?: boolean; $criteria?: boolean }>
 `
 
 export const CompareTd = styled.td<{ $featured?: boolean; $criteria?: boolean }>`
-  padding: 17px 22px;
+  padding: 15px 20px;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.5;
   vertical-align: top;
   border-bottom: 1px solid var(--border-soft);
   color: ${({ $criteria, $featured }) =>

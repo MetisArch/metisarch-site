@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { APP_RELEASE_CONFIG } from '@/config/releases'
+import { trackEvent } from '@/utils/analytics'
 import {
   ChevronSvg,
   CloseIconBtn,
@@ -106,6 +107,7 @@ export const DownloadDropdown: React.FC<DownloadDropdownProps> = ({
 
   const handleCopy = () => {
     void navigator.clipboard.writeText(snippet)
+    trackEvent('docker_config_copy', { tab: activeTab })
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -147,7 +149,14 @@ export const DownloadDropdown: React.FC<DownloadDropdownProps> = ({
 
         {open && (
           <MenuPanel role="menu" $align={align}>
-            <MenuItemLink href={APP_RELEASE_CONFIG.files.windows.url} role="menuitem" onClick={() => setOpen(false)}>
+            <MenuItemLink
+              href={APP_RELEASE_CONFIG.files.windows.url}
+              role="menuitem"
+              onClick={() => {
+                trackEvent('download_click', { platform: 'windows', version: APP_RELEASE_CONFIG.version })
+                setOpen(false)
+              }}
+            >
               <IconBadge>
                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M3 5.5 10.5 4.5v7H3v-6zm0 13 7.5 1v-7H3v6zm8.5 1.15L21 21v-8.5h-9.5v7.15zm0-15.3V11.5H21V3l-9.5 1.35z" />
@@ -159,7 +168,14 @@ export const DownloadDropdown: React.FC<DownloadDropdownProps> = ({
               </ItemTextCol>
             </MenuItemLink>
 
-            <MenuItemLink href={APP_RELEASE_CONFIG.files.linuxDeb.url} role="menuitem" onClick={() => setOpen(false)}>
+            <MenuItemLink
+              href={APP_RELEASE_CONFIG.files.linuxDeb.url}
+              role="menuitem"
+              onClick={() => {
+                trackEvent('download_click', { platform: 'linux_deb', version: APP_RELEASE_CONFIG.version })
+                setOpen(false)
+              }}
+            >
               <IconBadge>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -185,7 +201,10 @@ export const DownloadDropdown: React.FC<DownloadDropdownProps> = ({
             <MenuItemLink
               href={APP_RELEASE_CONFIG.files.linuxAppImage.url}
               role="menuitem"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                trackEvent('download_click', { platform: 'linux_appimage', version: APP_RELEASE_CONFIG.version })
+                setOpen(false)
+              }}
             >
               <IconBadge>
                 <svg
@@ -215,7 +234,10 @@ export const DownloadDropdown: React.FC<DownloadDropdownProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               role="menuitem"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                trackEvent('download_click', { platform: 'mac', version: APP_RELEASE_CONFIG.version })
+                setOpen(false)
+              }}
             >
               <IconBadge>
                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
@@ -234,6 +256,8 @@ export const DownloadDropdown: React.FC<DownloadDropdownProps> = ({
               type="button"
               role="menuitem"
               onClick={() => {
+                trackEvent('download_click', { platform: 'docker', version: APP_RELEASE_CONFIG.version })
+                trackEvent('docker_modal_open')
                 setOpen(false)
                 setDockerModalOpen(true)
               }}
@@ -357,6 +381,7 @@ export const DownloadDropdown: React.FC<DownloadDropdownProps> = ({
                 href="https://guilhermehumberto.gumroad.com/l/nzlwhq"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('license_click', { location: 'docker_modal' })}
               >
                 {t('hero.dockerModal.getLicenseBtn')}
               </LicenseLink>
